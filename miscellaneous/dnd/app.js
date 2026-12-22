@@ -42,10 +42,10 @@
     return node;
   }
 
-  // A category: a coloured folder tab with a white page under it.
-  function card(title, colour, ...children) {
-    return el("section", { class: "card colour-" + colour },
-      el("h2", { class: "tab" }, title),
+  // A category: a wooden plank with its name, and a panel under it.
+  function card(title, ...children) {
+    return el("section", { class: "card" },
+      el("h2", { class: "plank" }, title),
       el("div", { class: "page" }, children));
   }
 
@@ -129,12 +129,12 @@
         el("div", { class: "page title" },
           el("h1", {}, draft.id ? "Edit character" : "New character"),
           el("p", {}, "Rules: 2024 Dungeons & Dragons. Fill in the first two categories and add the rest whenever you like.")),
-        card("Basics", 1, basics()),
-        card("Origin", 2, origin()),
-        card("Ability scores", 3, abilityScores()),
-        card("Skills", 4, skillPicker()),
-        card("Inventory", 5, inventory()),
-        card("Everything else", 1, everythingElse()),
+        card("Basics", basics()),
+        card("Origin", origin()),
+        card("Ability scores", abilityScores()),
+        card("Skills", skillPicker()),
+        card("Inventory", inventory()),
+        card("Everything else", everythingElse()),
         el("p", { class: "error", id: "problem", role: "alert" }),
         el("div", { class: "actions" },
           el("button", { type: "submit", class: "primary" }, "Save character"),
@@ -364,7 +364,7 @@
 
   function drawSheet(character) {
     const sheet = calculate(character);
-    const stat = (label, value, note) => el("div", {}, el("dt", {}, label), el("dd", {}, String(value), note && el("small", {}, note)));
+    const stat = (label, value, note, shape) => el("div", { class: shape }, el("dt", {}, label), el("dd", {}, String(value), note && el("small", {}, note)));
     const dash = (text) => text || "–";
     const pairs = (entries) => el("dl", { class: "pairs" }, entries.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))));
     const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -379,9 +379,9 @@
           sheet.background, character.alignment,
         ].filter(Boolean).join(" · ")),
         el("dl", { class: "stats" },
-          stat("Armor Class", sheet.armorClass),
+          stat("Armor Class", sheet.armorClass, null, "shield"),
           stat("Hit Points", sheet.hitPoints, sheet.hitDice + " Hit Dice"),
-          stat("Initiative", signed(sheet.initiative)),
+          stat("Initiative", signed(sheet.initiative), null, "hexagon"),
           stat("Speed", sheet.speed, "feet"),
           stat("Proficiency", signed(sheet.proficiency)),
           stat("Passive Perception", sheet.passivePerception)),
@@ -391,7 +391,7 @@
           el("a", { href: "#list" }, "All characters"),
           button("Delete", () => remove(character)))),
 
-      card("Abilities", 3,
+      card("Abilities",
         el("ul", { class: "abilities" }, Object.entries(RULES.abilities).map(([ability, name]) =>
           el("li", {},
             el("h3", {}, name),
@@ -402,12 +402,18 @@
 
       el("div", { class: "columns" },
         el("div", {},
-          card("Skills", 4,
-            el("table", { class: "skills" }, el("tbody", {}, sheet.skills.map((skill) =>
-              el("tr", { class: skill.proficient ? "proficient" : null },
-                el("th", { scope: "row" }, skill.name, el("small", {}, " " + RULES.abilities[skill.ability].slice(0, 3) + (skill.expert ? ", Expertise" : skill.proficient ? ", proficient" : ""))),
-                el("td", {}, signed(skill.bonus))))))),
-          card("Proficiencies", 2, pairs([
+          card("Skills",
+            el("table", { class: "skills" },
+              el("thead", {}, el("tr", {}, ["Prof", "Mod", "Skill", "Bonus"].map((text) => el("th", { scope: "col" }, text)))),
+              el("tbody", {}, sheet.skills.map((skill) => {
+                const training = skill.expert ? "Expertise" : skill.proficient ? "Proficient" : "Not proficient";
+                return el("tr", {},
+                  el("td", {}, el("span", { class: "mark " + training.toLowerCase().replace(" ", "-"), title: training }, el("span", { class: "hidden" }, training))),
+                  el("td", {}, RULES.abilities[skill.ability].slice(0, 3)),
+                  el("th", { scope: "row" }, skill.name, skill.expert && el("small", {}, " Expertise")),
+                  el("td", {}, el("span", { class: "bonus" }, signed(skill.bonus))));
+              })))),
+          card("Proficiencies", pairs([
             ["Armor", sheet.training.armor],
             ["Weapons", sheet.training.weapons],
             ["Tools", sheet.training.tools],
@@ -415,13 +421,13 @@
             ["Size", dash(sheet.size)],
           ]))),
         el("div", {},
-          card("Attacks", 3, el("ul", { class: "rows" }, sheet.attacks.map((attack) =>
+          card("Attacks", el("ul", { class: "rows" }, sheet.attacks.map((attack) =>
             el("li", {},
               el("h3", {}, attack.name),
               el("p", {}, el("strong", {}, signed(attack.bonus)), " to hit, ", el("strong", {}, attack.damage)),
               (attack.properties || attack.mastery) && el("p", { class: "hint" }, [attack.properties, attack.mastery && "Mastery: " + attack.mastery].filter(Boolean).join(". ")),
               !attack.proficient && el("p", { class: "hint" }, "Not proficient."))))),
-          (casting || spells.length > 0) && card("Spells", 5,
+          (casting || spells.length > 0) && card("Spells",
             casting && pairs([
               ["Ability", RULES.abilities[casting.ability]],
               ["Save DC", String(casting.dc)],
@@ -433,14 +439,14 @@
             spells.length > 0
               ? el("ul", { class: "plain" }, spells.map((spell) => el("li", {}, spell)))
               : el("p", { class: "hint" }, "No spells written down yet.")),
-          card("Inventory", 1,
+          card("Inventory",
             el("p", {}, el("strong", {}, character.gold.toLocaleString("en") + " GP")),
             character.inventory.length
               ? el("ul", { class: "plain" }, character.inventory.map((item) =>
                 el("li", {}, (item.quantity > 1 ? item.quantity + " × " : "") + item.name, item.worn && el("span", { class: "hint" }, " (worn)"))))
               : el("p", { class: "hint" }, "Nothing here yet.")))),
 
-      card("Features and traits", 2,
+      card("Features and traits",
         el("div", { class: "columns" },
           el("div", {},
             el("h3", {}, character.class),
@@ -454,7 +460,7 @@
               : el("p", { class: "hint" }, "No built-in traits for this species."),
             sheet.feat && [el("h3", {}, sheet.background), el("p", {}, el("strong", {}, sheet.feat.name + ". "), sheet.feat.text)]))),
 
-      character.notes.trim() && card("Notes", 4, el("p", { class: "notes" }, character.notes.trim())) || "",
+      character.notes.trim() && card("Notes", el("p", { class: "notes" }, character.notes.trim())) || "",
       el("p", { class: "hint" }, "Fighting Styles, magic item effects and most feats aren't added to these numbers. For Hit Points and Armor Class, you can type your own value in the builder."));
   }
 

@@ -57,26 +57,32 @@
     );
   }
 
+  // The button from the home page as a sun in the corner, with one sphere per page
   function buildSection() {
     if (!section) {
       main.append(el("p", {}, 'The folder "' + current + '" is not listed in content.js yet.'));
       return;
     }
     document.title = section.title + " – " + site.name;
-    const sheets = section.items.map((item) =>
+    document.body.classList.add(colour(section));
+    document.body.prepend(el("div", { class: "sky", "aria-hidden": "true" })); // sun and glow
+
+    const spheres = section.items.map((item) =>
       el("li", {},
-        el("a", { class: "sheet", href: page(section.folder + "/" + item.folder + "/") },
-          el("h2", {}, item.title),
+        el("a", { href: page(section.folder + "/" + item.folder + "/") },
+          el("span", { class: "sphere" },
+            item.emoji ? el("span", { class: "emoji", "aria-hidden": "true" }, item.emoji) : null,
+            el("h2", {}, item.title)),
           item.description ? el("p", {}, item.description) : null,
           item.date ? el("p", { class: "date" }, item.date) : null)));
+
     main.append(
-      el("div", { class: "open-folder " + colour(section) },
-        el("h1", { class: "tab" }, section.title),
-        el("div", { class: "face" },
-          el("p", {}, section.description),
-          sheets.length
-            ? el("ul", { class: "sheets" }, ...sheets)
-            : el("p", { class: "sheet empty" }, "Nothing in here yet. Come back later.")))
+      el("div", { class: "section-title" },
+        el("h1", {}, section.title),
+        el("p", {}, section.description)),
+      spheres.length
+        ? el("ul", { class: "spheres" }, ...spheres)
+        : el("p", { class: "empty" }, "Nothing in here yet. Come back later.")
     );
   }
 

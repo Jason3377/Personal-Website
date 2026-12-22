@@ -11,18 +11,20 @@ window.SITE = {
   // Each section is one giant button on the home page.
   // "answer" and "topics" are the words on the button.
   // "colour" is "yes" or "no". The colours themselves are in assets/style.css.
+  // "items" are the pages inside a section. Each one is shown as a round sphere.
   sections: [
     {
       folder: "serious",
       colour: "yes",
       answer: "Yes 🤓",
-      topics: ["💼 work", "📚 study", "🎓 academic formalities"],
+      topics: ["💼 work", "📚 study", "🧐 serious stuffs"],
       title: "Serious stuffs",
-      description: "Work, study and academic formalities.",
+      description: "Work, study and other serious stuffs.",
       items: [
         // To add a page, copy the lines below, remove the // and fill them in:
         // {
         //   folder: "my-project",
+        //   emoji: "🚀",
         //   title: "My project",
         //   description: "One sentence about it.",
         //   date: "2026",
@@ -39,6 +41,7 @@ window.SITE = {
       items: [
         {
           folder: "dnd",
+          emoji: "🐉",
           title: "D&D characters",
           description: "Build a Dungeons & Dragons character with the 2024 rules and see the finished sheet.",
           date: "2026",

@@ -7,7 +7,7 @@ Live at <https://hucheng.student.sph-test.ethz.ch>. Every change on the `main` b
 ```
 index.html              Home page, asks "Are you serious?"
 content.js              The question, the buttons and the list of all pages  <- edit this one
-serious/                Yes 🤓: work, study, academic formalities
+serious/                Yes 🤓: work, study, serious stuffs
 fun/                    No 😎: play, travel, fun stuffs
 miscellaneous/          Only forwards the old address of the D&D page
 _template/new-page/     Blank page to copy
@@ -33,7 +33,7 @@ serious/
 ## Change the home page
 
 - **Words and emojis:** edit `question`, `answer` and `topics` in `content.js`.
-- **Colours:** change `--yes` and `--no` at the top of `assets/style.css`. The buttons, the glow, the background and the section pages all follow.
+- **Colours:** change `--yes` and `--no` at the top of `assets/style.css`. The home page and the section pages all follow.
 
 ## Good to know
 

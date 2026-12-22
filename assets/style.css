@@ -26,7 +26,7 @@
 
   /* Sizes of the round shapes */
   --size: min(43vw, 70svh);  /* a button on the home page */
-  --sun: min(95vw, 150svh);  /* the same button as a sun on its section page */
+  --sun: min(95vw, 150svh);  /* how far it grows when its section page opens */
 }
 @media (orientation: portrait) {
   :root { --size: min(80vw, 38svh); --sun: min(150vw, 80svh); }
@@ -156,18 +156,19 @@ main { padding-bottom: 5rem; }
   overflow: hidden;
   background: color-mix(in srgb, var(--colour) 12%, white);
 }
-/* The glow, strong near the sun and fading towards the opposite corner */
+/* The sunlight: full colour in the corner, fading smoothly across the screen */
 .sky::before {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(circle farthest-corner at var(--corner) 0%,
-    var(--colour) 25%,
-    color-mix(in srgb, var(--colour) 45%, white) 60%,
-    transparent);
+    var(--colour),
+    color-mix(in srgb, var(--colour) 80%, white) 25%,
+    color-mix(in srgb, var(--colour) 45%, white) 55%,
+    color-mix(in srgb, var(--colour) 12%, white));
   animation: appear 1.2s ease-out;
 }
-/* The sun itself */
+/* The button, which flies to the corner and dissolves into the sunlight */
 .sky::after {
   content: "";
   position: absolute;
@@ -176,13 +177,12 @@ main { padding-bottom: 5rem; }
   width: var(--sun);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: var(--colour);
-  border-radius: 50%;
-  box-shadow: 0 0 6rem 2rem color-mix(in srgb, var(--colour) 50%, white);
-  animation: rise 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+  background: radial-gradient(closest-side, var(--colour) 40%, transparent);
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.3, 0, 0.2, 1);
 }
 @keyframes rise {
-  from { left: var(--from-x); top: var(--from-y); width: var(--size); }
+  from { left: var(--from-x); top: var(--from-y); width: var(--size); opacity: 1; }
 }
 @keyframes appear {
   from { opacity: 0; }

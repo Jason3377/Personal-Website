@@ -19,14 +19,22 @@
   --ink: #17242b;
   --paper: #ffffff;
   --radius: 14px;
+
+  /* The two answers. The home page and the section pages are coloured from these. */
+  --yes: #8ec5f5; /* serene blue */
+  --no: #ffc403;  /* joyful orange */
+
+  /* Sizes of the round shapes */
+  --size: min(43vw, 70svh);  /* a button on the home page */
+  --sun: min(95vw, 150svh);  /* how far it grows when its section page opens */
+}
+@media (orientation: portrait) {
+  :root { --size: min(80vw, 38svh); --sun: min(150vw, 80svh); }
 }
 
-/* Folder colours, used in this order and then repeated. */
-.colour-1 { --folder: #f5b82e; }
-.colour-2 { --folder: #7fb8e6; }
-.colour-3 { --folder: #f08a6c; }
-.colour-4 { --folder: #8cc49a; }
-.colour-5 { --folder: #c3a5dd; }
+/* Which answer an element belongs to, set by "colour" in content.js */
+.colour-yes { --colour: var(--yes); }
+.colour-no { --colour: var(--no); }
 
 * { box-sizing: border-box; }
 
@@ -62,74 +70,184 @@ main {
 
 main { padding-bottom: 5rem; }
 
-/* Home page */
-.intro { padding-block: clamp(2rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
-.intro h1 { margin: 0; font-size: clamp(4rem, 15vw, 9rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; }
-.intro p { margin: 1.25rem 0 0; max-width: 32ch; font-size: clamp(1.25rem, 2.5vw, 1.5rem); line-height: 1.35; }
-
-/* Folders */
-.drawer { list-style: none; margin: 0; padding: 0; }
-.drawer li + li { margin-top: -4.5rem; }
-.folder { display: block; text-decoration: none; transition: transform 0.2s ease-out; }
-.folder:hover, .folder:focus-visible { transform: translateY(-0.75rem); }
-
-.tab {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  padding: 0.7rem 1.5rem 0.6rem;
-  background: var(--folder);
-  border-radius: var(--radius) var(--radius) 0 0;
-  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+/* Home page: one question that fills the screen */
+[data-type="home"] {
+  --direction: to right;
+  background: linear-gradient(var(--direction),
+    color-mix(in srgb, var(--yes) 45%, white),
+    color-mix(in srgb, var(--no) 45%, white)) fixed;
 }
-.face {
-  background: var(--folder);
-  border-radius: 0 var(--radius) var(--radius) var(--radius);
-  padding: 1rem 1.5rem 1.5rem;
-}
-.face > p { margin: 0; max-width: 60ch; }
-
-.folder .face {
+[data-type="home"] main {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-bottom: 6.5rem; /* the next folder covers the lower part */
-  align-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  min-height: 100svh;
+  padding: 1rem;
+  overflow: hidden; /* cuts off the glow at the edge of the screen */
 }
-.folder .count { font-weight: 600; }
+[data-type="home"] h1 {
+  position: relative;
+  z-index: 2; /* stays in front of the glow */
+  margin: 0;
+  font-size: clamp(2rem, min(8vw, 11svh), 6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.answers { display: flex; justify-content: center; gap: 4vw; }
 
-@media (min-width: 48rem) {
-  /* Stagger the tabs like in a filing drawer. */
-  .drawer .tab { margin-left: calc(var(--position) * 31%); max-width: 38%; }
-  .drawer li:not([style="--position:0"]) .face { border-top-left-radius: var(--radius); }
+/* The giant round buttons */
+.answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--colour);
+  border-radius: 50%;
+  font-size: calc(var(--size) * 0.058);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform 0.3s ease-out;
+}
+.answer .word { font-size: 3.6em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
+.answer .topic { font-weight: 500; }
+
+/* The glow behind each button, which slowly breathes */
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--colour);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--size) * 0.2) calc(var(--size) * 0.06) var(--colour);
+  animation: radiate 3s ease-in-out infinite alternate;
+}
+@keyframes radiate {
+  from { opacity: 0.5; }
+  to { opacity: 1; transform: scale(1.06); }
 }
 
-/* Section page: an open folder with sheets of paper in it */
-.open-folder { padding-top: clamp(1rem, 5vw, 3rem); }
-.open-folder .tab { font-size: clamp(1.9rem, 6vw, 3.25rem); }
-.open-folder .face { padding-bottom: 1.5rem; min-height: 50vh; }
-.sheets {
+/* Under the cursor, the button grows and its glow spreads */
+.answer:hover, .answer:focus-visible { z-index: 1; transform: scale(1.07); }
+.answer:hover::before, .answer:focus-visible::before { animation-duration: 1s; }
+
+/* Upright screens, such as phones: one button above the other */
+@media (orientation: portrait) {
+  [data-type="home"] { --direction: to bottom; }
+  .answers { flex-direction: column; gap: 3svh; }
+}
+
+/* Section page: the button has become a sun in the upper corner.
+   Yes sits on the left and No on the right, as on the home page.
+   --corner is where the sun ends up, --from-x and --from-y where the button was. */
+.colour-yes { --corner: 0%; --from-x: calc(48vw - var(--size) / 2); --from-y: 58%; }
+.colour-no { --corner: 100%; --from-x: calc(52vw + var(--size) / 2); --from-y: 58%; }
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--colour) 12%, white);
+}
+/* The sunlight: full colour in the corner, fading smoothly across the screen */
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle farthest-corner at var(--corner) 0%,
+    var(--colour),
+    color-mix(in srgb, var(--colour) 80%, white) 25%,
+    color-mix(in srgb, var(--colour) 45%, white) 55%,
+    color-mix(in srgb, var(--colour) 12%, white));
+  animation: appear 1.2s ease-out;
+}
+/* The button, which flies to the corner and dissolves into the sunlight */
+.sky::after {
+  content: "";
+  position: absolute;
+  left: var(--corner);
+  top: 0%;
+  width: var(--sun);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, var(--colour) 40%, transparent);
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes rise {
+  from { left: var(--from-x); top: var(--from-y); width: var(--size); opacity: 1; }
+}
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+[data-type="section"] .site-header,
+[data-type="section"] main { width: 100%; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+[data-type="section"] main {
+  display: flex;
+  gap: 3rem;
+  padding-top: clamp(1rem, 4svh, 3rem);
+  animation: appear 0.6s 0.4s ease-out backwards;
+}
+.colour-no main { flex-direction: row-reverse; } /* title below the sun on the right */
+
+.section-title { flex: 0 0 32%; }
+.section-title h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.section-title p { margin: 1rem 0 0; max-width: 22ch; font-size: 1.25rem; line-height: 1.35; }
+.colour-no .section-title { text-align: right; }
+.colour-no .section-title p { margin-left: auto; }
+
+/* The pages of a section, as spheres in a grid */
+.spheres {
+  flex: 1;
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 2.5rem 2rem;
 }
-.sheet { display: block; height: 100%; padding: 1.25rem; background: var(--paper); border-radius: 4px; text-decoration: none; }
-a.sheet { transition: transform 0.2s ease-out; }
-a.sheet:hover, a.sheet:focus-visible { transform: translateY(-0.35rem); }
-.sheet h2 { margin: 0; font-size: 1.35rem; }
-.sheet p { margin: 0.5rem 0 0; }
-.sheet .date { font-size: 1rem; opacity: 0.75; }
-.face > .sheet.empty { height: auto; margin-top: 1.5rem; padding: 2rem 1.25rem; max-width: none; }
+.spheres a { display: block; max-width: 15rem; margin-inline: auto; text-align: center; text-decoration: none; }
+.sphere {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 12%;
+  background: radial-gradient(circle at 35% 28%, white, color-mix(in srgb, var(--colour) 45%, white) 45%, var(--colour));
+  border-radius: 50%;
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--colour) 60%, transparent);
+  transition: transform 0.3s ease-out;
+}
+.spheres a:hover .sphere, .spheres a:focus-visible .sphere { transform: scale(1.07); }
+.sphere .emoji { font-size: 3.5rem; line-height: 1.2; }
+.sphere h2 { margin: 0.25rem 0 0; font-size: 1.35rem; }
+.spheres p { margin: 1.25rem 0 0; font-size: 1rem; line-height: 1.4; }
+.spheres .date { margin-top: 0.4rem; opacity: 0.75; }
+.empty { flex: 1; margin: 0; font-size: 1.25rem; text-align: center; align-self: center; }
+
+/* Upright screens: the title sits in the sun, the spheres below it */
+@media (orientation: portrait) {
+  .colour-yes { --from-x: 50%; --from-y: 37%; }
+  .colour-no { --from-x: 50%; --from-y: 78%; }
+  [data-type="section"] main { flex-direction: column; gap: 4rem; }
+  .section-title { flex: none; }
+  .spheres, .empty { flex: none; width: 100%; }
+  .spheres { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 2rem 1.25rem; }
+  .sphere .emoji { font-size: 2.5rem; }
+  .sphere h2 { font-size: 1.1rem; }
+}
 
 /* A single page */
-.back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--folder); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
+.back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--colour); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 article { background: var(--paper); border-radius: 4px; padding: clamp(1.5rem, 6vw, 4rem); overflow-wrap: break-word; }
 article > * { max-width: 65ch; }
@@ -137,5 +255,5 @@ article h1 { margin-top: 0; font-size: clamp(2.25rem, 7vw, 3.75rem); letter-spac
 article img, article video { display: block; max-width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

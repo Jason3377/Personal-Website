@@ -6,13 +6,19 @@
 
 window.SITE = {
   name: "Jason",
-  intro: "A place for things I want to show people.",
+  question: "Are you serious?",
 
+  // Each section is one giant button on the home page.
+  // "answer" and "topics" are the words on the button.
+  // "colour" is "yes" or "no". The colours themselves are in assets/style.css.
   sections: [
     {
-      folder: "eth",
-      title: "ETH related",
-      description: "Things to do with ETH.",
+      folder: "serious",
+      colour: "yes",
+      answer: "Yes 🤓",
+      topics: ["💼 work", "📚 study", "🎓 academic formalities"],
+      title: "Serious stuffs",
+      description: "Work, study and academic formalities.",
       items: [
         // To add a page, copy the lines below, remove the // and fill them in:
         // {
@@ -24,9 +30,12 @@ window.SITE = {
       ],
     },
     {
-      folder: "miscellaneous",
-      title: "Miscellaneous",
-      description: "Everything that doesn't fit anywhere else.",
+      folder: "fun",
+      colour: "no",
+      answer: "No 😎",
+      topics: ["🎮 play", "✈️ travel", "🎉 fun stuffs"],
+      title: "Fun stuffs",
+      description: "Play, travel and everything else that is fun.",
       items: [
         {
           folder: "dnd",

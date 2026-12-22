@@ -19,14 +19,15 @@
   --ink: #17242b;
   --paper: #ffffff;
   --radius: 14px;
+
+  /* The two answers. The home page background and glow are mixed from these. */
+  --yes: #7fe09a;
+  --no: #ff948f;
 }
 
-/* Folder colours, used in this order and then repeated. */
-.colour-1 { --folder: #f5b82e; }
-.colour-2 { --folder: #7fb8e6; }
-.colour-3 { --folder: #f08a6c; }
-.colour-4 { --folder: #8cc49a; }
-.colour-5 { --folder: #c3a5dd; }
+/* Which answer an element belongs to, set by "colour" in content.js */
+.colour-yes { --colour: var(--yes); }
+.colour-no { --colour: var(--no); }
 
 * { box-sizing: border-box; }
 
@@ -62,23 +63,87 @@ main {
 
 main { padding-bottom: 5rem; }
 
-/* Home page */
-.intro { padding-block: clamp(2rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
-.intro h1 { margin: 0; font-size: clamp(4rem, 15vw, 9rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; }
-.intro p { margin: 1.25rem 0 0; max-width: 32ch; font-size: clamp(1.25rem, 2.5vw, 1.5rem); line-height: 1.35; }
+/* Home page: one question that fills the screen */
+[data-type="home"] {
+  --size: min(43vw, 70svh); /* width of a button */
+  --direction: to right;
+  background: linear-gradient(var(--direction),
+    color-mix(in srgb, var(--yes) 45%, white),
+    color-mix(in srgb, var(--no) 45%, white)) fixed;
+}
+[data-type="home"] main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  min-height: 100svh;
+  padding: 1rem;
+  overflow: hidden; /* cuts off the glow at the edge of the screen */
+}
+[data-type="home"] h1 {
+  position: relative;
+  z-index: 2; /* stays in front of the glow */
+  margin: 0;
+  font-size: clamp(2rem, min(8vw, 11svh), 6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.answers { display: flex; justify-content: center; gap: 4vw; }
 
-/* Folders */
-.drawer { list-style: none; margin: 0; padding: 0; }
-.drawer li + li { margin-top: -4.5rem; }
-.folder { display: block; text-decoration: none; transition: transform 0.2s ease-out; }
-.folder:hover, .folder:focus-visible { transform: translateY(-0.75rem); }
+/* The giant round buttons */
+.answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--colour);
+  border-radius: 50%;
+  font-size: calc(var(--size) * 0.058);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform 0.3s ease-out;
+}
+.answer .word { font-size: 3.6em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
+.answer .topic { font-weight: 500; }
 
+/* The glow behind each button, which slowly breathes */
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--colour);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--size) * 0.2) calc(var(--size) * 0.06) var(--colour);
+  animation: radiate 3s ease-in-out infinite alternate;
+}
+@keyframes radiate {
+  from { opacity: 0.5; }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+/* Under the cursor, the button grows and its glow spreads */
+.answer:hover, .answer:focus-visible { z-index: 1; transform: scale(1.07); }
+.answer:hover::before, .answer:focus-visible::before { animation-duration: 1s; }
+
+/* Upright screens, such as phones: one button above the other */
+@media (orientation: portrait) {
+  [data-type="home"] { --size: min(80vw, 38svh); --direction: to bottom; }
+  .answers { flex-direction: column; gap: 3svh; }
+}
+
+/* Section page: an open folder with sheets of paper in it */
 .tab {
   width: fit-content;
   max-width: 100%;
   margin: 0;
   padding: 0.7rem 1.5rem 0.6rem;
-  background: var(--folder);
+  background: var(--colour);
   border-radius: var(--radius) var(--radius) 0 0;
   font-size: clamp(1.35rem, 3.5vw, 1.9rem);
   font-weight: 700;
@@ -86,29 +151,12 @@ main { padding-bottom: 5rem; }
   overflow-wrap: anywhere;
 }
 .face {
-  background: var(--folder);
+  background: var(--colour);
   border-radius: 0 var(--radius) var(--radius) var(--radius);
   padding: 1rem 1.5rem 1.5rem;
 }
 .face > p { margin: 0; max-width: 60ch; }
 
-.folder .face {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-bottom: 6.5rem; /* the next folder covers the lower part */
-  align-content: flex-start;
-}
-.folder .count { font-weight: 600; }
-
-@media (min-width: 48rem) {
-  /* Stagger the tabs like in a filing drawer. */
-  .drawer .tab { margin-left: calc(var(--position) * 31%); max-width: 38%; }
-  .drawer li:not([style="--position:0"]) .face { border-top-left-radius: var(--radius); }
-}
-
-/* Section page: an open folder with sheets of paper in it */
 .open-folder { padding-top: clamp(1rem, 5vw, 3rem); }
 .open-folder .tab { font-size: clamp(1.9rem, 6vw, 3.25rem); }
 .open-folder .face { padding-bottom: 1.5rem; min-height: 50vh; }
@@ -129,7 +177,7 @@ a.sheet:hover, a.sheet:focus-visible { transform: translateY(-0.35rem); }
 .face > .sheet.empty { height: auto; margin-top: 1.5rem; padding: 2rem 1.25rem; max-width: none; }
 
 /* A single page */
-.back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--folder); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
+.back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--colour); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 article { background: var(--paper); border-radius: 4px; padding: clamp(1.5rem, 6vw, 4rem); overflow-wrap: break-word; }
 article > * { max-width: 65ch; }
@@ -137,5 +185,5 @@ article h1 { margin-top: 0; font-size: clamp(2.25rem, 7vw, 3.75rem); letter-spac
 article img, article video { display: block; max-width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, *::before { transition: none !important; animation: none !important; }
 }

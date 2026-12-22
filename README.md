@@ -5,10 +5,11 @@ Live at <https://hucheng.student.sph-test.ethz.ch>. Every change on the `main` b
 ## Outline
 
 ```
-index.html              Home page, shows one folder per section
-content.js              The list of all sections and pages  <- edit this one
-eth/                    Section "ETH related"
-miscellaneous/          Section "Miscellaneous"
+index.html              Home page, asks "Are you serious?"
+content.js              The question, the buttons and the list of all pages  <- edit this one
+serious/                Yes 🤓: work, study, academic formalities
+fun/                    No 😎: play, travel, fun stuffs
+miscellaneous/          Only forwards the old address of the D&D page
 _template/new-page/     Blank page to copy
 assets/                 Design (colours, fonts) and the code behind the menu
 ```
@@ -16,7 +17,7 @@ assets/                 Design (colours, fonts) and the code behind the menu
 Each page gets its own folder inside a section, together with its pictures:
 
 ```
-eth/
+serious/
   index.html            The section page, builds its list by itself
   my-project/
     index.html          The page
@@ -25,16 +26,14 @@ eth/
 
 ## Add a page
 
-1. Copy the folder `_template/new-page` into a section and rename it, for example `eth/my-project`. Use lowercase letters and hyphens, no spaces.
+1. Copy the folder `_template/new-page` into a section and rename it, for example `serious/my-project`. Use lowercase letters and hyphens, no spaces.
 2. Open its `index.html` and write your content.
 3. In `content.js`, add the page to the section's `items`. There is an example to copy.
 
-## Add a section
+## Change the home page
 
-1. Copy the `index.html` from `miscellaneous` into a new folder at the top level, for example `travel/index.html`.
-2. In `content.js`, copy a whole section block and change `folder`, `title` and `description`. Leave `items: []` empty.
-
-The home page and the menu update by themselves.
+- **Words and emojis:** edit `question`, `answer` and `topics` in `content.js`.
+- **Colours:** change `--yes` and `--no` at the top of `assets/style.css`. The buttons, the glow, the background and the section pages all follow.
 
 ## Good to know
 

@@ -1,0 +1,127 @@
+/* Only for the character builder. Fonts and colours come from assets/style.css. */
+
+.page { background: var(--paper); border-radius: 0 4px 4px 4px; padding: clamp(1.1rem, 4vw, 2rem); overflow-wrap: anywhere; }
+.page > :first-child { margin-top: 0; }
+.page > :last-child { margin-bottom: 0; }
+.page.title { border-radius: 4px; }
+.title h1 { margin: 0; font-size: clamp(2.25rem, 7vw, 3.75rem); letter-spacing: -0.03em; }
+.title h1 + p { margin: 0.75rem 0 0; }
+
+.card { margin-top: 1.75rem; }
+.card > .tab { font-size: 1.25rem; padding: 0.5rem 1.25rem 0.45rem; }
+.card > .page { border-top: 5px solid var(--folder); }
+.card h3 { margin: 0; font-size: 1.125rem; }
+
+.columns { display: grid; gap: 0 1.75rem; }
+.columns > * { min-width: 0; }
+@media (min-width: 48rem) { .columns { grid-template-columns: 1fr 1fr; } }
+
+.hint { font-size: 1rem; line-height: 1.4; color: #4d5b63; font-weight: 400; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.error { font-weight: 600; color: #a3211b; }
+.error:empty { display: none; }
+.warning { margin: 1rem 0 0; padding: 0.6rem 1rem; background: #fdf0cf; border-radius: 4px; }
+.credits { margin-top: 3rem; font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; }
+.credits p { max-width: 75ch; }
+
+/* Form controls */
+#app input, #app select, #app textarea, #app button, .button { font: inherit; color: inherit; }
+#app input:not([type="checkbox"]), #app select, #app textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--paper);
+  border: 1.5px solid #6d7c85;
+  border-radius: 6px;
+}
+#app textarea { display: block; resize: vertical; }
+#app input[type="checkbox"] { width: 1.2rem; height: 1.2rem; margin: 0; vertical-align: -0.15rem; accent-color: var(--ink); }
+#app button, .button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--desk);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+#app button:hover, .button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+#app .primary { background: var(--ink); color: var(--paper); font-weight: 600; }
+#app :is(input, select, textarea, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.1rem 1.5rem; }
+.fields .wide { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.field .hint { margin: 0.35rem 0 0; }
+
+/* Builder: ability scores */
+.scores { width: 100%; max-width: 38rem; border-collapse: collapse; }
+.scores th { text-align: left; font-weight: 600; }
+.scores :is(th, td) { padding: 0.3rem 0.75rem 0.3rem 0; }
+.scores td { font-variant-numeric: tabular-nums; }
+#app .scores input { width: 4.5rem; }
+.total { white-space: nowrap; }
+
+/* Builder: skills and inventory */
+.skill-picker { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 2.5rem; }
+.skill-picker li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.skill-picker label { padding-block: 0.4rem; }
+.skill-picker .expert { margin-left: auto; }
+.dot { font-weight: 800; }
+
+.starting-gear { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+.starting-gear p { margin: 0; }
+#app .gear { text-align: left; line-height: 1.35; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block: 0.5rem; }
+#app .items input[type="number"] { width: 4.5rem; }
+#app .remove { padding-inline: 0.9rem; font-weight: 700; }
+.items .worn { white-space: nowrap; }
+#app .items input[list] { flex: 1 1 8rem; width: auto; min-width: 0; }
+
+/* Character sheet */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0 0; }
+@media (min-width: 34rem) { .stats { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) { .stats { grid-template-columns: repeat(6, auto); } }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-size: 1rem; line-height: 1.25; }
+.stats dd { margin: 0; font-size: 2.25rem; font-weight: 700; line-height: 1.15; }
+.stats small { margin-left: 0.4rem; font-size: 1rem; font-weight: 400; }
+
+.abilities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1.25rem 1rem; }
+.abilities p { margin: 0; }
+.abilities .big { font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+
+.skills { width: 100%; border-collapse: collapse; }
+.skills th { text-align: left; font-weight: 400; }
+.skills td { text-align: right; font-variant-numeric: tabular-nums; }
+.skills :is(th, td) { padding-block: 0.25rem; }
+.skills small { font-size: 0.95rem; font-weight: 400; color: #4d5b63; }
+.skills .proficient :is(th, td) { font-weight: 700; }
+
+.pairs { margin: 0; }
+.pairs div { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1rem; padding-block: 0.25rem; }
+.pairs dt { font-weight: 600; }
+.pairs dd { margin: 0; }
+
+.rows, .plain, .levels { list-style: none; margin: 0; padding: 0; }
+.rows li + li { margin-top: 1rem; }
+.rows p { margin: 0; }
+.rows h2 { margin: 0; font-size: 1.35rem; }
+.title .rows { margin-top: 1.5rem; }
+.pairs + .plain { margin-top: 1rem; }
+.levels li { display: grid; grid-template-columns: 5rem 1fr; gap: 0 0.75rem; padding-block: 0.25rem; }
+.card .columns h3 { margin-bottom: 0.5rem; }
+.card .columns p + h3, .card .columns > * + * > h3:first-child { margin-top: 1.5rem; }
+@media (min-width: 48rem) { .card .columns > * + * > h3:first-child { margin-top: 0; } }
+.card .columns p { margin: 0.5rem 0 0; }
+.notes { white-space: pre-wrap; max-width: 70ch; }
+
+/* Phones */
+@media (max-width: 30rem) {
+  .scores .rest { display: none; }
+  .items .worn { order: 1; flex-basis: 100%; }
+  .scores :is(th, td) { padding-right: 0.4rem; }
+  #app .scores input { width: 3.4rem; padding-inline: 0.4rem; }
+}

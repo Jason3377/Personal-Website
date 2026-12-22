@@ -27,7 +27,14 @@ window.SITE = {
       folder: "miscellaneous",
       title: "Miscellaneous",
       description: "Everything that doesn't fit anywhere else.",
-      items: [],
+      items: [
+        {
+          folder: "dnd",
+          title: "D&D characters",
+          description: "Build a Dungeons & Dragons character with the 2024 rules and see the finished sheet.",
+          date: "2026",
+        },
+      ],
     },
   ],
 };

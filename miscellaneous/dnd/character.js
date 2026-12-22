@@ -1,0 +1,272 @@
+// Works out everything on the character sheet from what was typed into the
+// builder: modifiers, Armor Class, Hit Points, attacks and so on.
+(function () {
+  const RULES = window.RULES;
+  const ABILITIES = Object.keys(RULES.abilities);
+
+  function blank() {
+    return {
+      id: "",
+      name: "",
+      class: "",
+      level: 1,
+      subclass: "",
+      order: "",
+      alignment: "",
+      species: "",
+      customSpecies: "",
+      speciesChoice: "",
+      size: "",
+      background: "",
+      customBackground: "",
+      backgroundBonus: "",
+      scores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+      extra: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+      skills: [],
+      expertise: [],
+      inventory: [],
+      gold: 0,
+      languages: "Common",
+      spells: "",
+      notes: "",
+      hitPoints: "",
+      armorClass: "",
+    };
+  }
+
+  const modifier = (score) => Math.floor((score - 10) / 2);
+  const signed = (number) => (number < 0 ? "−" + -number : "+" + number);
+
+  // The value for the highest level reached in a table such as { 1: 2, 6: 4 }.
+  function byLevel(table, level) {
+    let value = 0;
+    for (const [from, entry] of Object.entries(table || {})) if (level >= from) value = entry;
+    return value;
+  }
+
+  // All ways to spend a background's ability increases, written as "str+2,dex+1".
+  function backgroundBonuses(background) {
+    const three = RULES.backgrounds[background]?.abilities;
+    if (!three) return [];
+    const pairs = three.flatMap((two) => three.filter((one) => one !== two).map((one) => [[two, 2], [one, 1]]));
+    return [...pairs, three.map((ability) => [ability, 1])].map((bonus) => ({
+      value: bonus.map(([ability, amount]) => ability + "+" + amount).join(),
+      label: bonus.map(([ability, amount]) => "+" + amount + " " + RULES.abilities[ability].slice(0, 3)).join(", "),
+    }));
+  }
+
+  function bonusFor(character, ability) {
+    const chosen = backgroundBonuses(character.background).find((bonus) => bonus.value === character.backgroundBonus);
+    const part = chosen?.value.split(",").find((entry) => entry.startsWith(ability));
+    return part ? Number(part.split("+")[1]) : 0;
+  }
+
+  function score(character, ability) {
+    const base = character.scores[ability];
+    const total = Math.min(30, Math.max(base, Math.min(20, base + bonusFor(character, ability))) + character.extra[ability]);
+    const capstone = { Barbarian: ["str", "con"], Monk: ["dex", "wis"] }[character.class];
+    if (character.level === 20 && capstone?.includes(ability)) return Math.max(total, Math.min(25, total + 4));
+    return total;
+  }
+
+  // Finds "Longsword" or "+1 Longsword" in the weapon or armor list.
+  function lookUp(list, name) {
+    const [, bonus, plain] = name.trim().match(/^(?:\+([1-3])\s+)?(.*)$/);
+    const found = Object.keys(list).find((entry) => entry.toLowerCase() === plain.toLowerCase());
+    return found ? { ...list[found], bonus: Number(bonus || 0) } : null;
+  }
+  const findArmor = (name) => lookUp(RULES.armor, name);
+  const findWeapon = (name) => lookUp(RULES.weapons, name);
+
+  function hasFeat(character, feat) {
+    return RULES.backgrounds[character.background]?.feat === feat ||
+      (character.species === "Human" && character.speciesChoice === feat);
+  }
+
+  function expertiseCount(character) {
+    return byLevel(RULES.expertise[character.class], character.level);
+  }
+
+  const has = (weapon, property) => weapon.properties.split(", ").some((entry) => entry.startsWith(property));
+
+  function calculate(character) {
+    const { level } = character;
+    const job = RULES.classes[character.class];
+    const species = RULES.species[character.species];
+    const background = RULES.backgrounds[character.background];
+    const order = RULES.orders[character.class]?.options[character.order] || {};
+    const isClass = (name, from) => character.class === name && level >= from;
+    const srdSubclass = character.subclass.trim().toLowerCase() === job.subclass.name.toLowerCase();
+    const draconic = isClass("Sorcerer", 3) && srdSubclass;
+
+    const proficiency = Math.ceil(level / 4) + 1;
+    const scores = {};
+    const mods = {};
+    for (const ability of ABILITIES) {
+      scores[ability] = score(character, ability);
+      mods[ability] = modifier(scores[ability]);
+    }
+
+    // Saving throws
+    const goodSaves = isClass("Monk", 14) ? ABILITIES : [...job.saves, ...(isClass("Rogue", 15) ? ["wis", "cha"] : [])];
+    const aura = isClass("Paladin", 6) ? Math.max(1, mods.cha) : 0;
+    const saves = {};
+    for (const ability of ABILITIES) {
+      const proficient = goodSaves.includes(ability);
+      saves[ability] = { proficient, bonus: mods[ability] + (proficient ? proficiency : 0) + aura };
+    }
+
+    // Skills
+    const proficientSkills = new Set([...(background?.skills || []), ...character.skills]);
+    const skills = Object.entries(RULES.skills).map(([name, ability]) => {
+      const proficient = proficientSkills.has(name);
+      const expert = proficient && expertiseCount(character) > 0 && character.expertise.includes(name);
+      let bonus = mods[ability];
+      if (expert) bonus += proficiency * 2;
+      else if (proficient) bonus += proficiency;
+      else if (isClass("Bard", 2)) bonus += Math.floor(proficiency / 2); // Jack of All Trades
+      if (order.wisdomTo?.includes(name)) bonus += Math.max(1, mods.wis);
+      return { name, ability, proficient, expert, bonus };
+    });
+
+    // Armor
+    const trained = [...job.armor, ...(order.armor ? [order.armor] : [])];
+    const worn = character.inventory.filter((item) => item.worn).map((item) => findArmor(item.name)).filter(Boolean);
+    const suit = worn.find((armor) => armor.type !== "shield");
+    const shield = worn.find((armor) => armor.type === "shield");
+    const warnings = [];
+    let armorClass;
+    if (suit) {
+      const dexterity = { light: mods.dex, medium: Math.min(2, mods.dex), heavy: 0 }[suit.type];
+      armorClass = suit.ac + suit.bonus + dexterity;
+      if (!trained.includes(suit.type)) warnings.push("No training with this armor: Disadvantage on Strength and Dexterity rolls, and no spellcasting.");
+      if (suit.noisy) warnings.push("This armor gives Disadvantage on Stealth checks.");
+      if (suit.strength > scores.str) warnings.push("This armor needs Strength " + suit.strength + ", so your Speed is 10 feet lower (already counted).");
+    } else {
+      armorClass = 10 + mods.dex;
+      if (isClass("Barbarian", 1)) armorClass = Math.max(armorClass, 10 + mods.dex + mods.con);
+      if (isClass("Monk", 1) && !shield) armorClass = Math.max(armorClass, 10 + mods.dex + mods.wis);
+      if (draconic) armorClass = Math.max(armorClass, 10 + mods.dex + mods.cha);
+    }
+    if (shield) {
+      if (trained.includes("shield")) armorClass += shield.ac + shield.bonus;
+      else warnings.push("No training with Shields, so yours doesn't add to your Armor Class.");
+    }
+
+    // Hit Points: full die at level 1, then the fixed value for each level
+    const perLevel = Math.max(1, job.hitDie / 2 + 1 + mods.con);
+    let hitPoints = Math.max(1, job.hitDie + mods.con) + perLevel * (level - 1);
+    if (character.species === "Dwarf") hitPoints += level;
+    if (draconic) hitPoints += level;
+
+    // Speed
+    let speed = species?.speed || 30;
+    if (character.species === "Elf" && character.speciesChoice === "Wood Elf") speed = 35;
+    if ((isClass("Barbarian", 5) || isClass("Ranger", 6)) && suit?.type !== "heavy") speed += 10;
+    if (isClass("Monk", 2) && !suit && !shield) speed += byLevel({ 2: 10, 6: 15, 10: 20, 14: 25, 18: 30 }, level);
+    if (suit?.strength > scores.str) speed -= 10;
+
+    // Attacks
+    const martialArts = isClass("Monk", 1) && !suit && !shield ? byLevel({ 1: 6, 5: 8, 11: 10, 17: 12 }, level) : 0;
+    const withMod = (dice, mod) => dice + (mod ? (mod < 0 ? " − " : " + ") + Math.abs(mod) : "");
+    const biggerDie = (dice) => (martialArts > Number(dice.split("d")[1]) ? "1d" + martialArts : dice);
+    const masters = job.features[1].includes("Weapon Mastery");
+
+    function attack(item) {
+      const weapon = findWeapon(item.name);
+      if (!weapon) return null;
+      const monkWeapon = martialArts && !weapon.ranged && (weapon.type === "simple" || has(weapon, "Light"));
+      const proficient = weapon.type === "simple" || order.martial || job.weapons === "Simple and Martial weapons" ||
+        ["Finesse", "Light"].some((property) => job.weapons.includes(property) && has(weapon, property));
+      const mod = has(weapon, "Finesse") || monkWeapon ? Math.max(mods.str, mods.dex) : weapon.ranged ? mods.dex : mods.str;
+      const dice = (text) => withMod(monkWeapon ? biggerDie(text) : text, mod + weapon.bonus);
+      const oneHand = dice(weapon.damage);
+      const versatile = weapon.properties.match(/Versatile \((\w+)\)/);
+      const twoHands = versatile ? dice(versatile[1]) : oneHand;
+      return {
+        name: item.name.trim(),
+        bonus: mod + weapon.bonus + (proficient ? proficiency : 0),
+        damage: oneHand + " " + weapon.kind + (twoHands !== oneHand ? " (" + twoHands + " two-handed)" : ""),
+        properties: weapon.properties,
+        mastery: masters && proficient ? weapon.mastery : "",
+        proficient,
+      };
+    }
+    const fistMod = martialArts ? Math.max(mods.str, mods.dex) : mods.str;
+    const attacks = character.inventory.map(attack).filter(Boolean);
+    attacks.push({
+      name: "Unarmed Strike",
+      bonus: fistMod + proficiency,
+      damage: (martialArts ? withMod("1d" + martialArts, fistMod) : Math.max(0, 1 + fistMod)) + " bludgeoning",
+      properties: "",
+      mastery: "",
+      proficient: true,
+    });
+
+    // Spells
+    let spellcasting = null;
+    if (job.spells) {
+      const { ability, slots, cantrips, prepared } = job.spells;
+      const pact = { count: byLevel({ 1: 1, 2: 2, 11: 3, 17: 4 }, level), level: Math.min(5, Math.ceil(level / 2)) };
+      spellcasting = {
+        ability,
+        dc: 8 + proficiency + mods[ability],
+        attack: proficiency + mods[ability],
+        cantrips: cantrips ? cantrips[level - 1] + (order.cantrips || 0) : 0,
+        prepared: prepared[level - 1],
+        slots: slots === "pact"
+          ? [{ level: pact.level, count: pact.count }]
+          : RULES.slots[slots][level - 1].map((count, index) => ({ level: index + 1, count })),
+      };
+    }
+
+    // Features and traits
+    const classFeatures = [];
+    for (let at = 1; at <= level; at++) {
+      const names = [...(job.features[at] || [])];
+      if (job.subclass.levels.includes(at)) {
+        if (srdSubclass) names.push(...(job.subclass.features[at] || []));
+        else names.push((character.subclass.trim() || "Subclass") + " feature");
+      }
+      if (names.length) classFeatures.push({ level: at, names });
+    }
+    const traits = Object.entries(species?.traits || {}).map(([name, text]) => ({ name, text }));
+    if (species?.choice && character.speciesChoice) {
+      const text = species.choice.feat ? RULES.feats[character.speciesChoice] : species.choice.options[character.speciesChoice];
+      traits.unshift({ name: species.choice.label + ": " + character.speciesChoice, text });
+    }
+    const feat = background && { name: background.feat, text: RULES.feats[background.feat.replace(/ \(.*/, "")] };
+
+    const typed = (value, automatic) => (value === "" ? automatic : Number(value));
+    return {
+      species: character.species || character.customSpecies.trim(),
+      background: character.background || character.customBackground.trim(),
+      size: species ? (species.sizes.includes(character.size) ? character.size : species.sizes[0]) : "",
+      proficiency,
+      scores,
+      mods,
+      saves,
+      skills,
+      warnings,
+      armorClass: typed(character.armorClass, armorClass),
+      hitPoints: typed(character.hitPoints, hitPoints),
+      hitDice: level + "d" + job.hitDie,
+      initiative: mods.dex + (hasFeat(character, "Alert") ? proficiency : 0),
+      speed,
+      passivePerception: 10 + skills.find((skill) => skill.name === "Perception").bonus,
+      attacks,
+      spellcasting,
+      classFeatures,
+      traits,
+      feat,
+      training: {
+        armor: ["light", "medium", "heavy", "shield"].filter((type) => trained.includes(type))
+          .map((type) => (type === "shield" ? "Shields" : type[0].toUpperCase() + type.slice(1))).join(", ") || "None",
+        weapons: order.martial ? "Simple and Martial weapons" : job.weapons,
+        tools: [...new Set([job.tools, background?.tool])].filter(Boolean).join("; ") || "None",
+      },
+    };
+  }
+
+  window.CHARACTER = { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, signed, modifier };
+})();

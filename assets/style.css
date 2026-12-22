@@ -1,0 +1,141 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212;
+}
+
+/* Main colours. Change them here and the whole site follows. */
+:root {
+  --desk: #dfe5e8;
+  --ink: #17242b;
+  --paper: #ffffff;
+  --radius: 14px;
+}
+
+/* Folder colours, used in this order and then repeated. */
+.colour-1 { --folder: #f5b82e; }
+.colour-2 { --folder: #7fb8e6; }
+.colour-3 { --folder: #f08a6c; }
+.colour-4 { --folder: #8cc49a; }
+.colour-5 { --folder: #c3a5dd; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+
+.site-header,
+main {
+  width: min(100% - 2.5rem, 58rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-header a { padding-block: 0.4rem; text-decoration: none; }
+.site-header a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.site-name { font-weight: 700; }
+
+main { padding-bottom: 5rem; }
+
+/* Home page */
+.intro { padding-block: clamp(2rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
+.intro h1 { margin: 0; font-size: clamp(4rem, 15vw, 9rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; }
+.intro p { margin: 1.25rem 0 0; max-width: 32ch; font-size: clamp(1.25rem, 2.5vw, 1.5rem); line-height: 1.35; }
+
+/* Folders */
+.drawer { list-style: none; margin: 0; padding: 0; }
+.drawer li + li { margin-top: -4.5rem; }
+.folder { display: block; text-decoration: none; transition: transform 0.2s ease-out; }
+.folder:hover, .folder:focus-visible { transform: translateY(-0.75rem); }
+
+.tab {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.7rem 1.5rem 0.6rem;
+  background: var(--folder);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.face {
+  background: var(--folder);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  padding: 1rem 1.5rem 1.5rem;
+}
+.face > p { margin: 0; max-width: 60ch; }
+
+.folder .face {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-bottom: 6.5rem; /* the next folder covers the lower part */
+  align-content: flex-start;
+}
+.folder .count { font-weight: 600; }
+
+@media (min-width: 48rem) {
+  /* Stagger the tabs like in a filing drawer. */
+  .drawer .tab { margin-left: calc(var(--position) * 31%); max-width: 38%; }
+  .drawer li:not([style="--position:0"]) .face { border-top-left-radius: var(--radius); }
+}
+
+/* Section page: an open folder with sheets of paper in it */
+.open-folder { padding-top: clamp(1rem, 5vw, 3rem); }
+.open-folder .tab { font-size: clamp(1.9rem, 6vw, 3.25rem); }
+.open-folder .face { padding-bottom: 1.5rem; min-height: 50vh; }
+.sheets {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.sheet { display: block; height: 100%; padding: 1.25rem; background: var(--paper); border-radius: 4px; text-decoration: none; }
+a.sheet { transition: transform 0.2s ease-out; }
+a.sheet:hover, a.sheet:focus-visible { transform: translateY(-0.35rem); }
+.sheet h2 { margin: 0; font-size: 1.35rem; }
+.sheet p { margin: 0.5rem 0 0; }
+.sheet .date { font-size: 1rem; opacity: 0.75; }
+.face > .sheet.empty { height: auto; margin-top: 1.5rem; padding: 2rem 1.25rem; max-width: none; }
+
+/* A single page */
+.back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--folder); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+article { background: var(--paper); border-radius: 4px; padding: clamp(1.5rem, 6vw, 4rem); overflow-wrap: break-word; }
+article > * { max-width: 65ch; }
+article h1 { margin-top: 0; font-size: clamp(2.25rem, 7vw, 3.75rem); letter-spacing: -0.03em; }
+article img, article video { display: block; max-width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

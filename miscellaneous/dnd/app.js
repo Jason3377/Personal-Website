@@ -1,8 +1,10 @@
 // The three screens: the list of saved characters, the builder and the sheet.
 // The address decides which one is shown: #list, #new, #edit-<id> or #sheet-<id>.
+// On the sheet it also holds the open tab, for example #sheet-<id>/skills.
 (function () {
   const RULES = window.RULES;
   const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, signed, modifier } = window.CHARACTER;
+  const ICONS = window.ICONS;
   const app = document.getElementById("app");
   const STORAGE = "dnd-characters";
   const OTHER = "Other";
@@ -14,10 +16,17 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE)) || [];
       // Fill in anything an older save is missing.
-      return saved.map((entry) => ({ ...blank(), ...entry })).filter((entry) => RULES.classes[entry.class]);
+      return saved.map((entry) => ({ ...blank(), ...entry, notes: readNotes(entry.notes) }))
+        .filter((entry) => RULES.classes[entry.class]);
     } catch {
       return [];
     }
+  }
+
+  // Notes used to be one piece of text. Keep it as the first note.
+  function readNotes(notes) {
+    if (Array.isArray(notes)) return notes;
+    return notes?.trim() ? [{ id: "first", title: "", text: notes.trim() }] : [];
   }
 
   function store(characters) {
@@ -42,10 +51,19 @@
     return node;
   }
 
-  // A category: a wooden plank with its name, and a panel under it.
-  function card(title, ...children) {
+  function icon(name) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    node.setAttribute("viewBox", "0 0 24 24");
+    node.setAttribute("class", "icon");
+    node.setAttribute("aria-hidden", "true");
+    node.innerHTML = ICONS[name];
+    return node;
+  }
+
+  // A category in the builder: a wooden plank with its name, and a panel under it.
+  function card(title, iconName, ...children) {
     return el("section", { class: "card" },
-      el("h2", { class: "plank" }, title),
+      el("h2", { class: "plank" }, icon(iconName), title),
       el("div", { class: "page" }, children));
   }
 
@@ -128,13 +146,13 @@
       el("form", { novalidate: true, onsubmit: save },
         el("div", { class: "page title" },
           el("h1", {}, draft.id ? "Edit character" : "New character"),
-          el("p", {}, "Rules: 2024 Dungeons & Dragons. Fill in the first two categories and add the rest whenever you like.")),
-        card("Basics", basics()),
-        card("Origin", origin()),
-        card("Ability scores", abilityScores()),
-        card("Skills", skillPicker()),
-        card("Inventory", inventory()),
-        card("Everything else", everythingElse()),
+          el("p", {}, "Rules: 2024 Dungeons & Dragons. Fill in the first two categories and add the rest whenever you like. Notes have their own tab once the character is saved.")),
+        card("Basics", "main", basics()),
+        card("Origin", "origin", origin()),
+        card("Ability scores", "abilities", abilityScores()),
+        card("Skills", "skills", skillPicker()),
+        card("Inventory", "inventory", inventory()),
+        card("Spells", "spells", field("Spells you know or have prepared", input("spells", { rows: 4 }), "One per line.")),
         el("p", { class: "error", id: "problem", role: "alert" }),
         el("div", { class: "actions" },
           el("button", { type: "submit", class: "primary" }, "Save character"),
@@ -148,6 +166,7 @@
     const order = RULES.orders[draft.class];
     const untouched = Object.values(draft.scores).every((value) => value === 10) ||
       Object.values(RULES.classes).some((entry) => entry.suggested.join() === Object.values(draft.scores).join());
+    const override = (key, label) => field(label, input(key, { type: "number", inputmode: "numeric", min: 1, max: 999 }), "Leave empty to work it out for you.");
     return el("div", { class: "fields" },
       field("Name", input("name", { maxlength: 60 })),
       field("Class", select("class", Object.keys(RULES.classes), "Choose", () => {
@@ -160,7 +179,9 @@
         "Built in: " + job.subclass.name + ". You can type any other."),
       job && el("datalist", { id: "subclasses" }, el("option", { value: job.subclass.name })),
       order && field(order.label, select("order", Object.keys(order.options), "Choose")),
-      field("Alignment", select("alignment", RULES.alignments, "Choose")));
+      field("Alignment", select("alignment", RULES.alignments, "Choose")),
+      override("hitPoints", "Hit Point maximum"),
+      override("armorClass", "Armor Class"));
   }
 
   function origin() {
@@ -173,7 +194,7 @@
         draft.size = RULES.species[draft.species]?.sizes[0] || "";
       })),
       isOther.species && field("Species name", input("customSpecies", { maxlength: 60 }),
-        "Traits aren't built in for this one, so add them under Notes. Speed is set to 30 feet."),
+        "Traits aren't built in for this one, so add them in the Notes tab. Speed is set to 30 feet."),
       choices && field(species.choice.label, select("speciesChoice", choices, "Choose")),
       species?.sizes.length > 1 && field("Size", select("size", species.sizes)),
       field("Background", originSelect("background", "customBackground", () => {
@@ -181,7 +202,8 @@
       }), background && "Gives " + background.skills.join(", ") + " and the feat " + background.feat + "."),
       isOther.background && field("Background name", input("customBackground", { maxlength: 60 }),
         "Add its ability increases in the Extra column, and tick its skills yourself."),
-      background && field("Background ability increase", select("backgroundBonus", backgroundBonuses(draft.background))));
+      background && field("Background ability increase", select("backgroundBonus", backgroundBonuses(draft.background))),
+      field("Languages", input("languages", { maxlength: 200 }), "Common plus two more."));
   }
 
   function abilityScores() {
@@ -320,16 +342,6 @@
     ];
   }
 
-  function everythingElse() {
-    const override = (key, label) => field(label, input(key, { type: "number", inputmode: "numeric", min: 1, max: 999 }), "Leave empty to work it out for you.");
-    return el("div", { class: "fields" },
-      field("Languages", input("languages", { maxlength: 200 }), "Common plus two more."),
-      override("hitPoints", "Hit Point maximum"),
-      override("armorClass", "Armor Class"),
-      el("div", { class: "wide" }, field("Spells", input("spells", { rows: 4 }), "One per line.")),
-      el("div", { class: "wide" }, field("Notes", input("notes", { rows: 5 }), "Backstory, feats, traits, anything.")));
-  }
-
   function save(event) {
     event.preventDefault();
     const problem = document.getElementById("problem");
@@ -352,7 +364,8 @@
     const characters = load();
     const id = draft.id || Date.now().toString(36);
     const position = characters.findIndex((entry) => entry.id === id);
-    const saved = { ...draft, id };
+    // Notes are edited on the sheet, so keep the newest ones.
+    const saved = { ...draft, id, notes: characters[position]?.notes || [] };
     if (position >= 0) characters[position] = saved;
     else characters.push(saved);
     if (!store(characters)) return complain("Your browser didn't allow saving. Private windows and blocked cookies can cause this.");
@@ -362,14 +375,53 @@
 
   // ---------- Character sheet ----------
 
-  function drawSheet(character) {
+  const TABS = {
+    main: ["Main", mainTab],
+    abilities: ["Abilities", abilitiesTab],
+    skills: ["Skills", skillsTab],
+    actions: ["Actions", actionsTab],
+    inventory: ["Inventory", inventoryTab],
+    spells: ["Spells", spellsTab],
+    notes: ["Notes", notesTab],
+  };
+
+  const dash = (text) => text || "–";
+  const pairs = (entries) => el("dl", { class: "pairs" }, entries.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))));
+  // The dot in front of a skill or save: filled when proficient, ringed for Expertise.
+  function mark(training) {
+    return el("span", { class: "mark " + training.toLowerCase().replace(" ", "-"), title: training }, el("span", { class: "hidden" }, training));
+  }
+
+  function drawSheet(character, openTab) {
     const sheet = calculate(character);
     const stat = (label, value, note, shape) => el("div", { class: shape }, el("dt", {}, label), el("dd", {}, String(value), note && el("small", {}, note)));
-    const dash = (text) => text || "–";
-    const pairs = (entries) => el("dl", { class: "pairs" }, entries.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))));
-    const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
-    const casting = sheet.spellcasting;
-    const spells = lines(character.spells);
+
+    const names = Object.keys(TABS);
+    const tabs = names.map((name) => el("button", {
+      type: "button", role: "tab", id: "tab-" + name, "aria-controls": "panel-" + name, onclick: () => show(name),
+    }, icon(name), el("span", {}, TABS[name][0])));
+    const panels = names.map((name) => el("div", {
+      class: "page", role: "tabpanel", id: "panel-" + name, "aria-labelledby": "tab-" + name, tabindex: 0,
+    }, TABS[name][1](character, sheet)));
+
+    function show(name) {
+      names.forEach((other, index) => {
+        tabs[index].setAttribute("aria-selected", other === name);
+        tabs[index].tabIndex = other === name ? 0 : -1;
+        panels[index].hidden = other !== name;
+      });
+      // Remember the tab in the address, so that reloading the page keeps it open.
+      history.replaceState(null, "", "#sheet-" + character.id + "/" + name);
+    }
+
+    // Arrow keys move between the tabs.
+    function move(event) {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = (tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length;
+      show(names[next]);
+      tabs[next].focus();
+    }
 
     app.replaceChildren(
       el("div", { class: "page title" },
@@ -390,78 +442,166 @@
           el("a", { class: "button primary", href: "#edit-" + character.id }, "Edit"),
           el("a", { href: "#list" }, "All characters"),
           button("Delete", () => remove(character)))),
-
-      card("Abilities",
-        el("ul", { class: "abilities" }, Object.entries(RULES.abilities).map(([ability, name]) =>
-          el("li", {},
-            el("h3", {}, name),
-            el("p", { class: "big" }, signed(sheet.mods[ability])),
-            el("p", {}, "Score " + sheet.scores[ability]),
-            el("p", {}, "Save ", el(sheet.saves[ability].proficient ? "strong" : "span", {}, signed(sheet.saves[ability].bonus)))))),
-        el("p", { class: "hint" }, "Bold saves are proficient.")),
-
-      el("div", { class: "columns" },
-        el("div", {},
-          card("Skills",
-            el("table", { class: "skills" },
-              el("thead", {}, el("tr", {}, ["Prof", "Mod", "Skill", "Bonus"].map((text) => el("th", { scope: "col" }, text)))),
-              el("tbody", {}, sheet.skills.map((skill) => {
-                const training = skill.expert ? "Expertise" : skill.proficient ? "Proficient" : "Not proficient";
-                return el("tr", {},
-                  el("td", {}, el("span", { class: "mark " + training.toLowerCase().replace(" ", "-"), title: training }, el("span", { class: "hidden" }, training))),
-                  el("td", {}, RULES.abilities[skill.ability].slice(0, 3)),
-                  el("th", { scope: "row" }, skill.name, skill.expert && el("small", {}, " Expertise")),
-                  el("td", {}, el("span", { class: "bonus" }, signed(skill.bonus))));
-              })))),
-          card("Proficiencies", pairs([
-            ["Armor", sheet.training.armor],
-            ["Weapons", sheet.training.weapons],
-            ["Tools", sheet.training.tools],
-            ["Languages", dash(character.languages.trim())],
-            ["Size", dash(sheet.size)],
-          ]))),
-        el("div", {},
-          card("Attacks", el("ul", { class: "rows" }, sheet.attacks.map((attack) =>
-            el("li", {},
-              el("h3", {}, attack.name),
-              el("p", {}, el("strong", {}, signed(attack.bonus)), " to hit, ", el("strong", {}, attack.damage)),
-              (attack.properties || attack.mastery) && el("p", { class: "hint" }, [attack.properties, attack.mastery && "Mastery: " + attack.mastery].filter(Boolean).join(". ")),
-              !attack.proficient && el("p", { class: "hint" }, "Not proficient."))))),
-          (casting || spells.length > 0) && card("Spells",
-            casting && pairs([
-              ["Ability", RULES.abilities[casting.ability]],
-              ["Save DC", String(casting.dc)],
-              ["Attack", signed(casting.attack)],
-              ...(casting.cantrips ? [["Cantrips", String(casting.cantrips)]] : []),
-              ["Prepared spells", String(casting.prepared)],
-              ["Spell slots", casting.slots.map((slot) => "Level " + slot.level + ": " + slot.count).join(", ")],
-            ]),
-            spells.length > 0
-              ? el("ul", { class: "plain" }, spells.map((spell) => el("li", {}, spell)))
-              : el("p", { class: "hint" }, "No spells written down yet.")),
-          card("Inventory",
-            el("p", {}, el("strong", {}, character.gold.toLocaleString("en") + " GP")),
-            character.inventory.length
-              ? el("ul", { class: "plain" }, character.inventory.map((item) =>
-                el("li", {}, (item.quantity > 1 ? item.quantity + " × " : "") + item.name, item.worn && el("span", { class: "hint" }, " (worn)"))))
-              : el("p", { class: "hint" }, "Nothing here yet.")))),
-
-      card("Features and traits",
-        el("div", { class: "columns" },
-          el("div", {},
-            el("h3", {}, character.class),
-            el("ol", { class: "levels" }, sheet.classFeatures.map((entry) =>
-              el("li", {}, el("span", { class: "hint" }, "Level " + entry.level), el("span", {}, entry.names.join(", "))))),
-            RULES.orders[character.class] && character.order && el("p", {}, RULES.orders[character.class].label + ": " + character.order)),
-          el("div", {},
-            el("h3", {}, dash(sheet.species)),
-            sheet.traits.length
-              ? sheet.traits.map((trait) => el("p", {}, el("strong", {}, trait.name + ". "), trait.text))
-              : el("p", { class: "hint" }, "No built-in traits for this species."),
-            sheet.feat && [el("h3", {}, sheet.background), el("p", {}, el("strong", {}, sheet.feat.name + ". "), sheet.feat.text)]))),
-
-      character.notes.trim() && card("Notes", el("p", { class: "notes" }, character.notes.trim())) || "",
+      el("div", { class: "card" },
+        el("div", { class: "plank tabs", role: "tablist", "aria-label": "Character sheet", onkeydown: move }, tabs),
+        panels),
       el("p", { class: "hint" }, "Fighting Styles, magic item effects and most feats aren't added to these numbers. For Hit Points and Armor Class, you can type your own value in the builder."));
+    show(TABS[openTab] ? openTab : "main");
+  }
+
+  function mainTab(character, sheet) {
+    const order = RULES.orders[character.class];
+    return el("div", { class: "columns" },
+      el("div", {},
+        el("h2", {}, "Proficiencies"),
+        pairs([
+          ["Armor", sheet.training.armor],
+          ["Weapons", sheet.training.weapons],
+          ["Tools", sheet.training.tools],
+          ["Languages", dash(character.languages.trim())],
+          ["Size", dash(sheet.size)],
+        ]),
+        el("h2", {}, character.class + " features"),
+        el("ol", { class: "levels" }, sheet.classFeatures.map((entry) =>
+          el("li", {}, el("span", { class: "hint" }, "Level " + entry.level), el("span", {}, entry.names.join(", "))))),
+        order && character.order && el("p", {}, order.label + ": " + character.order)),
+      el("div", {},
+        el("h2", {}, sheet.species + " traits"),
+        sheet.traits.length
+          ? sheet.traits.map((trait) => el("p", {}, el("strong", {}, trait.name + ". "), trait.text))
+          : el("p", { class: "hint" }, "No built-in traits for this species. You can write them down in Notes."),
+        sheet.feat && [el("h2", {}, sheet.background + " feat"), el("p", {}, el("strong", {}, sheet.feat.name + ". "), sheet.feat.text)]));
+  }
+
+  function abilitiesTab(character, sheet) {
+    return [
+      el("ul", { class: "abilities" }, Object.entries(RULES.abilities).map(([ability, name]) => {
+        const save = sheet.saves[ability];
+        return el("li", {},
+          el("h2", {}, name),
+          el("p", { class: "big" }, signed(sheet.mods[ability])),
+          el("p", { class: "hint" }, "Score " + sheet.scores[ability]),
+          el("p", { class: "save" }, mark(save.proficient ? "Proficient" : "Not proficient"), "Save", el("span", { class: "bonus" }, signed(save.bonus))));
+      })),
+      el("p", { class: "hint" }, "An orange dot means you are proficient in that saving throw."),
+    ];
+  }
+
+  function skillsTab(character, sheet) {
+    const half = Math.ceil(sheet.skills.length / 2);
+    const table = (skills) => el("table", { class: "skills" },
+      el("thead", {}, el("tr", {}, ["Prof", "Mod", "Skill", "Bonus"].map((text) => el("th", { scope: "col" }, text)))),
+      el("tbody", {}, skills.map((skill) => el("tr", {},
+        el("td", {}, mark(skill.expert ? "Expertise" : skill.proficient ? "Proficient" : "Not proficient")),
+        el("td", {}, RULES.abilities[skill.ability].slice(0, 3)),
+        el("th", { scope: "row" }, skill.name, skill.expert && el("small", {}, " Expertise")),
+        el("td", {}, el("span", { class: "bonus" }, signed(skill.bonus)))))));
+    return el("div", { class: "columns" }, table(sheet.skills.slice(0, half)), table(sheet.skills.slice(half)));
+  }
+
+  function actionsTab(character, sheet) {
+    return el("ul", { class: "rows grid" }, sheet.attacks.map((attack) =>
+      el("li", {},
+        el("h2", {}, attack.name),
+        el("p", {}, el("strong", {}, signed(attack.bonus)), " to hit, ", el("strong", {}, attack.damage)),
+        (attack.properties || attack.mastery) && el("p", { class: "hint" }, [attack.properties, attack.mastery && "Mastery: " + attack.mastery].filter(Boolean).join(". ")),
+        !attack.proficient && el("p", { class: "hint" }, "Not proficient."))));
+  }
+
+  function inventoryTab(character) {
+    return [
+      el("p", {}, el("strong", {}, character.gold.toLocaleString("en") + " GP")),
+      character.inventory.length
+        ? el("ul", { class: "plain" }, character.inventory.map((item) =>
+          el("li", {}, (item.quantity > 1 ? item.quantity + " × " : "") + item.name, item.worn && el("span", { class: "hint" }, " (worn)"))))
+        : el("p", { class: "hint" }, "Nothing here yet. Use Edit to add items."),
+    ];
+  }
+
+  function spellsTab(character, sheet) {
+    const casting = sheet.spellcasting;
+    const spells = character.spells.split("\n").map((line) => line.trim()).filter(Boolean);
+    return [
+      casting
+        ? pairs([
+          ["Ability", RULES.abilities[casting.ability]],
+          ["Save DC", String(casting.dc)],
+          ["Attack", signed(casting.attack)],
+          ...(casting.cantrips ? [["Cantrips", String(casting.cantrips)]] : []),
+          ["Prepared spells", String(casting.prepared)],
+          ["Spell slots", casting.slots.map((slot) => "Level " + slot.level + ": " + slot.count).join(", ")],
+        ])
+        : el("p", {}, "The " + character.class + " class doesn't cast spells by itself. Spells from a species, feat or subclass can still go here."),
+      spells.length
+        ? el("ul", { class: "plain" }, spells.map((spell) => el("li", {}, spell)))
+        : el("p", { class: "hint" }, "No spells written down yet. Use Edit to add them."),
+    ];
+  }
+
+  // Notes are written straight on the sheet and saved right away.
+  function notesTab(character) {
+    const box = el("div", { class: "notes" });
+    let notes = character.notes;
+
+    // Works on the newest saved copy, so nothing else that was saved gets lost.
+    function change(update) {
+      const characters = load();
+      const saved = characters.find((entry) => entry.id === character.id);
+      if (!saved) return false;
+      saved.notes = update(saved.notes);
+      if (!store(characters)) return false;
+      notes = saved.notes;
+      return true;
+    }
+
+    function form(note) {
+      const title = el("input", { id: "note-title", maxlength: 100, autocomplete: "off" });
+      const text = el("textarea", { id: "note-text", rows: 6 });
+      const problem = el("p", { class: "error", role: "alert" });
+      title.value = note?.title || "";
+      text.value = note?.text || "";
+      const submit = (event) => {
+        event.preventDefault();
+        const written = { id: note?.id || Date.now().toString(36), title: title.value.trim(), text: text.value.trim() };
+        if (!written.title && !written.text) {
+          problem.textContent = "Write something first.";
+          text.focus();
+          return;
+        }
+        const saved = change((list) => (list.some((entry) => entry.id === written.id)
+          ? list.map((entry) => (entry.id === written.id ? written : entry))
+          : [written, ...list]));
+        if (saved) draw();
+        else problem.textContent = "Your browser didn't allow saving. Copy your note somewhere safe before you leave this page.";
+      };
+      return el("form", { class: "note", novalidate: true, onsubmit: submit },
+        field("Title", title), field("Note", text), problem,
+        el("div", { class: "actions" },
+          el("button", { type: "submit", class: "primary" }, "Save note"),
+          button("Cancel", () => draw())));
+    }
+
+    function removeNote(note) {
+      if (!confirm("Delete this note? This can't be undone.")) return;
+      if (change((list) => list.filter((entry) => entry.id !== note.id))) draw();
+    }
+
+    // "open" is the note being edited, or "new" for an empty form.
+    function draw(open) {
+      box.replaceChildren(
+        ...(open === "new" ? [form()] : open ? [] : [button("Add a note", () => draw("new"), { class: "primary" })]),
+        ...notes.map((note) => (note === open ? form(note) : el("article", { class: "note" },
+          note.title && el("h2", {}, note.title),
+          note.text && el("p", { class: "text" }, note.text),
+          !open && el("div", { class: "actions" },
+            button("Edit", () => draw(note), { "aria-label": "Edit " + (note.title || "note") }),
+            button("Delete", () => removeNote(note), { "aria-label": "Delete " + (note.title || "note") }))))),
+        ...(notes.length || open ? [] : [el("p", { class: "hint" }, "No notes yet. Use them for your backstory, quests, people you met or anything else.")]));
+      if (open) box.querySelector(open === "new" ? "#note-title" : "#note-text").focus();
+      else if (box.isConnected) box.querySelector("button").focus({ preventScroll: true });
+    }
+    draw();
+    return box;
   }
 
   function remove(character) {
@@ -489,10 +629,10 @@
 
   function route() {
     const characters = load();
-    const [, screen, id] = location.hash.match(/^#(\w+)-?(.*)$/) || [];
+    const [, screen, id, tab] = location.hash.match(/^#(\w+)-?([^/]*)\/?(.*)$/) || [];
     const character = characters.find((entry) => entry.id === id);
     document.title = (character ? character.name : "D&D characters") + " – " + window.SITE.name;
-    if (screen === "sheet" && character) drawSheet(character);
+    if (screen === "sheet" && character) drawSheet(character, tab);
     else if (screen === "edit" && character) openBuilder(character);
     else if (screen === "new" || (!characters.length && screen !== "list")) openBuilder(blank());
     else drawList(characters);

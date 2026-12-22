@@ -28,7 +28,7 @@
       gold: 0,
       languages: "Common",
       spells: "",
-      notes: "",
+      notes: [], // each one is { id, title, text }
       hitPoints: "",
       armorClass: "",
     };

@@ -3,7 +3,9 @@
 // On the sheet it also holds the open tab, for example #sheet-<id>/skills.
 (function () {
   const RULES = window.RULES;
-  const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, signed, modifier } = window.CHARACTER;
+  const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, findWeapon, setWorn, totalGold, signed, modifier } = window.CHARACTER;
+  const { actionsFor } = window.ACTIONS;
+  const BUTTONS = window.BUTTONS;
   const ICONS = window.ICONS;
   const app = document.getElementById("app");
   const STORAGE = "dnd-characters";
@@ -47,7 +49,12 @@
       else if (typeof value === "boolean") node.toggleAttribute(key, value);
       else if (value != null) node.setAttribute(key, value);
     }
-    node.append(...children.flat(Infinity).filter((child) => child != null && child !== false));
+    return fill(node, children);
+  }
+
+  // Replaces what is inside a part of the page. Leaves out anything empty.
+  function fill(node, ...children) {
+    node.replaceChildren(...children.flat(Infinity).filter((child) => child != null && child !== false));
     return node;
   }
 
@@ -294,6 +301,11 @@
   const canWear = (name) => Boolean(findArmor(name)) &&
     !draft.inventory.some((item) => item.worn && findArmor(item.name) && isShield(item.name) === isShield(name));
 
+  // Everything that can be put on or held: weapons, armor, and clothes and jewellery by their name.
+  const isWeapon = (name) => Boolean(findWeapon(name));
+  const WEARABLE = /\b(amulet|belt|boots|bracers|brooch|cape|circlet|cloak|clothes|costume|crown|gauntlets|girdle|gloves|goggles|hat|headband|helm|helmet|mantle|mask|medallion|necklace|periapt|ring|robe|robes|slippers|vestments)\b/i;
+  const canEquip = (name) => isWeapon(name) || Boolean(findArmor(name)) || WEARABLE.test(name);
+
   function inventory() {
     const gearButtons = [[draft.class, RULES.classes[draft.class]], [draft.background, RULES.backgrounds[draft.background]]]
       .filter(([, source]) => source)
@@ -306,20 +318,23 @@
       const name = el("input", { id: "item-" + index, list: "items", maxlength: 80, autocomplete: "off", "aria-label": "Item " + (index + 1) });
       name.value = item.name;
       const wornBox = el("input", { type: "checkbox", id: "worn-" + index, onchange: (event) => {
-        // Only one suit of armor and one Shield at a time.
-        if (event.target.checked) draft.inventory.forEach((other) => { if (isShield(other.name) === isShield(item.name)) other.worn = false; });
-        item.worn = event.target.checked;
+        setWorn(draft.inventory, item, event.target.checked);
         drawBuilder();
       } });
       wornBox.checked = item.worn;
-      const worn = el("label", { class: "worn" }, wornBox, " Worn");
-      worn.hidden = !findArmor(item.name);
+      const wornText = el("span", {});
+      const worn = el("label", { class: "worn" }, wornBox, " ", wornText);
+      const updateWorn = () => {
+        worn.hidden = !canEquip(item.name);
+        wornText.textContent = isWeapon(item.name) ? "In hand" : "Worn";
+      };
+      updateWorn();
       name.addEventListener("input", () => {
         item.worn = false;
         item.name = name.value;
         item.worn = canWear(item.name);
         wornBox.checked = item.worn;
-        worn.hidden = !findArmor(item.name);
+        updateWorn();
       });
       const quantity = number("quantity-" + index, item.quantity, 1, 9999, (value) => { item.quantity = value; });
       quantity.setAttribute("aria-label", "Quantity of item " + (index + 1));
@@ -392,26 +407,24 @@
     return el("span", { class: "mark " + training.toLowerCase().replace(" ", "-"), title: training }, el("span", { class: "hidden" }, training));
   }
 
-  function drawSheet(character, openTab) {
-    const sheet = calculate(character);
-    const stat = (label, value, note, shape) => el("div", { class: shape }, el("dt", {}, label), el("dd", {}, String(value), note && el("small", {}, note)));
+  // A row of tabs with a panel for each. "entries" is a list of [key, label, icon or null, content].
+  // Returns the bar and the panels, and runs "onshow" with the key of the tab that opens.
+  function makeTabs({ prefix, label, className, panelClass, open, onshow }, entries) {
+    const keys = entries.map(([key]) => key);
+    const tabs = entries.map(([key, text, iconName]) => el("button", {
+      type: "button", role: "tab", id: prefix + "tab-" + key, "aria-controls": prefix + "panel-" + key, onclick: () => show(key),
+    }, iconName && icon(iconName), el("span", {}, text)));
+    const panels = entries.map(([key, , , content]) => el("div", {
+      class: panelClass, role: "tabpanel", id: prefix + "panel-" + key, "aria-labelledby": prefix + "tab-" + key, tabindex: 0,
+    }, content));
 
-    const names = Object.keys(TABS);
-    const tabs = names.map((name) => el("button", {
-      type: "button", role: "tab", id: "tab-" + name, "aria-controls": "panel-" + name, onclick: () => show(name),
-    }, icon(name), el("span", {}, TABS[name][0])));
-    const panels = names.map((name) => el("div", {
-      class: "page", role: "tabpanel", id: "panel-" + name, "aria-labelledby": "tab-" + name, tabindex: 0,
-    }, TABS[name][1](character, sheet)));
-
-    function show(name) {
-      names.forEach((other, index) => {
-        tabs[index].setAttribute("aria-selected", other === name);
-        tabs[index].tabIndex = other === name ? 0 : -1;
-        panels[index].hidden = other !== name;
+    function show(key) {
+      keys.forEach((other, index) => {
+        tabs[index].setAttribute("aria-selected", other === key);
+        tabs[index].tabIndex = other === key ? 0 : -1;
+        panels[index].hidden = other !== key;
       });
-      // Remember the tab in the address, so that reloading the page keeps it open.
-      history.replaceState(null, "", "#sheet-" + character.id + "/" + name);
+      onshow(key);
     }
 
     // Arrow keys move between the tabs.
@@ -419,34 +432,80 @@
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step) return;
       const next = (tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length;
-      show(names[next]);
+      show(keys[next]);
       tabs[next].focus();
     }
 
-    app.replaceChildren(
-      el("div", { class: "page title" },
-        el("h1", {}, character.name),
-        el("p", {}, [
-          "Level " + character.level + " " + sheet.species + " " + character.class + (character.level >= 3 && character.subclass.trim() ? " (" + character.subclass.trim() + ")" : ""),
-          sheet.background, character.alignment,
-        ].filter(Boolean).join(" · ")),
-        el("dl", { class: "stats" },
-          stat("Armor Class", sheet.armorClass, null, "shield"),
-          stat("Hit Points", sheet.hitPoints, sheet.hitDice + " Hit Dice"),
-          stat("Initiative", signed(sheet.initiative), null, "hexagon"),
-          stat("Speed", sheet.speed, "feet"),
-          stat("Proficiency", signed(sheet.proficiency)),
-          stat("Passive Perception", sheet.passivePerception)),
-        sheet.warnings.map((warning) => el("p", { class: "warning" }, warning)),
-        el("div", { class: "actions" },
-          el("a", { class: "button primary", href: "#edit-" + character.id }, "Edit"),
-          el("a", { href: "#list" }, "All characters"),
-          button("Delete", () => remove(character)))),
-      el("div", { class: "card" },
-        el("div", { class: "plank tabs", role: "tablist", "aria-label": "Character sheet", onkeydown: move }, tabs),
-        panels),
+    const bar = el("div", { class: className, role: "tablist", "aria-label": label, onkeydown: move }, tabs);
+    show(keys.includes(open) ? open : keys[0]);
+    return { bar, panels };
+  }
+
+  function drawSheet(character, openTab) {
+    let sheet = calculate(character);
+    const header = el("div", { class: "page title" });
+    const problem = el("p", { class: "error", role: "alert" });
+
+    // Saves a change made on the sheet itself, such as putting on a Shield.
+    // It works on the newest saved copy, so nothing else that was saved gets lost.
+    function save(update) {
+      const characters = load();
+      const saved = characters.find((entry) => entry.id === character.id);
+      if (saved) update(saved);
+      const done = Boolean(saved) && store(characters);
+      if (done) Object.assign(character, saved);
+      problem.textContent = done ? "" : "Your browser didn't allow saving, so this change is not kept.";
+    }
+
+    // Saves a change that affects other numbers, then draws the sheet again.
+    function change(update) {
+      save(update);
+      sheet = calculate(character);
+      const focused = document.activeElement?.id;
+      fill(header, sheetHeader(character, sheet), problem);
+      names.forEach((name, index) => {
+        // Notes keep themselves up to date, and one may be half written.
+        if (name !== "notes") fill(panels[index], content(name));
+      });
+      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+    }
+
+    const names = Object.keys(TABS);
+    const content = (name) => TABS[name][1](character, sheet, { save, change });
+    const { bar, panels } = makeTabs({
+      prefix: "", label: "Character sheet", className: "plank tabs", panelClass: "page", open: openTab,
+      // Remember the tab in the address, so that reloading the page keeps it open.
+      onshow: (name) => history.replaceState(null, "", "#sheet-" + character.id + "/" + name),
+    }, names.map((name) => [name, TABS[name][0], name, content(name)]));
+
+    fill(app,
+      fill(header, sheetHeader(character, sheet), problem),
+      el("div", { class: "card" }, bar, panels),
       el("p", { class: "hint" }, "Fighting Styles, magic item effects and most feats aren't added to these numbers. For Hit Points and Armor Class, you can type your own value in the builder."));
-    show(TABS[openTab] ? openTab : "main");
+  }
+
+  // The name and the key numbers, which stay visible above every tab.
+  function sheetHeader(character, sheet) {
+    const stat = (label, value, note, shape) => el("div", { class: shape }, el("dt", {}, label), el("dd", {}, String(value), note && el("small", {}, note)));
+    return [
+      el("h1", {}, character.name),
+      el("p", {}, [
+        "Level " + character.level + " " + sheet.species + " " + character.class + (character.level >= 3 && character.subclass.trim() ? " (" + character.subclass.trim() + ")" : ""),
+        sheet.background, character.alignment,
+      ].filter(Boolean).join(" · ")),
+      el("dl", { class: "stats" },
+        stat("Armor Class", sheet.armorClass, null, "shield"),
+        stat("Hit Points", sheet.hitPoints, sheet.hitDice + " Hit Dice"),
+        stat("Initiative", signed(sheet.initiative), null, "hexagon"),
+        stat("Speed", sheet.speed, "feet"),
+        stat("Proficiency", signed(sheet.proficiency)),
+        stat("Passive Perception", sheet.passivePerception)),
+      sheet.warnings.map((warning) => el("p", { class: "warning" }, warning)),
+      el("div", { class: "actions" },
+        el("a", { class: "button primary", href: "#edit-" + character.id }, "Edit"),
+        el("a", { href: "#list" }, "All characters"),
+        button("Delete", () => remove(character))),
+    ];
   }
 
   function mainTab(character, sheet) {
@@ -499,23 +558,140 @@
     return el("div", { class: "columns" }, table(sheet.skills.slice(0, half)), table(sheet.skills.slice(half)));
   }
 
-  function actionsTab(character, sheet) {
-    return el("ul", { class: "rows grid" }, sheet.attacks.map((attack) =>
-      el("li", {},
-        el("h2", {}, attack.name),
-        el("p", {}, el("strong", {}, signed(attack.bonus)), " to hit, ", el("strong", {}, attack.damage)),
-        (attack.properties || attack.mastery) && el("p", { class: "hint" }, [attack.properties, attack.mastery && "Mastery: " + attack.mastery].filter(Boolean).join(". ")),
-        !attack.proficient && el("p", { class: "hint" }, "Not proficient."))));
+  // ---------- Actions tab ----------
+
+  const ACTION_TABS = { action: "Actions", bonus: "Bonus actions", reaction: "Reactions", other: "Other" };
+  let openActions = "action"; // the subtab that was open last
+
+  function actionsTab(character, sheet, { change }) {
+    const actions = actionsFor(character, sheet);
+    const { bar, panels } = makeTabs({
+      prefix: "actions-", label: "Kinds of actions", className: "subtabs", open: openActions,
+      onshow: (type) => { openActions = type; },
+    }, Object.entries(ACTION_TABS).map(([type, label]) => [type, label, null, [
+      type === "action" && [
+        attackTable(sheet.attacks),
+        !character.inventory.some((item) => item.worn && isWeapon(item.name)) &&
+          el("p", { class: "hint" }, "No weapon in hand. Say yes to one in the Inventory tab and it shows up here."),
+      ],
+      actionList(actions.filter((action) => action.type === type), character, change),
+    ]]));
+    return [bar, panels];
   }
 
-  function inventoryTab(character) {
+  // The weapons in hand: range, what to roll, and damage with an icon for its type.
+  function attackTable(attacks) {
+    return el("table", { class: "attacks" },
+      el("thead", {}, el("tr", {}, ["Attack", "Range", "Hit / DC", "Damage"].map((text) => el("th", { scope: "col" }, text)))),
+      el("tbody", {}, attacks.map((attack) => {
+        const notes = [attack.properties, attack.mastery && "Mastery: " + attack.mastery, !attack.proficient && "Not proficient"];
+        return el("tr", {},
+          el("th", { scope: "row" }, attack.name, el("small", {}, notes.filter(Boolean).join(". "))),
+          el("td", {}, attack.range),
+          el("td", {}, el("span", { class: "bonus" }, attack.hit)),
+          el("td", {}, el("div", { class: "damage" },
+            ICONS[attack.kind] && icon(attack.kind),
+            el("span", {}, el("strong", {}, attack.damage), " " + attack.kind,
+              attack.twoHands && el("small", {}, attack.twoHands + " with two hands")))));
+      })));
+  }
+
+  function actionList(actions, character, change) {
+    if (!actions.length) return el("p", { class: "hint" }, "Nothing here at this level.");
+    const shown = new Set(); // pools that already have their buttons in this list
+    const uses = (action) => {
+      if (!action.uses) return null;
+      const { pool } = action.uses;
+      if (shown.has(pool)) return el("p", { class: "hint" }, "Spends " + pool + ", see above.");
+      shown.add(pool);
+      return usageButtons(action, character, change);
+    };
+    return el("ul", { class: "rows grid" }, actions.map((action) => el("li", {},
+      el("h2", {}, action.name, action.badge && el("span", { class: "bonus" }, action.badge)),
+      uses(action),
+      el("p", {}, action.text))));
+  }
+
+  // One round button per use. Second Wind and Tactical Mind share a pool, so they
+  // show the same buttons in their own subtabs.
+  function usageButtons({ name, uses }, character, change) {
+    const { pool, count, back } = uses;
+    const used = Math.min(count, character.used[pool] || 0);
+    const buttons = Array.from({ length: count }, (_, index) => {
+      const node = BUTTONS.usage(pool + ", use " + (index + 1) + " of " + count, index < used, (nowUsed) =>
+        change((saved) => { saved.used[pool] = Math.max(0, Math.min(count, used + (nowUsed ? 1 : -1))); }));
+      node.id = "use-" + (name + "-" + index).replaceAll(" ", "-");
+      return node;
+    });
+    return el("div", { class: "uses" },
+      el("div", { role: "group", "aria-label": pool + ", " + (count - used) + " of " + count + " left" }, buttons),
+      el("p", { class: "hint" }, (pool === name ? "" : pool + ". ") + back));
+  }
+
+  // ---------- Inventory tab ----------
+
+  const COINS = { pp: "Platinum (PP)", gp: "Gold (GP)", ep: "Electrum (EP)", sp: "Silver (SP)", cp: "Copper (CP)" };
+
+  function inventoryTab(character, sheet, tools) {
+    const groups = { "Weapons": [], "Armor and clothes": [], "Everything else": [] };
+    character.inventory.forEach((item, index) => {
+      const group = isWeapon(item.name) ? "Weapons" : canEquip(item.name) ? "Armor and clothes" : "Everything else";
+      groups[group].push(itemRow(item, index, tools));
+    });
     return [
-      el("p", {}, el("strong", {}, character.gold.toLocaleString("en") + " GP")),
+      purse(character, tools),
+      Object.entries(groups).filter(([, rows]) => rows.length).map(([title, rows]) => [
+        el("h2", { class: "group" }, title),
+        el("ul", { class: "belongings" }, rows),
+      ]),
       character.inventory.length
-        ? el("ul", { class: "plain" }, character.inventory.map((item) =>
-          el("li", {}, (item.quantity > 1 ? item.quantity + " × " : "") + item.name, item.worn && el("span", { class: "hint" }, " (worn)"))))
-        : el("p", { class: "hint" }, "Nothing here yet. Use Edit to add items."),
+        ? el("p", { class: "hint" }, "A filled button means you have it on or in your hand. Those weapons are in the Actions tab, and that armor counts for your Armor Class.")
+        : el("p", { class: "hint" }, "No items yet. Use Edit to add some."),
     ];
+  }
+
+  // The total, and a box for each kind of coin. Changes are saved right away.
+  function purse(character, { save }) {
+    const total = el("strong", {});
+    const update = () => { total.textContent = totalGold(character).toLocaleString("en") + " GP"; };
+    update();
+    return [
+      el("p", { class: "total-money" }, total, " in total"),
+      el("div", { class: "purse" }, Object.entries(COINS).map(([coin, label]) => {
+        const amount = coin === "gp" ? character.gold : character.coins[coin];
+        return field(label, number("coins-" + coin, amount, 0, 9999999, (value) => {
+          save((saved) => {
+            if (coin === "gp") saved.gold = value;
+            else saved.coins[coin] = value;
+          });
+          update();
+        }));
+      })),
+    ];
+  }
+
+  function itemRow(item, index, { change }) {
+    const equip = canEquip(item.name) && BUTTONS.yesNo((isWeapon(item.name) ? "Hold " : "Wear ") + item.name, item.worn, (yes) =>
+      change((saved) => {
+        const same = saved.inventory[index];
+        if (same?.name === item.name) setWorn(saved.inventory, same, yes);
+      }));
+    if (equip) equip.id = "equip-" + index;
+    return el("li", {},
+      equip,
+      el("div", {},
+        el("span", {}, item.name, item.quantity > 1 && el("span", { class: "hint" }, " × " + item.quantity)),
+        el("p", { class: "hint" }, describeItem(item.name))));
+  }
+
+  // One line about an item, as far as the rules know it.
+  function describeItem(name) {
+    const weapon = findWeapon(name);
+    if (weapon) return [weapon.damage + " " + weapon.kind, weapon.properties].filter(Boolean).join(". ");
+    const armor = findArmor(name);
+    if (armor?.type === "shield") return "+" + (armor.ac + armor.bonus) + " Armor Class";
+    if (armor) return armor.type[0].toUpperCase() + armor.type.slice(1) + " armor, Armor Class " + (armor.ac + armor.bonus);
+    return "";
   }
 
   function spellsTab(character, sheet) {
@@ -537,6 +713,8 @@
         : el("p", { class: "hint" }, "No spells written down yet. Use Edit to add them."),
     ];
   }
+
+  // ---------- Notes tab ----------
 
   // Notes are written straight on the sheet and saved right away.
   function notesTab(character) {

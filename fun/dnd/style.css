@@ -253,3 +253,48 @@ a:focus-visible { outline-color: var(--accent); }
   .scores :is(th, td) { padding-right: 0.4rem; }
   #app .scores input { width: 3.4rem; padding-inline: 0.4rem; }
 }
+
+/* ---------- Actions and Inventory tabs ---------- */
+
+/* The subtabs: Actions, Bonus actions, Reactions, Other */
+.subtabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+@media (min-width: 40rem) { .subtabs { grid-template-columns: repeat(4, 1fr); } }
+#app .subtabs button { padding-inline: 0.5rem; background: var(--well); font-weight: 600; }
+#app .subtabs [aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* Weapons in hand */
+.attacks { width: 100%; margin-bottom: 1.5rem; border-collapse: collapse; }
+.attacks + .hint { margin-top: 0; }
+.attacks :is(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.attacks tr { border-bottom: 1px solid var(--line); }
+.attacks thead th { font-size: 0.8125rem; color: var(--quiet); text-transform: uppercase; }
+.attacks tbody th { font-weight: 600; }
+.attacks .bonus { white-space: nowrap; }
+.attacks small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--quiet); }
+.damage { display: flex; gap: 0.5rem; }
+.damage .icon { color: var(--accent); }
+
+/* The list of actions */
+#panel-actions .rows { gap: 1.5rem 1.75rem; }
+#panel-actions .rows h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+#panel-actions .rows .bonus { font-size: 0.9375rem; }
+.uses { margin-block: 0.35rem; }
+.uses .round:first-child { margin-left: 0; }
+
+/* Coins and items */
+.total-money { margin: 0 0 1rem; }
+.total-money strong { font-size: 1.75rem; }
+.purse { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; }
+#app .group { margin: 1.75rem 0 0.25rem; }
+.belongings { list-style: none; margin: 0 0 1rem; padding: 0; }
+.belongings li { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.belongings p { margin: 0; }
+.belongings p:empty { display: none; }
+
+/* On phones, each weapon becomes a small block instead of a table row */
+@media (max-width: 34rem) {
+  .attacks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .attacks tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
+  .attacks tbody :is(th, td) { padding: 0; }
+  .attacks tbody th { flex-basis: 100%; }
+}

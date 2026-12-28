@@ -1,4 +1,12 @@
-Features to implement: 
+For keeping features to implement. 
+Delete the item only when implemented! Only delete the bullet point! Add bullet points if needed.
+
+## UI elements (highest prio)
+Add UI elements:
+- round buttons which is hollow, then becomes filled and has a white cross when clicked. Native color of the site (orange for now) This is for usage of skills, e.g. second wind. 
+- Same buttom, but instead of cross, a smaller white circle (1/3 diameter) in the middle (so a ring of orange)
+- 
+
 
 ## Codebase implementation (highest prio)
 Add the following to the codebase, don't need to implement, just organize it in a way that I can add further features referencing these: 
@@ -14,6 +22,8 @@ Auto assign new skill/trait/uses etc.
 
 ### Action tab (high prio)
 Action in combat: 
+
+### Long and short rest (medium prio)
 
 ### Customization (medium prio)
 Custom feat, custom weapon, custom armor, custom item, custom backstory, 

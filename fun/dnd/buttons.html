@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- A page to look at the round buttons while working on them. Nothing links to it. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Round buttons</title>
+  <link rel="stylesheet" href="../../assets/style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <main>
+    <div id="app">
+      <div class="page title">
+        <h1>Round buttons</h1>
+        <p>Click them to fill them.</p>
+      </div>
+      <section class="card">
+        <h2 class="plank">Usage button</h2>
+        <div class="page" id="usage"></div>
+      </section>
+      <section class="card">
+        <h2 class="plank">Yes/No button</h2>
+        <div class="page" id="yes-no"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="buttons.js"></script>
+  <script>
+    // One hollow and one filled button of each kind.
+    document.getElementById("usage").append(
+      BUTTONS.usage("Second Wind, use 1", false),
+      BUTTONS.usage("Second Wind, use 2", true));
+    document.getElementById("yes-no").append(
+      BUTTONS.yesNo("Wear the Leather Armor", false),
+      BUTTONS.yesNo("Wear the Shield", true));
+  </script>
+</body>
+</html>

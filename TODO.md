@@ -21,7 +21,7 @@ Add the following to the codebase, don't need to implement, just organize it in 
 Auto assign new skill/trait/uses etc.
 
 ### Action tab (high prio)
-Action in combat: 
+All actions in combat (e.g. dodge, grapple, hide etc.). Display all weapons in hand, their range, DC/hit, damage and damage type (use icons). Subtabs: Bonus actions, reactions, other (like tactical mind)
 
 ### Long and short rest (medium prio)
 

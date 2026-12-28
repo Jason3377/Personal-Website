@@ -34,6 +34,7 @@
       notes: [], // each one is { id, title, text }
       custom: [], // homemade feats, weapons, armor and items, explained in customization.js
       backstory: "", // written in Markdown
+      health: { lost: 0, temp: 0, diceUsed: 0, exhaustion: 0 }, // explained in rest.js
       hitPoints: "",
       armorClass: "",
     };
@@ -152,7 +153,13 @@
     // "values", which start as the plain numbers, without any customization.
     const values = { level, proficiency: Math.ceil(level / 4) + 1, speed: 0 };
     for (const ability of ABILITIES) values[ability] = modifier(score(character, ability));
-    const { tune, rollWith, grants } = CUSTOM.tuner(character, values);
+    // Each level of Exhaustion takes 2 off every d20 roll and 5 feet off the Speed.
+    const tired = character.health.exhaustion;
+    const exhaustion = tired ? [
+      ...["attacks", "saves", "checks", "spellAttack"].map((target) => ({ target, how: "add", amount: String(-2 * tired) })),
+      { target: "speed", how: "add", amount: String(-5 * tired) },
+    ] : [];
+    const { tune, rollWith, grants } = CUSTOM.tuner(character, values, exhaustion);
 
     const proficiency = tune("proficiency", values.proficiency);
     const scores = {};
@@ -201,9 +208,11 @@
     const suit = worn.find((armor) => armor.type !== "shield");
     const shield = worn.find((armor) => armor.type === "shield");
     const warnings = [];
+    if (tired >= 6) warnings.push("Exhaustion level 6 means your character dies.");
+    else if (tired) warnings.push("Exhaustion takes " + 2 * tired + " off your d20 rolls and " + 5 * tired + " feet off your Speed (already counted).");
     let armorClass;
     if (suit) {
-      const dexterity = { light: mods.dex, medium: Math.min(2, mods.dex), heavy: 0 }[suit.type];
+      const dexterity = suit.dexterity === false ? 0 : { light: mods.dex, medium: Math.min(2, mods.dex), heavy: 0 }[suit.type];
       armorClass = suit.ac + suit.bonus + dexterity;
       if (!suit.trained && !trained.includes(suit.type)) warnings.push("No training with this armor: Disadvantage on Strength and Dexterity rolls, and no spellcasting.");
       if (suit.noisy) warnings.push("This armor gives Disadvantage on Stealth checks.");
@@ -254,11 +263,16 @@
       if (!weapon) return null;
       const hitKeys = ["attacks", weapon.ranged ? "ranged" : "melee"];
       const damageKeys = ["damage", weapon.ranged ? "rangedDamage" : "meleeDamage"];
-      const monkWeapon = martialArts && !weapon.ranged && (weapon.type === "simple" || has(weapon, "Light"));
-      const proficient = weapon.trained || weapon.type === "simple" || order.martial || job.weapons === "Simple and Martial weapons" ||
+      // A homemade weapon says for itself what it profits from.
+      const own = weapon.custom;
+      const others = !own || weapon.others; // bonuses from other items, feats and features
+      const change = (keys, number) => (others ? tune(keys, number) : number);
+      const monkWeapon = others && martialArts && !weapon.ranged && (weapon.type === "simple" || has(weapon, "Light"));
+      const proficient = own ? weapon.proficient : weapon.type === "simple" || order.martial || job.weapons === "Simple and Martial weapons" ||
         ["Finesse", "Light"].some((property) => job.weapons.includes(property) && has(weapon, property));
-      const mod = weapon.ability ? mods[weapon.ability] : has(weapon, "Finesse") || monkWeapon ? Math.max(mods.str, mods.dex) : weapon.ranged ? mods.dex : mods.str;
-      const dice = (text) => withMod(monkWeapon ? biggerDie(text) : text, tune(damageKeys, mod + weapon.bonus));
+      const training = proficient ? proficiency * (own && weapon.expertise ? 2 : 1) : 0;
+      const mod = own && !weapon.addAbility ? 0 : weapon.ability ? mods[weapon.ability] : has(weapon, "Finesse") || monkWeapon ? Math.max(mods.str, mods.dex) : weapon.ranged ? mods.dex : mods.str;
+      const dice = (text) => withMod(monkWeapon ? biggerDie(text) : text, change(damageKeys, mod + weapon.bonus));
       const oneHand = dice(weapon.damage);
       const versatile = weapon.properties.match(/Versatile \((\w+)\)/);
       const twoHands = versatile ? dice(versatile[1]) : oneHand;
@@ -266,14 +280,15 @@
         name: item.name.trim(),
         quantity: item.quantity || 1,
         range: rangeOf(weapon),
-        hit: signed(tune(hitKeys, mod + weapon.bonus + (proficient ? proficiency : 0))),
-        roll: rollWith(hitKeys),
+        hit: signed(change(hitKeys, mod + weapon.bonus + training) - (others ? 0 : 2 * tired)),
+        dc: weapon.save ? "DC " + change("featureDC", CUSTOM.evaluate(weapon.saveDC, values)) + " " + RULES.abilities[weapon.save].slice(0, 3) : "",
+        roll: others ? rollWith(hitKeys) : "",
         damage: oneHand,
         twoHands: twoHands !== oneHand ? twoHands : "",
         kind: weapon.kind,
         extra: weapon.extra,
         properties: weapon.properties,
-        mastery: weapon.custom || (masters && proficient) ? weapon.mastery : "",
+        mastery: own || (masters && proficient) ? weapon.mastery : "",
         light: has(weapon, "Light"),
         proficient,
       };
@@ -343,6 +358,7 @@
 
     const typed = (value, automatic) => (value === "" ? automatic : Number(value));
     const perception = skills.find((skill) => skill.name === "Perception");
+    const hitDiceCount = Math.max(0, tune("hitDice", level));
     const passiveBonus = { Advantage: 5, Disadvantage: -5 }[perception.roll] || 0;
     const initiativeKeys = ["checks", "check:dex", "initiative"]; // Initiative is a Dexterity check
     return {
@@ -361,13 +377,15 @@
       warnings,
       armorClass: tune("armorClass", typed(character.armorClass, armorClass)),
       hitPoints: Math.max(1, tune("hitPoints", typed(character.hitPoints, hitPoints))),
-      hitDice: Math.max(0, tune("hitDice", level)) + "d" + job.hitDie,
+      hitDie: { count: hitDiceCount, sides: job.hitDie },
+      hitDice: hitDiceCount + "d" + job.hitDie,
       initiative: tune(initiativeKeys, mods.dex + (hasFeat(character, "Alert") ? proficiency : 0)),
       initiativeRoll: rollWith(initiativeKeys),
       speed,
       otherSpeeds,
-      passivePerception: tune("passivePerception", 10 + perception.bonus + passiveBonus),
+      passivePerception: tune("passivePerception", 10 + perception.bonus + 2 * tired + passiveBonus),
       attacks,
+      attackWith: attack, // works out any weapon, also one that isn't in hand
       unarmedDC,
       spellcasting,
       spellSlots: spellSlots.filter((slot) => slot.count > 0),

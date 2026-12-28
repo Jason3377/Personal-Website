@@ -20,8 +20,7 @@
 // 2. Where the number is worked out, wrap it: tune("yourTarget", number). On the
 //    sheet this is sheet.tune(...).
 //
-// FOR SHORT AND LONG RESTS
-// CUSTOM.rest(character, "short") or "long" gives back the uses that return then.
+// Short and Long Rests are in rest.js.
 (function () {
   const RULES = window.RULES;
 
@@ -58,9 +57,12 @@
         type: "simple", ranged: false, damage: "1d6", versatile: "1d8", kind: "slashing", extra: "",
         ability: "", // empty means Strength or Dexterity, following the normal rules
         bonus: 0, properties: [], range: "", mastery: "",
-        trained: true, // proficient, whatever the class says
+        save: "", // the ability a target saves with, empty for none
+        saveDC: "8 + proficiency + str",
+        // What it profits from. "others" are bonuses from other items, feats and features.
+        proficient: true, expertise: false, addAbility: true, others: true,
       },
-      armor: { type: "light", ac: 11, bonus: 0, strength: 0, noisy: false, trained: true },
+      armor: { type: "light", ac: 11, bonus: 0, strength: 0, noisy: false, trained: true, dexterity: true },
       effects: [],
       uses: { count: "", back: "short" },
       actions: [],
@@ -205,10 +207,11 @@
 
   const active = (character) => character.custom.filter((entry) => entry.worn);
 
-  // Makes the functions that calculate() uses. "values" are the numbers for formulas.
+  // Makes the functions that calculate() uses. "more" are effects that don't come from a
+  // customization, such as Exhaustion. "values" are the numbers for formulas.
   // It may change them later, and formulas then use the new ones.
-  function tuner(character, values) {
-    const effects = active(character).flatMap((entry) => entry.effects);
+  function tuner(character, values, more = []) {
+    const effects = [...active(character).flatMap((entry) => entry.effects), ...more];
     const about = (keys, how) => effects.filter((effect) => effect.how === how && [keys].flat().includes(effect.target));
 
     // Returns the number after all effects on it. "keys" is one target or a list, for
@@ -248,12 +251,13 @@
   }
   const armorOf = (entry) => (entry.kind === "armor" ? entry.armor : null);
 
-  // The short facts of a weapon or armor, such as "1d8 slashing" or "Armor Class 14".
+  // The short facts of a weapon or armor, such as "Finesse, Light" or "Armor Class 14".
+  // What to roll for a weapon depends on the character, so that isn't in here.
   function facts(entry) {
     const bonus = (number) => number !== 0 && (number < 0 ? "−" + -number : "+" + number) + " magic bonus";
     if (entry.kind === "weapon") {
-      const { damage, kind, extra, properties, bonus: magic } = weaponOf(entry);
-      return [damage + " " + kind, extra && "plus " + extra, bonus(magic), properties].filter(Boolean);
+      const { properties, mastery, bonus: magic } = weaponOf(entry);
+      return [bonus(magic), properties, mastery && "Mastery: " + mastery].filter(Boolean);
     }
     if (entry.kind === "armor") {
       const { type, ac, bonus: magic } = entry.armor;
@@ -270,7 +274,7 @@
   // The uses of a customization, or null if it has none. "values" are for the formula.
   function usesOf(entry, values) {
     const count = Math.min(50, evaluate(entry.uses.count, values) || 0);
-    return count > 0 ? { pool: entry.name, key: usesKey(entry), count, back: RECHARGE[entry.uses.back].text } : null;
+    return count > 0 ? { pool: entry.name, key: usesKey(entry), count, back: RECHARGE[entry.uses.back].text, short: RECHARGE[entry.uses.back].short } : null;
   }
 
   // What customizations add to the Actions tab.
@@ -287,14 +291,19 @@
     });
   }
 
-  // Gives back the uses that return after a "short" or "long" rest.
+  // Gives back the uses that return after a "short" or "long" rest, and returns the
+  // names of the customizations that got some. rest.js calls it.
   function rest(character, length) {
+    const names = [];
     for (const entry of character.custom) {
       const back = RECHARGE[entry.uses.back][length];
       const used = character.used[usesKey(entry)] || 0;
-      if (used) character.used[usesKey(entry)] = back === "all" ? 0 : Math.max(0, used - back);
+      if (!used || !back) continue;
+      character.used[usesKey(entry)] = back === "all" ? 0 : Math.max(0, used - back);
+      names.push(entry.name);
     }
+    return names;
   }
 
-  window.CUSTOM = { KINDS, RECHARGE, HOW, needsAmount, blank, complete, targets, findTarget, describe, isFormula, active, tuner, weaponOf, armorOf, facts, usesKey, usesOf, actionsFor, rest };
+  window.CUSTOM = { KINDS, RECHARGE, HOW, needsAmount, blank, complete, targets, findTarget, describe, evaluate, isFormula, active, tuner, weaponOf, armorOf, facts, usesKey, usesOf, actionsFor, rest };
 })();

@@ -24,6 +24,7 @@
       return saved.map((entry) => ({
         ...blank(), ...entry,
         notes: readNotes(entry.notes),
+        health: { ...blank().health, ...entry.health },
         custom: (entry.custom || []).map(CUSTOM.complete),
       }))
         .filter((entry) => RULES.classes[entry.class]);
@@ -428,11 +429,11 @@
     const characters = load();
     const id = draft.id || Date.now().toString(36);
     const position = characters.findIndex((entry) => entry.id === id);
-    // Notes, customizations and the backstory are edited on the sheet, so keep the newest
+    // Notes, Hit Points, uses, customizations and the backstory are edited on the sheet, so keep the newest
     // ones. Putting on armor here may have taken off a homemade one, so keep that.
     const newest = characters[position] || draft;
     const custom = newest.custom.map((entry) => ({ ...entry, worn: draft.custom.find((other) => other.id === entry.id)?.worn ?? entry.worn }));
-    const saved = { ...draft, id, notes: newest.notes, backstory: newest.backstory, custom };
+    const saved = { ...draft, id, notes: newest.notes, health: newest.health, used: newest.used, backstory: newest.backstory, custom };
     if (position >= 0) characters[position] = saved;
     else characters.push(saved);
     if (!store(characters)) return complain("Your browser didn't allow saving. Private windows and blocked cookies can cause this.");
@@ -450,8 +451,10 @@
     inventory: ["Inventory", inventoryTab],
     spells: ["Spells", spellsTab],
     notes: ["Notes", notesTab],
-    customize: ["Customization", window.CUSTOMIZE_TAB({ el, fill, field, number, button, card, useButtons })],
+    customize: ["Customization", window.CUSTOMIZE_TAB({ el, fill, field, number, button, card, useButtons, attackNumbers })],
   };
+
+  const restPanel = window.REST_PANEL({ el, field, number, button });
 
   const dash = (text) => text || "–";
   const pairs = (entries) => el("dl", { class: "pairs" }, entries.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))));
@@ -520,7 +523,7 @@
     function redraw() {
       sheet = calculate(character);
       const focused = document.activeElement?.id;
-      fill(header, sheetHeader(character, sheet), problem);
+      fill(header, sheetHeader(character, sheet, tools), problem);
       names.forEach((name, index) => {
         // Notes keep themselves up to date, and one may be half written.
         if (name !== "notes") fill(panels[index], content(name));
@@ -529,7 +532,8 @@
     }
 
     const names = Object.keys(TABS);
-    const content = (name) => TABS[name][1](character, sheet, { save, change, redraw });
+    const tools = { save, change, redraw };
+    const content = (name) => TABS[name][1](character, sheet, tools);
     const { bar, panels } = makeTabs({
       prefix: "", label: "Character sheet", className: "plank tabs", panelClass: "page", open: openTab,
       // Remember the tab in the address, so that reloading the page keeps it open.
@@ -537,13 +541,13 @@
     }, names.map((name) => [name, TABS[name][0], name, content(name)]));
 
     fill(app,
-      fill(header, sheetHeader(character, sheet), problem),
+      fill(header, sheetHeader(character, sheet, tools), problem),
       el("div", { class: "card" }, bar, panels),
       el("p", { class: "hint" }, "Fighting Styles, magic item effects and most feats aren't added to these numbers. You can add them yourself in the Customization tab."));
   }
 
   // The name and the key numbers, which stay visible above every tab.
-  function sheetHeader(character, sheet) {
+  function sheetHeader(character, sheet, tools) {
     const stat = (label, value, note, shape) => el("div", { class: shape }, el("dt", {}, label),
       el("dd", {}, String(value), note && !shape && el("small", {}, note)),
       note && shape && el("dd", { class: "under" }, note)); // too long to fit inside a shape
@@ -555,12 +559,13 @@
       ].filter(Boolean).join(" · ")),
       el("dl", { class: "stats" },
         stat("Armor Class", sheet.armorClass, null, "shield"),
-        stat("Hit Points", sheet.hitPoints, sheet.hitDice + " Hit Dice"),
+        stat("Hit Point max", sheet.hitPoints, sheet.hitDice + " Hit Dice"),
         stat("Initiative", signed(sheet.initiative), sheet.initiativeRoll, "hexagon"),
         stat("Speed", sheet.speed, ["feet", ...sheet.otherSpeeds.map(({ name, speed }) => name + " " + speed)].join(", ")),
         stat("Proficiency", signed(sheet.proficiency)),
         stat("Passive Perception", sheet.passivePerception)),
       sheet.warnings.map((warning) => el("p", { class: "warning" }, warning)),
+      restPanel(character, sheet, tools),
       el("div", { class: "actions" },
         el("a", { class: "button primary", href: "#edit-" + character.id }, "Edit"),
         el("a", { href: "#list" }, "All characters"),
@@ -663,13 +668,24 @@
         return el("tr", {},
           el("th", { scope: "row" }, attack.name, el("small", {}, notes.filter(Boolean).join(". "))),
           el("td", {}, attack.range),
-          el("td", {}, el("span", { class: "bonus" }, attack.hit), rollTag(attack.roll)),
+          el("td", {}, el("span", { class: "bonus" }, attack.hit), attack.dc && el("span", { class: "bonus dc" }, attack.dc), rollTag(attack.roll)),
           el("td", {}, el("div", { class: "damage" },
             ICONS[attack.kind] && icon(attack.kind),
             el("span", {}, el("strong", {}, attack.damage), " " + attack.kind,
               attack.extra && " plus " + attack.extra,
               attack.twoHands && el("small", {}, attack.twoHands + " with two hands")))));
       })));
+  }
+
+  // The same numbers in one line, for a weapon outside the table.
+  function attackNumbers(attack) {
+    return el("p", { class: "attack-numbers" },
+      el("span", { class: "bonus" }, attack.hit), " to hit",
+      attack.dc && [", ", el("span", { class: "bonus" }, attack.dc), " save"],
+      ", ", el("strong", {}, attack.damage), " " + attack.kind,
+      attack.extra && " plus " + attack.extra,
+      attack.twoHands && " (" + attack.twoHands + " with two hands)",
+      rollTag(attack.roll));
   }
 
   function actionList(actions, character, change) {
@@ -723,7 +739,7 @@
     });
     for (const entry of character.custom) {
       const group = { weapon: "Weapons", armor: "Armor", item: "Other things to wear or hold" }[entry.kind];
-      if (group) groups[group].push(customRow(entry, tools));
+      if (group) groups[group].push(customRow(entry, sheet, tools));
     }
     return [
       purse(character, tools),
@@ -774,7 +790,7 @@
   }
 
   // Something homemade. It can be put on here, and changed in the Customization tab.
-  function customRow(entry, { change }) {
+  function customRow(entry, sheet, { change }) {
     const equip = BUTTONS.yesNo((entry.kind === "armor" ? "Wear " : "Hold ") + entry.name, entry.worn, (yes) =>
       change((saved) => {
         const same = saved.custom.find((other) => other.id === entry.id);
@@ -785,6 +801,7 @@
       equip,
       el("div", {},
         el("span", {}, entry.name, el("span", { class: "hint" }, " (custom)")),
+        entry.kind === "weapon" && attackNumbers(sheet.attackWith(entry)),
         el("p", { class: "hint" }, [...CUSTOM.facts(entry), ...entry.effects.map(CUSTOM.describe)].join(" · ")),
         entry.text && el("details", {}, el("summary", {}, "What it does"), MARKDOWN.render(entry.text))));
   }

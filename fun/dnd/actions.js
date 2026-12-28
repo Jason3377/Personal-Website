@@ -49,9 +49,10 @@
   };
 
   // How many uses this character has, and when they return. Customizations count too.
+  // "short" is what a Short Rest gives back: "all", a number, or 0.
   function findPool(c, name) {
     const pool = plainPool(c, name);
-    return { ...pool, count: Math.max(0, c.tune("uses:" + name, pool.count)) };
+    return { ...pool, short: { [ANY]: "all", [ONE]: 1 }[pool.back] || 0, count: Math.max(0, c.tune("uses:" + name, pool.count)) };
   }
 
   function plainPool(c, name) {

@@ -197,6 +197,16 @@ a:focus-visible { outline-color: var(--accent); }
 .stats .shield dd:not(.under) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2c7 5 15 7 24 7 1 24-5 42-24 53C15 51 9 33 10 9c9 0 17-2 24-7z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
 .stats .hexagon dd:not(.under) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2l27 15v30L34 62 7 47V17z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
 
+/* Hit Points and rests */
+.vitals { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); align-items: end; margin-top: 1.5rem; }
+.vitals + .actions { margin-top: 1rem; }
+.rest-message { margin: 1rem 0 0; }
+.rest-message:empty { display: none; }
+.rest h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.rest p { margin: 0.5rem 0 0; }
+.rest .roll-dice { gap: 0.5rem 0.75rem; }
+#app .roll-dice input { width: 5rem; }
+
 .abilities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 @media (min-width: 34rem) { .abilities { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 60rem) { .abilities { grid-template-columns: repeat(6, 1fr); } }
@@ -277,6 +287,7 @@ a:focus-visible { outline-color: var(--accent); }
 .attacks tbody th { font-weight: 600; }
 .attacks .bonus { white-space: nowrap; }
 .attacks small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--quiet); }
+.attacks .dc { display: block; width: fit-content; margin-top: 0.25rem; }
 .damage { display: flex; gap: 0.5rem; }
 .damage .icon { color: var(--accent); }
 
@@ -344,6 +355,10 @@ a:focus-visible { outline-color: var(--accent); }
 }
 .story { margin-top: 2.5rem; }
 .custom-feat + .custom-feat { margin-top: 0.75rem; }
+
+.belongings .attack-numbers { margin-block: 0.25rem; }
+.attack-numbers .bonus { min-width: 0; }
+#panel-customize .attack-numbers { margin-block: 0.25rem; }
 
 /* The form */
 #app .form-title { font-size: 1.5rem; }

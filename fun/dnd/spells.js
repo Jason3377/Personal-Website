@@ -102,7 +102,13 @@
     const ability = sheet.spellcasting?.ability ||
       ["int", "wis", "cha"].sort((a, b) => sheet.mods[b] - sheet.mods[a])[0];
     const modifier = sheet.mods[ability];
-    return { ability, modifier, attack: sheet.proficiency + modifier, dc: 8 + sheet.proficiency + modifier };
+    return {
+      ability,
+      modifier,
+      attack: sheet.tune("spellAttack", sheet.proficiency + modifier),
+      roll: sheet.rollWith("spellAttack"),
+      dc: sheet.tune("spellDC", 8 + sheet.proficiency + modifier),
+    };
   }
 
   // "attack, dex" becomes ["+5", "DC 13 Dex"].

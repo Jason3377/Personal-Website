@@ -20,7 +20,7 @@
   const skill = (c, name) => signed(c.skills.find((entry) => entry.name === name).bonus);
   const plus = (number) => (number < 0 ? " − " + -number : " + " + number); // after dice, as in "1d8 + 2"
   const atLeastOne = (number) => Math.max(1, number);
-  const saveDC = (c, ability) => 8 + c.proficiency + c.mods[ability];
+  const saveDC = (c, ability) => c.tune("featureDC", 8 + c.proficiency + c.mods[ability]);
   const spellDC = (c) => "DC " + c.spellcasting.dc;
 
   // ---------- Limited uses ----------
@@ -48,8 +48,14 @@
     "Relentless Endurance": { count: 1, back: LONG },
   };
 
-  // How many uses this character has, and when they return.
+  // How many uses this character has, and when they return. Customizations count too.
+  // "short" is what a Short Rest gives back: "all", a number, or 0.
   function findPool(c, name) {
+    const pool = plainPool(c, name);
+    return { ...pool, short: { [ANY]: "all", [ONE]: 1 }[pool.back] || 0, count: Math.max(0, c.tune("uses:" + name, pool.count)) };
+  }
+
+  function plainPool(c, name) {
     const job = window.RULES.classes[c.class];
     const subclass = Object.entries(job.subclasses).find(([entry]) => entry.toLowerCase() === c.subclass)?.[1];
     const resource = [...job.resources, ...(subclass?.resources || [])].find((entry) => entry.name === name);
@@ -68,9 +74,9 @@
 
   // How many attacks one Attack action gives.
   function attackCount(c) {
-    if (c.features.has("Three Extra Attacks")) return "four attacks";
-    if (c.features.has("Two Extra Attacks")) return "three attacks";
-    return c.features.has("Extra Attack") ? "two attacks" : "one attack";
+    const extra = ["Extra Attack", "Two Extra Attacks", "Three Extra Attacks"].findLastIndex((name) => c.features.has(name)) + 1;
+    const count = atLeastOne(c.tune("attackCount", 1 + extra));
+    return (["one", "two", "three", "four"][count - 1] || count) + (count === 1 ? " attack" : " attacks");
   }
   const lightWeapons = (c) => c.attacks.reduce((count, attack) => count + (attack.light ? attack.quantity : 0), 0);
   const carries = (c, name) => c.inventory.some((item) => item.name.trim().toLowerCase() === name.toLowerCase());
@@ -285,15 +291,16 @@
       ...FEATS.filter((entry) => sheet.feat?.name === entry.name || character.speciesChoice === entry.name),
       ...EVERYONE,
     ];
-    return entries.filter((entry) => !entry.when || entry.when(c)).map((entry) => {
+    const listed = entries.filter((entry) => !entry.when || entry.when(c)).map((entry) => {
       return {
         name: entry.name,
         type: entry.type,
         text: read(entry.text),
         badge: read(entry.badge),
-        uses: entry.uses && { pool: entry.uses, ...findPool(c, entry.uses) },
+        uses: entry.uses && { pool: entry.uses, key: entry.uses, ...findPool(c, entry.uses) },
       };
     });
+    return [...window.CUSTOM.actionsFor(character, sheet.values), ...listed];
   }
 
   window.ACTIONS = { actionsFor };

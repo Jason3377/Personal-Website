@@ -20,6 +20,7 @@
       alignment: "",
       species: "",
       customSpecies: "",
+      creatureType: "", // only for a species that isn't built in
       speciesChoice: "",
       size: "",
       background: "",
@@ -393,6 +394,7 @@
       values,
       species: character.species || character.customSpecies.trim(),
       background: character.background || character.customBackground.trim(),
+      creatureType: species ? "Humanoid" : character.creatureType.trim(), // every built-in species is Humanoid
       size: species ? (species.sizes.includes(character.size) ? character.size : species.sizes[0]) : "",
       proficiency,
       scores,

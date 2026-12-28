@@ -92,11 +92,11 @@
         const exhaustion = el("select", { id: "exhaustion", onchange: () => change((saved) => { saved.health.exhaustion = Number(exhaustion.value); }) },
           Array.from({ length: 7 }, (_, level) => el("option", { value: level }, level === 0 ? "None" : level === 6 ? "6 (dead)" : "Level " + level)));
         exhaustion.value = health.exhaustion;
-        const box = (id, value, max, write, store = save) => number(id, value, 0, max, (typed) => store((saved) => write(saved.health, typed)));
+        const box = (id, value, max, write) => number(id, value, 0, max, (typed) => saveUses((saved) => write(saved.health, typed)));
         return el("div", { class: "fields vitals" },
           field("Current Hit Points", box("hp-now", current, sheet.hitPoints, (saved, typed) => { saved.lost = sheet.hitPoints - typed; })),
           field("Temporary Hit Points", box("hp-temp", health.temp, 999, (saved, typed) => { saved.temp = typed; })),
-          field("Hit Dice left (d" + sheet.hitDie.sides + ")", box("dice-left", dice, sheet.hitDie.count, (saved, typed) => { saved.diceUsed = sheet.hitDie.count - typed; }, saveUses)),
+          field("Hit Dice left (d" + sheet.hitDie.sides + ")", box("dice-left", dice, sheet.hitDie.count, (saved, typed) => { saved.diceUsed = sheet.hitDie.count - typed; })),
           field("Exhaustion", exhaustion));
       }
 

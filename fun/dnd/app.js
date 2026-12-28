@@ -278,6 +278,7 @@
       })),
       isOther.species && field("Species name", input("customSpecies", { maxlength: 60 }),
         "Traits aren't built in for this one, so add them in the Notes tab. Speed is set to 30 feet."),
+      isOther.species && field("Creature type", input("creatureType", { maxlength: 60 }), "Such as Humanoid, Fey or Construct."),
       choices && field(species.choice.label, select("speciesChoice", choices, "Choose")),
       species?.sizes.length > 1 && field("Size", select("size", species.sizes)),
       field("Background", originSelect("background", "customBackground", () => {
@@ -507,6 +508,7 @@
 
   const TABS = {
     main: ["Main", mainTab],
+    traits: ["Traits", (...args) => traitsTab(...args)],
     abilities: ["Abilities", abilitiesTab],
     skills: ["Skills", skillsTab],
     actions: ["Actions", actionsTab],
@@ -521,6 +523,8 @@
 
   const dash = (text) => text || "–";
   const pairs = (entries) => el("dl", { class: "pairs" }, entries.map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, value))));
+  const traitsTab = window.TRAITS_TAB({ el, pairs, rollTag });
+
   // The dot in front of a skill or save: filled when proficient, ringed for Expertise.
   function mark(training) {
     return el("span", { class: "mark " + training.toLowerCase().replace(" ", "-"), title: training }, el("span", { class: "hidden" }, training));
@@ -583,11 +587,11 @@
       redraw();
     }
 
-    // Saves how many uses are spent. Only the other tabs that show them are drawn again,
+    // Saves how many uses or Hit Points are spent. Only the other tabs that show them are drawn again,
     // so that nothing closes in the tab you are looking at.
     function saveUses(update) {
       save(update);
-      for (const name of ["actions", "features"]) fill(panels[names.indexOf(name)], content(name));
+      for (const name of ["traits", "actions", "features"]) fill(panels[names.indexOf(name)], content(name));
     }
 
     function redraw() {
@@ -655,7 +659,6 @@
           ["Tools", sheet.training.tools],
           ["Languages", dash(character.languages.trim())],
           ["Size", dash(sheet.size)],
-          ...Object.entries(sheet.defenses).filter(([, types]) => types.length).map(([how, types]) => [CUSTOM.HOW[how], types.join(", ")]),
         ]),
         el("h2", {}, character.class + " features"),
         el("ol", { class: "levels" }, sheet.classFeatures.map((entry) =>

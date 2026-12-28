@@ -205,7 +205,7 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
           tick("weapon-proficient", weapon, "proficient", "Proficiency: add my Proficiency Bonus to hit", () => draw()),
           weapon.proficient && tick("weapon-expertise", weapon, "expertise", "Expertise: add it twice"),
           tick("weapon-add-ability", weapon, "addAbility", "Ability: add my ability modifier to hit and damage"),
-          tick("weapon-others", weapon, "others", "Everything else: add bonuses and Advantage from my other items, feats and features")));
+          tick("weapon-others", weapon, "others", "Everything else: add bonuses and Advantage from my other items, feats and features (Recommended)")));
     }
 
     function armorFields(entry) {

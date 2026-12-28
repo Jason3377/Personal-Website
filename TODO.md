@@ -15,5 +15,15 @@ Auto assign new skill/trait/uses etc.
 
 ### Long and short rest (medium prio)
 
-### Customization (medium prio)
-Custom feat, custom weapon, custom armor, custom item, custom backstory, 
+### Customization (high prio)
+Don't delete the following text in this section.
+
+Custom feat, weapon, armor, item that can:
+- Influence ALL numbers: ability bonus, saving throws, proficiency modifier, hp, armor, skills, advantage/disadvantage, speed etc, ALL NUMBERS and modifiers
+- Custom usage boxes, so like 2x per short rest. Be able to reset upon long/short rest.
+- Custom descriptions
+- Able to add to bonus actions (text)
+
+Custom backstory (text field, support markdown formatting). 
+
+New tab: Customization. Build a UI (similar to the edit characters UI) that allows you to freely customize your feat, weapon, armor or item according the list above. 

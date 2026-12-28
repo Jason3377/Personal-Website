@@ -3,8 +3,8 @@ Delete the item only when implemented! Only delete the bullet point! Add bullet 
 
 ## UI elements (highest prio)
 Add UI elements:
-- round buttons which is hollow, then becomes filled and has a white cross when clicked. Native color of the site (orange for now) This is for usage of skills, e.g. second wind. 
-- Same buttom, but instead of cross, a smaller white circle (1/3 diameter) in the middle (so a ring of orange)
+- (Usage button): round buttons which is hollow, then becomes filled and has a white cross when clicked. Native color of the site (orange for now) This is for usage of skills, e.g. second wind. 
+- (Yes/No buttom): Same buttom, but instead of cross, a smaller white circle (1/3 diameter) in the middle (so a ring of orange)
 - 
 
 
@@ -22,6 +22,9 @@ Auto assign new skill/trait/uses etc.
 
 ### Action tab (high prio)
 All actions in combat (e.g. dodge, grapple, hide etc.). Display all weapons in hand, their range, DC/hit, damage and damage type (use icons). Subtabs: Bonus actions, reactions, other (like tactical mind)
+
+### Inventory tab (high prio)
+Display total currency, all items. Have a yes/no button for all things that can be put on, e.g. weapons, shields, armor. When it is yes, it should show in action tab. 
 
 ### Long and short rest (medium prio)
 

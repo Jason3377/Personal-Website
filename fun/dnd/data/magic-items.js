@@ -4,7 +4,7 @@
 // fits        which weapon or armor it can be, if that matters
 // rarity      a list, because some items exist in several versions. "Varies" means
 //             the text says which version has which rarity.
-// attunement  "" for no, "yes", or who can do it ("by a Wizard")
+// attunement  "yes", or who can do it ("by a Wizard"). Left out if it needs none.
 // text        only for items from the free rules (source "SRD 5.2.1")
 // alsoCalled  the name in the Dungeon Master's Guide
 //
@@ -15,21 +15,19 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Any Medium or Heavy, Except Hide Armor",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any Critical Hit against you becomes a normal hit.",
     ],
   },
-  "Adamantine Weapon": { type: "Weapon", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Adventurer's Ring": { type: "Ring", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Alarm Pylon": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Alchemy Jug": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Adamantine Weapon": { type: "Weapon", rarity: ["Uncommon"], source: "Other book" },
+  "Adventurer's Ring": { type: "Ring", rarity: ["Common"], source: "Other book" },
+  "Alarm Pylon": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
+  "Alchemy Jug": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Ammunition of Slaying": {
     type: "Weapon",
     fits: "Any Ammunition",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This magic ammunition is meant to slay creatures of a particular type, which the GM chooses or determines randomly by rolling on the table below. If a creature of that type takes damage from the ammunition, the creature makes a DC 17 Constitution saving throw, taking an extra 6d10 Force damage on a failed save or half as much extra damage on a successful one.",
@@ -55,7 +53,6 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Any Ammunition",
     rarity: ["Uncommon", "Rare", "Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You have a bonus to attack rolls and damage rolls made with this piece of magic ammunition. The bonus is determined by the rarity of the ammunition. Once it hits a target, the ammunition is no longer magical.",
@@ -109,7 +106,6 @@ window.RULES.magicItems = {
   "Apparatus of the Crab": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     alsoCalled: "Apparatus of Kwalish",
     source: "SRD 5.2.1",
     text: [
@@ -132,10 +128,10 @@ window.RULES.magicItems = {
       "| 10 | The rear hatch unseals and opens. | The rear hatch closes and seals. |",
     ],
   },
-  "Arcane Battery": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Arcane Chantelaine": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Arcane Battery": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
+  "Arcane Chantelaine": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
   "Arcanist's Bestiary": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Armor of Gleaming": { type: "Armor", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Armor of Gleaming": { type: "Armor", rarity: ["Common"], source: "Other book" },
   "Armor of Invulnerability": {
     type: "Armor",
     fits: "Plate Armor",
@@ -183,7 +179,6 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Any Light, Medium, or Heavy",
     rarity: ["Rare", "Very Rare", "Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You have a bonus to Armor Class while wearing this armor. The bonus is determined by its rarity.",
@@ -207,7 +202,6 @@ window.RULES.magicItems = {
   "Bag of Beans": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This heavy cloth bag contains 3d4 dry beans when found. The bag weighs half a pound regardless of how many beans it contains and becomes a nonmagical item when it no longer contains any beans.",
@@ -231,7 +225,6 @@ window.RULES.magicItems = {
   "Bag of Devouring": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This bag resembles a Bag of Holding but is a feeding orifice for a gigantic extradimensional creature. Turning the bag inside out closes the orifice.",
@@ -243,7 +236,6 @@ window.RULES.magicItems = {
   "Bag of Holding": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This bag has an interior space considerably larger than its outside dimensions—roughly 2 feet square and 4 feet deep on the inside. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 5 pounds, regardless of its contents. Retrieving an item from the bag requires a Utilize action.",
@@ -254,7 +246,6 @@ window.RULES.magicItems = {
   "Bag of Tricks": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This bag made from gray, rust, or tan cloth appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object.",
@@ -297,7 +288,6 @@ window.RULES.magicItems = {
   "Bead of Force": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This small black sphere measures 3/4 of an inch in diameter and weighs an ounce. Typically, 1d4 + 4 Beads of Force are found together.",
@@ -308,18 +298,16 @@ window.RULES.magicItems = {
   "Bead of Nourishment": {
     type: "Wondrous Item",
     rarity: ["Common"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This flavorless, gelatinous bead dissolves on your tongue and provides as much nourishment as 1 day of Rations.",
     ],
   },
-  "Bead of Refreshment": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Bellows of Strangulation": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Bead of Refreshment": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Bellows of Strangulation": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
   "Belt of Dwarvenkind": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Dwarvish. You know Dwarvish.",
@@ -365,11 +353,10 @@ window.RULES.magicItems = {
   "Blossom Rod": { type: "Rod", rarity: ["Uncommon", "Rare", "Very Rare"], attunement: "yes", source: "Other book" },
   "Book of Exalted Deeds": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Book of Vile Darkness": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Boon Companion's Bands": { type: "Ring", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Boon Companion's Bands": { type: "Ring", rarity: ["Uncommon"], source: "Other book" },
   "Boots of Elvenkind": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have Advantage on Dexterity (Stealth) checks.",
@@ -420,7 +407,6 @@ window.RULES.magicItems = {
   "Bowl of Commanding Water Elementals": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While this bowl is filled with water and you are within 5 feet of it, you can take a Magic action to summon a Water Elemental. The elemental appears in an unoccupied space as close to the bowl as possible, understands your languages, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. The bowl can't be used this way again until the next dawn.",
@@ -448,7 +434,6 @@ window.RULES.magicItems = {
   "Brazier of Commanding Fire Elementals": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While you are within 5 feet of this brazier, you can take a Magic action to summon a Fire Elemental. The elemental appears in an unoccupied space as close to the brazier as possible, understands your languages, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. The brazier can't be used this way again until the next dawn.",
@@ -503,13 +488,12 @@ window.RULES.magicItems = {
       "| 96–00 | Ysgard |",
     ],
   },
-  "Candle of the Deep": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Candle of the Deep": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Cap of Vanishing": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Cap of Water Breathing": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Cap of Water Breathing": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Cape of the Mountebank": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This cape smells faintly of brimstone. While wearing it, you can use it to cast Dimension Door as a Magic action. This property can't be used again until the next dawn.",
@@ -519,7 +503,6 @@ window.RULES.magicItems = {
   "Carpet of Flying": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You can make this carpet hover and fly by taking a Magic action and using the carpet's command word. It moves according to your directions if you are within 30 feet of it.",
@@ -531,12 +514,11 @@ window.RULES.magicItems = {
       "| 81–00 | 6 ft. × 9 ft. | 800 lb. | 30 feet |",
     ],
   },
-  "Cast-Off Armor": { type: "Armor", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Cast-Off Armor": { type: "Armor", rarity: ["Common"], source: "Other book" },
   "Cauldron of Rebirth": { type: "Wondrous Item", rarity: ["Very Rare"], attunement: "yes", source: "Other book" },
   "Censer of Controlling Air Elementals": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While gently swinging this censer, you can take a Magic action to summon an Air Elemental. The elemental appears in an unoccupied space as close to the censer as possible, understands your languages, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. The censer can't be used this way again until the next dawn.",
@@ -546,7 +528,6 @@ window.RULES.magicItems = {
   "Chime of Opening": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This hollow metal tube measures about 1 foot long and weighs 1 pound. As a Magic action, you can strike the chime to cast Knock. The spell's customary knocking sound is replaced by the clear, ringing tone of the chime, which is audible out to 300 feet.",
@@ -556,13 +537,12 @@ window.RULES.magicItems = {
   "Circlet of Blasting": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this circlet, you can cast Scorching Ray with it (+5 to hit). The circlet can't cast this spell again until the next dawn.",
     ],
   },
-  "Climber's Ammunition": { type: "Weapon", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Climber's Ammunition": { type: "Weapon", rarity: ["Uncommon"], source: "Other book" },
   "Cloak of Arachnida": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
@@ -576,7 +556,7 @@ window.RULES.magicItems = {
       "Web. You can cast Web (save DC 13). The web created by the spell fills twice its normal area. Once used, this property can't be used again until the next dawn.",
     ],
   },
-  "Cloak of Billowing": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Cloak of Billowing": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Cloak of Displacement": {
     type: "Wondrous Item",
     rarity: ["Rare"],
@@ -604,7 +584,7 @@ window.RULES.magicItems = {
       "This cloak has 3 charges and regains 1d3 expended charges daily at dawn. While wearing the cloak, you can take a Magic action to pull its hood over your head and expend 1 charge to give yourself the Invisible condition for 1 hour. The effect ends early if you pull the hood down (no action required) or cease wearing the cloak.",
     ],
   },
-  "Cloak of Many Fashions": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Cloak of Many Fashions": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Cloak of Protection": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -633,9 +613,9 @@ window.RULES.magicItems = {
       "While wearing this cloak, you can breathe underwater, and you have a Swim Speed of 60 feet.",
     ],
   },
-  "Clockwork Amulet": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Clothes of Mending": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Conjurer's Canopy": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Clockwork Amulet": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Clothes of Mending": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Conjurer's Canopy": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Crown of Horns": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Crown of the Ogre King": { type: "Wondrous Item", rarity: ["Very Rare"], attunement: "yes", source: "Other book" },
   "Crystal Ball": {
@@ -693,11 +673,10 @@ window.RULES.magicItems = {
       "| Wall of Force | 5 |",
     ],
   },
-  "Cube of Summoning": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Cube of Summoning": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
   "Cubic Gate": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the GM.",
@@ -710,7 +689,6 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Dagger",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
@@ -734,7 +712,6 @@ window.RULES.magicItems = {
   "Decanter of Endless Water": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This stoppered flask sloshes when shaken, as if it contains water. The decanter weighs 2 pounds.",
@@ -747,7 +724,6 @@ window.RULES.magicItems = {
   "Deck of Illusions": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This box contains a set of cards. A full deck has 34 cards: 32 depicting specific creatures and two with a mirrored surface. A deck found as treasure is usually missing 1d20 − 1 cards.",
@@ -802,7 +778,7 @@ window.RULES.magicItems = {
       "The first time you attack with the weapon on each of your turns, you can transfer some or all of the weapon's bonus to your Armor Class. For example, you could reduce the bonus to your attack rolls and damage rolls to +1 and gain a +2 bonus to Armor Class. The adjusted bonuses remain in effect until the start of your next turn, although you must hold the weapon to gain a bonus to AC from it.",
     ],
   },
-  "Defias Leather": { type: "Armor", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Defias Leather": { type: "Armor", rarity: ["Rare"], source: "Other book" },
   "Demon Armor": {
     type: "Armor",
     fits: "Any Light, Medium, or Heavy",
@@ -820,14 +796,13 @@ window.RULES.magicItems = {
   "Dimensional Shackles": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You can take a Utilize action to place these shackles on a creature that has the Incapacitated condition. The shackles adjust to fit a creature of Small to Large size. The shackles prevent a creature bound by them from using any method of extradimensional movement, including teleportation or travel to a different plane of existence. They don't prevent the creature from passing through an interdimensional portal.",
       "You and any creature you designate when you use the shackles can take a Utilize action to remove them. Once every 30 days, the bound creature can make a DC 30 Strength (Athletics) check. On a successful check, the creature breaks free and destroys the shackles.",
     ],
   },
-  "Dispelling Ammunition": { type: "Weapon", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Dispelling Ammunition": { type: "Weapon", rarity: ["Uncommon"], source: "Other book" },
   "Dissuader": { type: "Staff", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Doomhammer": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Dragon Orb": {
@@ -878,20 +853,18 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Any Simple or Martial",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
       "The weapon deals an extra 3d6 damage of the weapon's type if the target is a Dragon.",
     ],
   },
-  "Dread Helm": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Dread Helm": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Dream Weaver": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Driftglobe": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Driftglobe": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Dust of Disappearance": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This powder resembles fine sand. There is enough of it for one use. When you take a Utilize action to throw the dust into the air, you and each creature and object within a 10-foot Emanation originating from you have the Invisible condition for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. Immediately after an affected creature makes an attack roll, deals damage, or casts a spell, the Invisible condition ends for that creature.",
@@ -900,7 +873,6 @@ window.RULES.magicItems = {
   "Dust of Dryness": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This small packet contains 1d6 + 4 pinches of dust. As a Utilize action, you can sprinkle a pinch of the dust over water, turning up to a 15-foot Cube of water into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible. A creature can take a Utilize action to smash the pellet against a hard surface, causing the pellet to shatter and release the water the dust absorbed. Doing so destroys the pellet and ends its magic.",
@@ -910,7 +882,6 @@ window.RULES.magicItems = {
   "Dust of Sneezing and Choking": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Found in a small container, this powder resembles Dust of Disappearance, and Identify reveals it to be such. There is enough of it for one use.",
@@ -922,7 +893,6 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Half Plate Armor or Plate Armor",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this armor, you gain a +2 bonus to Armor Class. In addition, if an effect moves you against your will along the ground, you can take a Reaction to reduce the distance you are moved by up to 10 feet.",
@@ -938,12 +908,11 @@ window.RULES.magicItems = {
       "You gain a +3 bonus to attack rolls and damage rolls made with this magic weapon. It has the Thrown property with a normal range of 20 feet and a long range of 60 feet. When you hit with a ranged attack using this weapon, it deals an extra 1d8 Force damage, or an extra 2d8 Force damage if the target is a Giant. Immediately after hitting or missing, the weapon flies back to your hand.",
     ],
   },
-  "Ear Horn of Hearing": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Ear Horn of Hearing": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Ebonbane": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Efficient Quiver": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     alsoCalled: "Quiver of Ehlonna",
     source: "SRD 5.2.1",
     text: [
@@ -954,7 +923,6 @@ window.RULES.magicItems = {
   "Efreeti Bottle": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you take a Magic action to remove the stopper of this painted brass bottle, a cloud of thick smoke flows out of it. At the end of your turn, the smoke disappears with a flash of harmless fire, and an Efreeti appears in an unoccupied space within 30 feet of you.",
@@ -969,7 +937,6 @@ window.RULES.magicItems = {
   "Elemental Gem": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This gem contains a mote of elemental energy. When you take a Utilize action to break the gem, an elemental is summoned (see \"Monsters\" for its stat block), and the gem ceases to be magical. The elemental appears in an unoccupied space as close to the broken gem as possible, understands your languages, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. The type of gem determines the elemental, as shown in the following table.",
@@ -983,25 +950,23 @@ window.RULES.magicItems = {
   "Elixir of Health": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you are cured of all magical contagions. In addition, the following conditions end on you: Blinded, Deafened, Paralyzed, and Poisoned.",
       "The clear, red liquid has tiny bubbles of light in it.",
     ],
   },
-  "Elocutionist's Lexicon": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Elocutionist's Lexicon": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Elven Chain": {
     type: "Armor",
     fits: "Chain Mail or Chain Shirt",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You gain a +1 bonus to Armor Class while you wear this armor. You are considered trained with this armor even if you lack training with Medium or Heavy armor.",
     ],
   },
-  "Enduring Spellbook": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Enduring Spellbook": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Energy Bow": {
     type: "Weapon",
     fits: "Longbow or Shortbow",
@@ -1016,17 +981,16 @@ window.RULES.magicItems = {
       "Energy Ladder. As a Magic action, you can loose a flurry of energy arrows from this weapon at a wall up to 60 feet away from yourself. The arrows become glowing rungs that stick out of the wall, forming a magical ladder up to 60 feet long on the wall. This ladder lasts for 1 minute before disappearing.",
     ],
   },
-  "Ensorcelled Missive": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Ensorcelled Missive": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Enspelled Armor": { type: "Armor", rarity: ["Uncommon", "Rare", "Very Rare", "Legendary"], attunement: "yes", source: "Other book" },
   "Enspelled Staff": { type: "Staff", rarity: ["Uncommon", "Rare", "Very Rare", "Legendary"], attunement: "yes", source: "Other book" },
   "Enspelled Weapon": { type: "Weapon", rarity: ["Uncommon", "Rare", "Very Rare", "Legendary"], attunement: "yes", source: "Other book" },
-  "Ersatz Eye": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Eternal Chalk": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Evergreen Fertilizer": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Ersatz Eye": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Eternal Chalk": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Evergreen Fertilizer": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Eversmoking Bottle": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "As a Magic action, you can open or close this bottle. Opening the bottle causes thick smoke to billow out, forming a cloud that fills a 60-foot Emanation originating from the bottle. The area within the smoke is Heavily Obscured.",
@@ -1034,7 +998,7 @@ window.RULES.magicItems = {
       "Closing the bottle causes the cloud to become fixed in place until it disperses after 10 minutes. A strong wind (such as that created by the Gust of Wind spell) disperses the cloud after 1 minute.",
     ],
   },
-  "Executioner's Axe": { type: "Weapon", rarity: ["Very Rare"], attunement: "", source: "Other book" },
+  "Executioner's Axe": { type: "Weapon", rarity: ["Very Rare"], source: "Other book" },
   "Experimental Goblin Jetpack": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Eye and Hand of Vecna": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Eyes of Charming": {
@@ -1046,11 +1010,10 @@ window.RULES.magicItems = {
       "These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 or more charges to cast Charm Person (save DC 13). For 1 charge, you cast the level 1 version of the spell. You increase the spell's level by one for each additional charge you expend. The lenses regain all expended charges daily at dawn.",
     ],
   },
-  "Eyes of Deceit": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Eyes of Deceit": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Eyes of Minute Seeing": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These crystal lenses fit over the eyes. While wearing them, your vision improves significantly out to a range of 1 foot, granting you Darkvision within that range and Advantage on Intelligence (Investigation) checks made to examine something within that range.",
@@ -1059,7 +1022,6 @@ window.RULES.magicItems = {
   "Eyes of the Eagle": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These crystal lenses fit over the eyes. While wearing them, you have Advantage on Wisdom (Perception) checks that rely on sight. In conditions of clear visibility, you can make out details of even extremely distant creatures and objects as small as 2 feet across.",
@@ -1068,7 +1030,6 @@ window.RULES.magicItems = {
   "Feather Token": {
     type: "Wondrous Item",
     rarity: ["Varies"],
-    attunement: "",
     alsoCalled: "Quaal's Feather Token",
     source: "SRD 5.2.1",
     text: [
@@ -1093,7 +1054,6 @@ window.RULES.magicItems = {
   "Figurine of Wondrous Power": {
     type: "Wondrous Item",
     rarity: ["Varies"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "A Figurine of Wondrous Power is a statuette small enough to fit in a pocket. If you take a Magic action to throw the figurine to a point on the ground within 60 feet of yourself, the figurine becomes a living creature specified in the figurine's description below. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
@@ -1140,11 +1100,10 @@ window.RULES.magicItems = {
       "While holding this magic weapon, you can take a Bonus Action and use a command word to cause flames to engulf the damage-dealing part of the weapon. These flames shed Bright Light in a 40 foot radius and Dim Light for an additional 40 feet. While the weapon is ablaze, it deals an extra 2d6 Fire damage on a hit. The flames last until you take a Bonus Action to issue the command again or until you drop, stow, or sheathe the weapon.",
     ],
   },
-  "Foiling Wedge": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Foiling Wedge": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Folding Boat": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This object appears as a wooden box that measures 12 inches long, 6 inches wide, and 6 inches deep. It weighs 4 pounds and floats. It can be opened to store items inside. This item also has three command words, each requiring a Magic action to use:",
@@ -1155,8 +1114,8 @@ window.RULES.magicItems = {
       "Statistics for the Rowboat and Keelboat appear in \"Equipment.\" If either vessel is reduced to 0 Hit Points, the Folding Boat is destroyed.",
     ],
   },
-  "Fork of Eddy Summoning": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
-  "Fragment of Frozen Bone": { type: "Wondrous Item", rarity: ["Very Rare"], attunement: "", source: "Other book" },
+  "Fork of Eddy Summoning": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
+  "Fragment of Frozen Bone": { type: "Wondrous Item", rarity: ["Very Rare"], source: "Other book" },
   "Frost Brand": {
     type: "Weapon",
     fits: "Glaive, Greatsword, Longsword, Rapier, Scimitar, or Shortsword",
@@ -1182,7 +1141,6 @@ window.RULES.magicItems = {
   "Gem of Brightness": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This prism has 50 charges. While you are holding it, you can take a Magic action and use one of three command words to cause one of the following effects:",
@@ -1206,7 +1164,6 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Any Simple or Martial",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
@@ -1217,7 +1174,6 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Studded Leather Armor",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this armor, you gain a +1 bonus to Armor Class. You can also take a Bonus Action to cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like—including color, style, and accessories—but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or doff the armor.",
@@ -1244,26 +1200,24 @@ window.RULES.magicItems = {
   "Gloves of Thievery": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These gloves are imperceptible while worn. While wearing them, you gain a +5 bonus to Dexterity (Sleight of Hand) checks.",
     ],
   },
-  "Goading Ammunition": { type: "Weapon", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Goblin Jumper Cables": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Goading Ammunition": { type: "Weapon", rarity: ["Uncommon"], source: "Other book" },
+  "Goblin Jumper Cables": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Goggles of Foe-Finding": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Goggles of Night": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing these dark lenses, you have Darkvision out to 60 feet. If you already have Darkvision, wearing the goggles increases its range by 60 feet.",
     ],
   },
   "Grave Reaper": { type: "Weapon", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
-  "Hag Eye": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Hag Eye": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Hammer of Thunderbolts": {
     type: "Weapon",
     fits: "Maul or Warhammer",
@@ -1281,7 +1235,6 @@ window.RULES.magicItems = {
   "Handy Haversack": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     alsoCalled: "Heward's Handy Haversack",
     source: "SRD 5.2.1",
     text: [
@@ -1327,7 +1280,7 @@ window.RULES.magicItems = {
       "| 96-00 | You pull a magic item out of the hat. Roll 1d6 to determine the item's rarity: on a 1-3, Common; on a 4-5, Uncommon; on a 6, Rare. The DM chooses the item, which disappears after 1 hour if it's not consumed or destroyed before then. |",
     ],
   },
-  "Hat of Vermin": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Hat of Vermin": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Hat of Vortexes": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Hat of Wizardry": { type: "Wondrous Item", rarity: ["Common"], attunement: "yes", source: "Other book" },
   "Headband of Intellect": {
@@ -1340,7 +1293,7 @@ window.RULES.magicItems = {
     ],
   },
   "Hearthstone": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Helm of Awareness": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Helm of Awareness": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Helm of Brilliance": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
@@ -1359,7 +1312,6 @@ window.RULES.magicItems = {
   "Helm of Comprehending Languages": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this helm, you can cast Comprehend Languages from it.",
@@ -1384,7 +1336,7 @@ window.RULES.magicItems = {
       "This helm has 3 charges. While wearing it, you can expend 1 charge to cast Teleport from it. The helm regains 1d3 expended charges daily at dawn.",
     ],
   },
-  "Heward's Handy Spice Pouch": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Heward's Handy Spice Pouch": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Holy Avenger": {
     type: "Weapon",
     fits: "Any Simple or Martial",
@@ -1396,22 +1348,20 @@ window.RULES.magicItems = {
       "While you hold the drawn weapon, it creates a 10-foot Emanation originating from you. You and all creatures Friendly to you in the Emanation have Advantage on saving throws against spells and other magical effects. If you have 17 or more levels in the Paladin class, the size of the Emanation increases to 30 feet.",
     ],
   },
-  "Homeward Compass": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Homeward Compass": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Horn of Blasting": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You can take a Magic action to blow the horn, which emits a thunderous blast in a 30-foot Cone that is audible out to 600 feet. Each creature in the Cone makes a DC 15 Constitution saving throw. On a failed save, a creature takes 5d8 Thunder damage and has the Deafened condition for 1 minute. On a successful save, a creature takes half as much damage only. Glass or crystal objects in the Cone that aren't being worn or carried take 10d8 Thunder damage.",
       "Each use of the horn's magic has a 20 percent chance of causing the horn to explode. The explosion deals 10d6 Force damage to the user and destroys the horn.",
     ],
   },
-  "Horn of Silent Alarm": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Horn of Silent Alarm": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Horn of Valhalla": {
     type: "Wondrous Item",
     rarity: ["Rare", "Very Rare", "Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You can take a Magic action to blow this horn. In response, warrior spirits from the plane of Ysgard appear in unoccupied spaces within 60 feet of you. Each spirit uses the Berserker stat block and returns to Ysgard after 1 hour or when it drops to 0 Hit Points. The spirits look like living, breathing warriors, and they have Immunity to the Charmed and Frightened conditions. Once you use the horn, it can't be used again until 7 days have passed.",
@@ -1427,7 +1377,6 @@ window.RULES.magicItems = {
   "Horseshoes of a Zephyr": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These horseshoes come in a set of four. As a Magic action, you can touch one of the horseshoes to the hoof of a horse or similar creature, whereupon the horseshoe affixes itself to the hoof. Removing a horseshoe also takes a Magic action.",
@@ -1437,7 +1386,6 @@ window.RULES.magicItems = {
   "Horseshoes of Speed": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These horseshoes come in a set of four. As a Magic action, you can touch one of the horseshoes to the hoof of a horse or similar creature, whereupon the horseshoe affixes itself to the hoof. Removing a horseshoe also takes a Magic action.",
@@ -1448,7 +1396,6 @@ window.RULES.magicItems = {
   "Immovable Rod": {
     type: "Rod",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This iron rod has a button on one end. You can take a Utilize action to press the button, which causes the rod to become magically fixed in place. Until you or another creature takes a Utilize action to push the button again, the rod doesn't move, even if it defies gravity. The rod can hold up to 8,000 pounds of weight. More weight causes the rod to deactivate and fall. A creature can take a Utilize action to make a DC 30 Strength (Athletics) check, moving the fixed rod up to 10 feet on a successful check.",
@@ -1466,8 +1413,8 @@ window.RULES.magicItems = {
       "Magic prevents the tower from being tipped over. The roof, the door, and the walls each have AC 20; HP 100; Immunity to Bludgeoning, Piercing, and Slashing damage except that which is dealt by siege equipment; and Resistance to all other damage. Shrinking the tower back down to statuette form doesn't repair damage to the tower. Only a Wish spell can repair the tower (this use of the spell counts as replicating a spell of level 8 or lower). Each casting of Wish causes the tower to regain all its Hit Points.",
     ],
   },
-  "Instrument of Illusions": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Instrument of Scribing": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Instrument of Illusions": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Instrument of Scribing": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Instrument of the Bards": {
     type: "Wondrous Item",
     rarity: ["Uncommon", "Rare", "Very Rare", "Legendary"],
@@ -1507,7 +1454,6 @@ window.RULES.magicItems = {
   "Iron Bands": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     alsoCalled: "Iron Bands of Bilarro",
     source: "SRD 5.2.1",
     text: [
@@ -1520,7 +1466,6 @@ window.RULES.magicItems = {
   "Iron Flask": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While holding this brass-stoppered iron flask, you can take a Magic action to target a creature that you can see within 60 feet of yourself. If the flask is empty and the target is native to a plane of existence other than the one you're on, the target must succeed on a DC 17 Wisdom saving throw or be trapped in the flask. If the target has been trapped by the flask before, it has Advantage on the save. Once trapped, a creature remains in the flask until released. The flask can hold only one creature at a time. A creature trapped in the flask doesn't age and doesn't need to breathe, eat, or drink.",
@@ -1532,20 +1477,18 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Javelin",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Each time you make an attack roll with this magic weapon and hit, you can have it deal Lightning damage instead of Piercing damage.",
       "Lightning Bolt. When you throw this weapon at a target no farther than 120 feet from you, you can forgo making a ranged attack roll and instead turn the weapon into a bolt of lightning. This bolt forms a 5-foot-wide Line between you and the target. The target and each other creature in the Line (excluding you) makes a DC 13 Dexterity saving throw, taking 4d6 Lightning damage on a failed save or half as much damage on a successful one. Immediately after dealing this damage, the weapon reappears in your hand. This property can't be used again until the next dawn.",
     ],
   },
-  "Judgment Armor": { type: "Armor", rarity: ["Legendary"], attunement: "", source: "Other book" },
-  "Keoghtom's Ointment": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Judgment Armor": { type: "Armor", rarity: ["Legendary"], source: "Other book" },
+  "Keoghtom's Ointment": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Keyholes Dagger": { type: "Weapon", rarity: ["Uncommon", "Rare", "Very Rare"], attunement: "yes", source: "Other book" },
   "Lantern of Revealing": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While lit, this hooded lantern burns for 6 hours on 1 pint of oil, shedding Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. Invisible creatures and objects are visible as long as they are in the lantern's Bright Light. You can take a Utilize action to lower the hood, reducing the lantern's light to Dim Light in a 5-foot radius.",
@@ -1553,7 +1496,7 @@ window.RULES.magicItems = {
   },
   "Life-Sapping Blade": { type: "Weapon", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Light's Vengeance": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Lock of Trickery": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Lock of Trickery": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Luck Blade": {
     type: "Weapon",
     fits: "Glaive, Greatsword, Longsword, Rapier, Scimitar, Sickle, or Shortsword",
@@ -1566,8 +1509,8 @@ window.RULES.magicItems = {
       "Wish. The weapon has 1d3 charges. While holding it, you can expend 1 charge and cast Wish from it. Once used, this property can't be used again until the next dawn. The weapon loses this property if it has no charges.",
     ],
   },
-  "Lucky Foot": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Lute of Thunderous Thumping": { type: "Weapon", rarity: ["Very Rare"], attunement: "", source: "Other book" },
+  "Lucky Foot": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Lute of Thunderous Thumping": { type: "Weapon", rarity: ["Very Rare"], source: "Other book" },
   "Mace of Disruption": {
     type: "Weapon",
     fits: "Mace",
@@ -1583,7 +1526,6 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Mace",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. The bonus increases to +3 when you use the weapon to attack a Construct.",
@@ -1600,9 +1542,9 @@ window.RULES.magicItems = {
       "This magic weapon has 3 charges and regains 1d3 expended charges daily at dawn. While holding the weapon, you can take a Magic action and expend 1 charge to release a wave of terror from it. Each creature of your choice within 30 feet of you must succeed on a DC 15 Wisdom saving throw or have the Frightened condition for 1 minute. While Frightened in this way, a creature must spend its turns trying to move as far away from you as it can, and it can't make Opportunity Attacks. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If it has nowhere it can move, the creature can take the Dodge action. At the end of each of its turns, a creature repeats the save, ending the effect on itself on a success.",
     ],
   },
-  "Mage Breaker": { type: "Weapon", rarity: ["Rare"], attunement: "", source: "Other book" },
-  "Mage's Manacle": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
-  "Magen Handbell": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Mage Breaker": { type: "Weapon", rarity: ["Rare"], source: "Other book" },
+  "Mage's Manacle": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
+  "Magen Handbell": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
   "Magewright's Gloves": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Manifold Tool": { type: "Wondrous Item", rarity: ["Common"], attunement: "yes", source: "Other book" },
   "Mantle of Spell Resistance": {
@@ -1617,7 +1559,6 @@ window.RULES.magicItems = {
   "Manual of Bodily Health": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book contains health and nutrition tips, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Constitution increases by 2, to a maximum of 30. The manual then loses its magic but regains it in a century.",
@@ -1626,7 +1567,6 @@ window.RULES.magicItems = {
   "Manual of Gainful Exercise": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book describes fitness exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Strength increases by 2, to a maximum of 30. The manual then loses its magic but regains it in a century.",
@@ -1635,7 +1575,6 @@ window.RULES.magicItems = {
   "Manual of Golems": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This tome contains information and incantations necessary to make a particular type of golem. The GM chooses the type or determines it randomly by rolling on the accompanying table. To decipher and use the manual, you must be a spellcaster with at least two level 5 spell slots. A creature that can't use a Manual of Golems and attempts to read it takes 6d6 Psychic damage.",
@@ -1651,18 +1590,16 @@ window.RULES.magicItems = {
   "Manual of Quickness of Action": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book contains coordination and balance exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Dexterity increases by 2, to a maximum of 30. The manual then loses its magic but regains it in a century.",
     ],
   },
-  "Mariner's Armor": { type: "Armor", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Mariner's Armor": { type: "Armor", rarity: ["Uncommon"], source: "Other book" },
   "Martialist's Quarterstaff": { type: "Weapon", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Marvelous Pigments": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     alsoCalled: "Nolzur's Marvelous Pigments",
     source: "SRD 5.2.1",
     text: [
@@ -1673,9 +1610,9 @@ window.RULES.magicItems = {
       "If you paint a form of energy such as fire or lightning, the energy dissipates as soon as you complete the painting, doing no harm.",
     ],
   },
-  "Mask of Changed Appearance": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Mask of Changed Appearance": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Masquerader's Brooch": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Mechanical Wonder": { type: "Wondrous Item", rarity: ["Common", "Uncommon", "Rare"], attunement: "", source: "Other book" },
+  "Mechanical Wonder": { type: "Wondrous Item", rarity: ["Common", "Uncommon", "Rare"], source: "Other book" },
   "Medallion of Thoughts": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -1689,7 +1626,6 @@ window.RULES.magicItems = {
   "Mirror of Life Trapping": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When this 4-foot-tall, 2-foot-wide mirror is viewed indirectly, its surface shows faint images of creatures. The mirror weighs 50 pounds, and it has AC 11, HP 10, Immunity to Poison and Psychic damage, and Vulnerability to Bludgeoning damage. It shatters and is destroyed when reduced to 0 Hit Points.",
@@ -1706,18 +1642,16 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Any Medium or Heavy, Except Hide Armor",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Mithral is a light, flexible metal. Armor made of this substance can be worn under normal clothes. If the armor normally imposes Disadvantage on Dexterity (Stealth) checks or has a Strength requirement, the mithral version of the armor doesn't.",
     ],
   },
-  "Moon-Touched Sword": { type: "Weapon", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Moon-Touched Sword": { type: "Weapon", rarity: ["Common"], source: "Other book" },
   "Moonblade": { type: "Weapon", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
   "Mysterious Deck": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     alsoCalled: "Deck of Many Things",
     source: "SRD 5.2.1",
     text: [
@@ -1795,10 +1729,10 @@ window.RULES.magicItems = {
       "Reaping Scythe. Melee Attack Roll: Automatic hit, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage plus 4 (1d8) Necrotic damage.",
     ],
   },
-  "Mystery Key": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Mythallar Bracelet": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Mystery Key": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Mythallar Bracelet": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Mythallar Cloak": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Namer's Needle": { type: "Weapon", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Namer's Needle": { type: "Weapon", rarity: ["Rare"], source: "Other book" },
   "Nature's Mantle": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Necklace of Adaptation": {
     type: "Wondrous Item",
@@ -1812,7 +1746,6 @@ window.RULES.magicItems = {
   "Necklace of Fireballs": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This necklace has 1d6 + 3 beads hanging from it. You can take a Magic action to detach a bead and throw it up to 60 feet away. When it reaches the end of its trajectory, the bead detonates as a level 3 Fireball (save DC 15).",
@@ -1869,7 +1802,6 @@ window.RULES.magicItems = {
   "Oil of Etherealness": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "One vial of this oil can cover one Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of the Etherealness spell for 1 hour.",
@@ -1879,7 +1811,6 @@ window.RULES.magicItems = {
   "Oil of Sharpness": {
     type: "Potion",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "One vial of this oil can coat one Melee weapon or twenty pieces of ammunition, but only ammunition and Melee weapons that are nonmagical and deal Slashing or Piercing damage are affected. Applying the oil takes 1 minute, after which the oil magically seeps into whatever it coats, turning the coated weapon into a +3 Weapon or the coated ammunition into +3 Ammunition.",
@@ -1889,7 +1820,6 @@ window.RULES.magicItems = {
   "Oil of Slipperiness": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "One vial of this oil can cover one Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of the Freedom of Movement spell for 8 hours.",
@@ -1898,10 +1828,10 @@ window.RULES.magicItems = {
     ],
   },
   "Orb of Damara": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Orb of Direction": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Orb of Direction": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Orb of Divination Detection": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Orb of Sorcery": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Orb of Time": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Orb of Time": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Pearl of Power": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -1911,7 +1841,7 @@ window.RULES.magicItems = {
       "While this pearl is on your person, you can take a Magic action to regain one expended spell slot of level 3 or lower. Once you use the pearl, it can't be used again until the next dawn.",
     ],
   },
-  "Perfume of Bewitching": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Perfume of Bewitching": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Periapt of Health": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -1946,18 +1876,16 @@ window.RULES.magicItems = {
   "Philter of Love": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "The next time you see a creature within 10 minutes after drinking this philter, you are charmed by that creature and have the Charmed condition for 1 hour.",
       "This rose-hued, effervescent liquid contains one easy-to-miss bubble shaped like a heart.",
     ],
   },
-  "Pipe of Smoke Monsters": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Pipe of Smoke Monsters": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Pipes of Haunting": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "These pipes have 3 charges and regain 1d3 expended charges daily at dawn. You can take a Magic action to play them and expend 1 charge to create an eerie, spellbinding tune. Each creature of your choice within 30 feet of you must succeed on a DC 15 Wisdom saving throw or have the Frightened condition for 1 minute. A creature that fails the save repeats it at the end of each of its turns, ending the effect on itself on a success. A creature that succeeds on its save is immune to the effect of these pipes for 24 hours.",
@@ -1986,12 +1914,11 @@ window.RULES.magicItems = {
     ],
   },
   "Poison Soaked Kukri": { type: "Weapon", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Pole of Angling": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Pole of Collapsing": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Pole of Angling": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Pole of Collapsing": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Portable Hole": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This fine black cloth, soft as silk, is folded up to the dimensions of a handkerchief. It unfolds into a circular sheet 6 feet in diameter.",
@@ -2001,12 +1928,11 @@ window.RULES.magicItems = {
       "Placing a Portable Hole inside an extradimensional space created by a Bag of Holding, Handy Haversack, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate and not behind Total Cover is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
     ],
   },
-  "Portable Window": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Pot of Awakening": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Portable Window": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Pot of Awakening": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Potion of Animal Friendship": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you can cast the level 3 version of the Animal Friendship spell (save DC 13).",
@@ -2016,7 +1942,6 @@ window.RULES.magicItems = {
   "Potion of Clairvoyance": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the effect of the Clairvoyance spell (no Concentration required).",
@@ -2026,29 +1951,26 @@ window.RULES.magicItems = {
   "Potion of Climbing": {
     type: "Potion",
     rarity: ["Common"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain a Climb Speed equal to your Speed for 1 hour. During this time, you have Advantage on Strength (Athletics) checks to climb.",
       "This potion is separated into brown, silver, and gray layers resembling bands of stone. Shaking the bottle fails to mix the colors.",
     ],
   },
-  "Potion of Comprehension": { type: "Potion", rarity: ["Common"], attunement: "", source: "Dungeon Master's Guide" },
+  "Potion of Comprehension": { type: "Potion", rarity: ["Common"], source: "Dungeon Master's Guide" },
   "Potion of Diminution": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the \"reduce\" effect of the Enlarge/Reduce spell for 1d4 hours (no Concentration required).",
       "The red in the potion's liquid continuously contracts to a tiny bead and then expands to color the clear liquid around it. Shaking the bottle fails to interrupt this process.",
     ],
   },
-  "Potion of Fire Breath": { type: "Potion", rarity: ["Uncommon"], attunement: "", source: "Dungeon Master's Guide" },
+  "Potion of Fire Breath": { type: "Potion", rarity: ["Uncommon"], source: "Dungeon Master's Guide" },
   "Potion of Flying": {
     type: "Potion",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain a Fly Speed equal to your Speed for 1 hour and can hover. If you're in the air when the potion wears off, you fall unless you have some other means of staying aloft.",
@@ -2058,7 +1980,6 @@ window.RULES.magicItems = {
   "Potion of Gaseous Form": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the effect of the Gaseous Form spell for 1 hour (no Concentration required) or until you end the effect as a Bonus Action.",
@@ -2068,7 +1989,6 @@ window.RULES.magicItems = {
   "Potion of Giant Strength": {
     type: "Potion",
     rarity: ["Varies"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.",
@@ -2081,11 +2001,10 @@ window.RULES.magicItems = {
       "| Potion of Giant Strength (storm) | 29 | Legendary |",
     ],
   },
-  "Potion of Greater Invisibility": { type: "Potion", rarity: ["Very Rare"], attunement: "", source: "Dungeon Master's Guide" },
+  "Potion of Greater Invisibility": { type: "Potion", rarity: ["Very Rare"], source: "Dungeon Master's Guide" },
   "Potion of Growth": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the \"enlarge\" effect of the Enlarge/Reduce spell for 10 minutes (no Concentration required).",
@@ -2095,7 +2014,6 @@ window.RULES.magicItems = {
   "Potion of Heroism": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain 10 Temporary Hit Points that last for 1 hour. For the same duration, you are under the effect of the Bless spell (no Concentration required).",
@@ -2105,7 +2023,6 @@ window.RULES.magicItems = {
   "Potion of Invisibility": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This potion's container looks empty but feels as though it holds liquid. When you drink the potion, you have the Invisible condition for 1 hour. The effect ends early if you make an attack roll, deal damage, or cast a spell.",
@@ -2114,7 +2031,6 @@ window.RULES.magicItems = {
   "Potion of Invulnerability": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "For 1 minute after you drink this potion, you have Resistance to all damage.",
@@ -2124,7 +2040,6 @@ window.RULES.magicItems = {
   "Potion of Longevity": {
     type: "Potion",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, your physical age is reduced by 1d6 + 6 years, to a minimum of 13 years. Each time you subsequently drink a Potion of Longevity, there is 10 percent cumulative chance that you instead age by 1d6 + 6 years.",
@@ -2134,7 +2049,6 @@ window.RULES.magicItems = {
   "Potion of Mind Reading": {
     type: "Potion",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the effect of the Detect Thoughts spell (save DC 13) for 10 minutes (no Concentration required).",
@@ -2144,18 +2058,16 @@ window.RULES.magicItems = {
   "Potion of Poison": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This concoction looks, smells, and tastes like a Potion of Healing or another beneficial potion. However, it is actually poison masked by illusion magic. Identify reveals its true nature.",
       "If you drink this potion, you take 4d6 Poison damage and must succeed on a DC 13 Constitution saving throw or have the Poisoned condition for 1 hour.",
     ],
   },
-  "Potion of Pugilism": { type: "Potion", rarity: ["Uncommon"], attunement: "", source: "Dungeon Master's Guide" },
+  "Potion of Pugilism": { type: "Potion", rarity: ["Uncommon"], source: "Dungeon Master's Guide" },
   "Potion of Resistance": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you have Resistance to one type of damage for 1 hour. The GM chooses the type or determines it randomly by rolling on the following table.",
@@ -2175,7 +2087,6 @@ window.RULES.magicItems = {
   "Potion of Speed": {
     type: "Potion",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, you gain the effect of the Haste spell for 1 minute (no Concentration required) without suffering the wave of lethargy that typically occurs when the effect ends.",
@@ -2185,7 +2096,6 @@ window.RULES.magicItems = {
   "Potion of Vitality": {
     type: "Potion",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "When you drink this potion, it removes any Exhaustion levels you have and ends the Poisoned condition on you. For the next 24 hours, you regain the maximum number of Hit Points for any Hit Point Die you spend.",
@@ -2195,7 +2105,6 @@ window.RULES.magicItems = {
   "Potion of Water Breathing": {
     type: "Potion",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You can breathe underwater for 24 hours after drinking this potion.",
@@ -2205,7 +2114,6 @@ window.RULES.magicItems = {
   "Potions of Healing": {
     type: "Potion",
     rarity: ["Varies"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You regain Hit Points when you drink this potion. The number of Hit Points depends on the potion's rarity, as shown in the table below.",
@@ -2218,7 +2126,7 @@ window.RULES.magicItems = {
     ],
   },
   "Prismatic Rune": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Prosthetic Limb": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Prosthetic Limb": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Quarterstaff of the Acrobat": {
     type: "Weapon",
     fits: "Quarterstaff",
@@ -2236,15 +2144,14 @@ window.RULES.magicItems = {
     ],
   },
   "Queen Ehlissa's Marvelous Nightingale": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Reliquary of Dawn": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Reliquary of Twilight": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Reliquary of Dawn": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
+  "Reliquary of Twilight": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Repeating Shot": { type: "Weapon", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Repulsion Shield": { type: "Armor", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Returning Weapon": { type: "Weapon", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Repulsion Shield": { type: "Armor", rarity: ["Uncommon"], source: "Other book" },
+  "Returning Weapon": { type: "Weapon", rarity: ["Uncommon"], source: "Other book" },
   "Ring of Animal Influence": {
     type: "Ring",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. While wearing the ring, you can expend 1 charge to cast one of the following spells (save DC 13) from it:",
@@ -2253,7 +2160,7 @@ window.RULES.magicItems = {
       "• Speak with Animals",
     ],
   },
-  "Ring of Candor": { type: "Ring", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Ring of Candor": { type: "Ring", rarity: ["Uncommon"], source: "Other book" },
   "Ring of Dedicated Focus": { type: "Ring", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Ring of Djinni Summoning": {
     type: "Ring",
@@ -2367,7 +2274,6 @@ window.RULES.magicItems = {
   "Ring of Resistance": {
     type: "Ring",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You have Resistance to one damage type while wearing this ring. The gemstone in the ring indicates the type, which the GM chooses or determines randomly by rolling on the following table.",
@@ -2425,7 +2331,6 @@ window.RULES.magicItems = {
   "Ring of Swimming": {
     type: "Ring",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You have a Swim Speed of 40 feet while wearing this ring.",
@@ -2453,7 +2358,6 @@ window.RULES.magicItems = {
   "Ring of Three Wishes": {
     type: "Ring",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this ring, you can expend 1 of its 3 charges to cast Wish from it. The ring becomes nonmagical when you use the last charge.",
@@ -2472,7 +2376,6 @@ window.RULES.magicItems = {
   "Ring of Water Walking": {
     type: "Ring",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While wearing this ring, you cast Water Walk from it, targeting only yourself.",
@@ -2488,7 +2391,7 @@ window.RULES.magicItems = {
       "Whenever you use the ring again before taking a Long Rest, you must succeed on a DC 15 Constitution saving throw or gain 1 Exhaustion level.",
     ],
   },
-  "Rival Coin": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Rival Coin": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Robe of Eyes": {
     type: "Wondrous Item",
     rarity: ["Rare"],
@@ -2535,7 +2438,6 @@ window.RULES.magicItems = {
   "Robe of Useful Items": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This robe has cloth patches of various shapes and colors covering it. While wearing the robe, you can take a Magic action to detach one of the patches, causing it to become the object or creature it represents. Once the last patch is removed, the robe becomes an ordinary garment.",
@@ -2633,7 +2535,6 @@ window.RULES.magicItems = {
   "Rod of Security": {
     type: "Rod",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While holding this rod, you can take a Magic action to activate it. The rod then instantly transports you and up to 199 other willing creatures you can see to a demiplane. You choose the form the demiplane takes. It could be a tranquil garden, a cheery tavern, an immense palace, a tropical island, a fantastic carnival, or whatever else you can imagine. Regardless of its nature, the demiplane contains enough water and food to sustain its visitors, and the demiplane's environment can't harm its occupants. Everything else that can be interacted with there can exist only there. For example, a flower picked from a garden there disappears if it is taken outside the demiplane.",
@@ -2645,7 +2546,6 @@ window.RULES.magicItems = {
   "Rope of Climbing": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This 60-foot length of rope can hold up to 3,000 pounds. While holding one end of the rope, you can take a Magic action to command the other end of the rope to animate and move toward a destination you choose, up to the rope's length away from you. That end moves 10 feet on your turn when you first command it and 10 feet at the start of each of your subsequent turns until reaching its destination or until you tell it to stop. You can also tell the rope to fasten itself securely to an object or to unfasten itself, to knot or unknot itself, or to coil itself for carrying.",
@@ -2656,7 +2556,6 @@ window.RULES.magicItems = {
   "Rope of Entanglement": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This rope is 30 feet long. While holding one end of the rope, you can take a Magic action to command the other end to dart forward and entangle one creature you can see within 20 feet of yourself. The target must succeed on a DC 15 Dexterity saving throw or have the Restrained condition. You can release the target by letting go of your end of the rope (causing the rope to coil up in the target's space) or by using a Bonus Action to repeat the command (causing the rope to coil up in your hand).",
@@ -2664,9 +2563,9 @@ window.RULES.magicItems = {
       "The rope has AC 20, HP 20, and Immunity to Poison and Psychic damage. It regains 1 Hit Point every 5 minutes as long as it has at least 1 Hit Point. If the rope drops to 0 Hit Points, it is destroyed.",
     ],
   },
-  "Rope of Mending": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Rope of Mending": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Ruby of the War Mage": { type: "Wondrous Item", rarity: ["Common"], attunement: "yes", source: "Other book" },
-  "Saddle of the Cavalier": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Saddle of the Cavalier": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
   "Salubrious Armor": { type: "Armor", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Scarab of Protection": {
     type: "Wondrous Item",
@@ -2692,13 +2591,12 @@ window.RULES.magicItems = {
       "You gain a +2 bonus to attack rolls and damage rolls made with this magic weapon. In addition, you can make one attack with it as a Bonus Action on each of your turns.",
     ],
   },
-  "Scroll of Protection": { type: "Scroll", rarity: ["Rare"], attunement: "", source: "Dungeon Master's Guide" },
-  "Scroll of Titan Summoning": { type: "Scroll", rarity: ["Legendary"], attunement: "", source: "Dungeon Master's Guide" },
+  "Scroll of Protection": { type: "Scroll", rarity: ["Rare"], source: "Dungeon Master's Guide" },
+  "Scroll of Titan Summoning": { type: "Scroll", rarity: ["Legendary"], source: "Dungeon Master's Guide" },
   "Secret Keeper's Circlet": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Sending Stones": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Sending Stones come in pairs, with each stone carved to match the other so the pairing is easily recognized. While you touch one stone, you can cast Sending from it. The target is the bearer of the other stone. If no creature bears the other stone, you know that fact as soon as you use the stone, and you don't cast the spell.",
@@ -2709,17 +2607,16 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Shield",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While holding this Shield, you have Advantage on Initiative rolls and Wisdom (Perception) checks. The Shield is emblazoned with a symbol of an eye.",
     ],
   },
   "Shadow's Edge": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Shadowfang": { type: "Weapon", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Shadowfang": { type: "Weapon", rarity: ["Rare"], source: "Other book" },
   "Shadowmourne": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Shalamayne": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Shield of Expression": { type: "Armor", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Shield of Expression": { type: "Armor", rarity: ["Common"], source: "Other book" },
   "Shield of Missile Attraction": {
     type: "Armor",
     fits: "Shield",
@@ -2748,14 +2645,13 @@ window.RULES.magicItems = {
     type: "Armor",
     fits: "Shield",
     rarity: ["Uncommon", "Rare", "Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While holding this Shield, you have a bonus to Armor Class determined by the Shield's rarity, in addition to the Shield's normal bonus to AC.",
     ],
   },
-  "Silencing Satchel": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "", source: "Other book" },
-  "Silvered Weapon": { type: "Weapon", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Silencing Satchel": { type: "Wondrous Item", rarity: ["Uncommon"], source: "Other book" },
+  "Silvered Weapon": { type: "Weapon", rarity: ["Common"], source: "Other book" },
   "Slippers of Spider Climbing": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -2765,24 +2661,22 @@ window.RULES.magicItems = {
       "While you wear these light shoes, you can move up, down, and across vertical surfaces and along ceilings, while leaving your hands free. You have a Climb Speed equal to your Speed. However, the slippers don't allow you to move this way on a slippery surface, such as one covered by ice or oil.",
     ],
   },
-  "Smoldering Armor": { type: "Armor", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Smoldering Armor": { type: "Armor", rarity: ["Common"], source: "Other book" },
   "Sniper's Bracelet": { type: "Weapon", rarity: ["Common"], attunement: "yes", source: "Other book" },
   "Sovereign Glue": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This viscous, milky-white substance can form a permanent adhesive bond between any two objects. It must be stored in a jar or flask that has been coated inside with Oil of Slipperiness. When found, a container contains 1d6 + 1 ounces.",
       "One ounce of the glue can cover a 1-foot square surface. Applying an ounce of Sovereign Glue takes a Utilize action, and the applied glue takes 1 minute to set. Once it has done so, the bond it creates can be broken only by the application of Universal Solvent or Oil of Etherealness, or with a Wish spell.",
     ],
   },
-  "Spell Component Ring": { type: "Ring", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Spell Component Ring": { type: "Ring", rarity: ["Common"], source: "Other book" },
   "Spell Duelist's Trophy": { type: "Wondrous Item", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Spell Scroll": {
     type: "Scroll",
     rarity: ["Varies"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "A Spell Scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your spell list, you can read the scroll and cast its spell without Material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the scroll crumbles to dust. If the casting is interrupted, the scroll isn't lost.",
@@ -2818,7 +2712,6 @@ window.RULES.magicItems = {
   "Sphere of Annihilation": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This 2-foot-diameter black sphere is a hole in the multiverse, hovering in space and stabilized by a magical field surrounding it.",
@@ -2833,10 +2726,10 @@ window.RULES.magicItems = {
     ],
   },
   "Spiked Shield": { type: "Armor", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
-  "Spirit Board": { type: "Wondrous Item", rarity: ["Very Rare"], attunement: "", source: "Other book" },
+  "Spirit Board": { type: "Wondrous Item", rarity: ["Very Rare"], source: "Other book" },
   "Spirit-Binding Censer": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Staff of Adornment": { type: "Staff", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Staff of Birdcalls": { type: "Staff", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Staff of Adornment": { type: "Staff", rarity: ["Common"], source: "Other book" },
+  "Staff of Birdcalls": { type: "Staff", rarity: ["Common"], source: "Other book" },
   "Staff of Charming": {
     type: "Staff",
     rarity: ["Rare"],
@@ -2865,7 +2758,7 @@ window.RULES.magicItems = {
       "Regaining Charges. The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll 1d20. On a 1, the staff crumbles into cinders and is destroyed.",
     ],
   },
-  "Staff of Flowers": { type: "Staff", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Staff of Flowers": { type: "Staff", rarity: ["Common"], source: "Other book" },
   "Staff of Frost": {
     type: "Staff",
     rarity: ["Very Rare"],
@@ -3040,7 +2933,6 @@ window.RULES.magicItems = {
   "Stone of Controlling Earth Elementals": {
     type: "Wondrous Item",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While touching this 5-pound stone to the ground, you can take a Magic action to summon an Earth Elemental. The elemental appears in an unoccupied space you choose within 30 feet of yourself, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. The stone can't be used this way again until the next dawn.",
@@ -3071,7 +2963,7 @@ window.RULES.magicItems = {
     ],
   },
   "Sundial of Eternal Dusk": { type: "Wondrous Item", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
-  "Sweeping Broom": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Sweeping Broom": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Sword of Answering": { type: "Weapon", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
   "Sword of Kas": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
   "Sword of Life Stealing": {
@@ -3140,7 +3032,7 @@ window.RULES.magicItems = {
     ],
   },
   "Talking Doll": { type: "Wondrous Item", rarity: ["Common"], attunement: "yes", source: "Other book" },
-  "Tankard of Sobriety": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Tankard of Sobriety": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Tentacle Rod": { type: "Rod", rarity: ["Rare"], attunement: "yes", source: "Other book" },
   "Thayan Spell Tattoo": { type: "Wondrous Item", rarity: ["Uncommon"], attunement: "yes", source: "Other book" },
   "Thayan Sword": { type: "Weapon", rarity: ["Rare"], attunement: "yes", source: "Other book" },
@@ -3163,7 +3055,6 @@ window.RULES.magicItems = {
   "Tome of Clear Thought": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book contains memory and logic exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Intelligence increases by 2, to a maximum of 30. The manual then loses its magic but regains it in a century.",
@@ -3172,18 +3063,16 @@ window.RULES.magicItems = {
   "Tome of Leadership and Influence": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book contains guidelines for influencing and charming others, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Charisma increases by 2, to a maximum of 30. The manual then loses its magic but regains it in a century.",
     ],
   },
-  "Tome of the Dragon": { type: "Wondrous Item", rarity: ["Legendary"], attunement: "", source: "Other book" },
+  "Tome of the Dragon": { type: "Wondrous Item", rarity: ["Legendary"], source: "Other book" },
   "Tome of the Stilled Tongue": { type: "Wondrous Item", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
   "Tome of Understanding": {
     type: "Wondrous Item",
     rarity: ["Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This book contains intuition and insight exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Wisdom increases by 2, to a maximum of 30. The manual then loses its magic, but regains it in a century.",
@@ -3191,7 +3080,7 @@ window.RULES.magicItems = {
   },
   "Tramontane Armor": { type: "Armor", rarity: ["Very Rare"], attunement: "yes", source: "Other book" },
   "Traveler's Pearl": { type: "Wondrous Item", rarity: ["Legendary"], attunement: "yes", source: "Other book" },
-  "Trick Weapon": { type: "Weapon", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Trick Weapon": { type: "Weapon", rarity: ["Common"], source: "Other book" },
   "Trident of Fish Command": {
     type: "Weapon",
     fits: "Trident",
@@ -3203,24 +3092,22 @@ window.RULES.magicItems = {
     ],
   },
   "Twin Blades of Azzinoth": { type: "Weapon", rarity: ["Artifact"], attunement: "yes", source: "Other book" },
-  "Universal Pantograph": { type: "Wondrous Item", rarity: ["Artifact"], attunement: "", source: "Other book" },
+  "Universal Pantograph": { type: "Wondrous Item", rarity: ["Artifact"], source: "Other book" },
   "Universal Solvent": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This tube holds milky liquid with a strong alcohol smell. When found, a tube contains 1d6 + 1 ounces.",
       "You can take a Utilize action to pour 1 or more ounces of solvent from the tube onto a surface within reach. Each ounce instantly dissolves up to 1 square foot of adhesive it touches, including Sovereign Glue.",
     ],
   },
-  "Unraveling Cloak": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
-  "Veteran's Cane": { type: "Wondrous Item", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Unraveling Cloak": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
+  "Veteran's Cane": { type: "Wondrous Item", rarity: ["Common"], source: "Other book" },
   "Vicious Weapon": {
     type: "Weapon",
     fits: "Any Simple or Martial",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This magic weapon deals an extra 2d6 damage to any creature it hits. This extra damage is of the same type as the weapon's normal damage.",
@@ -3237,7 +3124,7 @@ window.RULES.magicItems = {
       "When you use this weapon to attack a creature that has at least one head and roll a 20 on the d20 for the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it has Immunity to Slashing damage, if it doesn't have or need a head, or if the GM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 30 Slashing damage from the hit. If the creature has Legendary Resistance, it can expend one daily use of that trait to avoid losing its head, taking the extra damage instead.",
     ],
   },
-  "Walloping Ammunition": { type: "Weapon", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Walloping Ammunition": { type: "Weapon", rarity: ["Common"], source: "Other book" },
   "Wand of Binding": {
     type: "Wand",
     rarity: ["Rare"],
@@ -3252,7 +3139,7 @@ window.RULES.magicItems = {
       "Regaining Charges. The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand's last charge, roll 1d20. On a 1, the wand crumbles into ashes and is destroyed.",
     ],
   },
-  "Wand of Conducting": { type: "Wand", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Wand of Conducting": { type: "Wand", rarity: ["Common"], source: "Other book" },
   "Wand of Enemy Detection": {
     type: "Wand",
     rarity: ["Rare"],
@@ -3267,7 +3154,6 @@ window.RULES.magicItems = {
   "Wand of Fear": {
     type: "Wand",
     rarity: ["Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "Spells. While holding the wand, you can cast one of the spells (save DC 15) on the following table from it. The table indicates how many charges you must expend to cast the spell.",
@@ -3287,7 +3173,7 @@ window.RULES.magicItems = {
       "Regaining Charges. The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand's last charge, roll 1d20. On a 1, the wand crumbles into ashes and is destroyed.",
     ],
   },
-  "Wand of Freshness": { type: "Wand", rarity: ["Uncommon"], attunement: "", source: "Other book" },
+  "Wand of Freshness": { type: "Wand", rarity: ["Uncommon"], source: "Other book" },
   "Wand of Lightning Bolts": {
     type: "Wand",
     rarity: ["Rare"],
@@ -3301,7 +3187,6 @@ window.RULES.magicItems = {
   "Wand of Magic Detection": {
     type: "Wand",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This wand has 3 charges. While holding it, you can expend 1 charge to cast Detect Magic from it. The wand regains 1d3 expended charges daily at dawn.",
@@ -3310,7 +3195,6 @@ window.RULES.magicItems = {
   "Wand of Magic Missiles": {
     type: "Wand",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This wand has 7 charges. While holding it, you can expend no more than 3 charges to cast Magic Missile from it. For 1 charge, you cast the level 1 version of the spell. You can increase the spell's level by 1 for each additional charge you expend.",
@@ -3339,18 +3223,17 @@ window.RULES.magicItems = {
       "Regaining Charges. The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand's last charge, roll 1d20. On a 1, the wand crumbles into ashes and is destroyed.",
     ],
   },
-  "Wand of Pyrotechnics": { type: "Wand", rarity: ["Common"], attunement: "", source: "Other book" },
+  "Wand of Pyrotechnics": { type: "Wand", rarity: ["Common"], source: "Other book" },
   "Wand of Secrets": {
     type: "Wand",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This wand has 3 charges and regains 1d3 expended charges daily at dawn. While holding it, you can take a Magic action to expend 1 charge, and if a secret door or trap is within 60 feet of you, the wand pulses and points at the one nearest to you.",
     ],
   },
   "Wand of Slumber": { type: "Wand", rarity: ["Rare"], attunement: "yes", source: "Other book" },
-  "Wand of Teeth": { type: "Wand", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Wand of Teeth": { type: "Wand", rarity: ["Rare"], source: "Other book" },
   "Wand of the War Mage, +1, +2, or +3": {
     type: "Wand",
     rarity: ["Uncommon", "Rare", "Very Rare"],
@@ -3418,7 +3301,6 @@ window.RULES.magicItems = {
     type: "Weapon",
     fits: "Any Simple or Martial",
     rarity: ["Uncommon", "Rare", "Very Rare"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "You have a bonus to attack rolls and damage rolls made with this magic weapon. The bonus is determined by the weapon's rarity.",
@@ -3427,7 +3309,6 @@ window.RULES.magicItems = {
   "Well of Many Worlds": {
     type: "Wondrous Item",
     rarity: ["Legendary"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "This fine black cloth, soft as silk, is folded up to the dimensions of a handkerchief. It unfolds into a circular sheet 6 feet in diameter.",
@@ -3439,13 +3320,12 @@ window.RULES.magicItems = {
   "Wind Fan": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
-    attunement: "",
     source: "SRD 5.2.1",
     text: [
       "While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.",
     ],
   },
-  "Windskiff": { type: "Wondrous Item", rarity: ["Rare"], attunement: "", source: "Other book" },
+  "Windskiff": { type: "Wondrous Item", rarity: ["Rare"], source: "Other book" },
   "Winged Boots": {
     type: "Wondrous Item",
     rarity: ["Uncommon"],
@@ -3464,6 +3344,6 @@ window.RULES.magicItems = {
       "While wearing this cloak, you can take a Magic action to turn the cloak into a pair of wings on your back. The wings lasts for 1 hour or until you end the effect early as a Magic action. The wings give you a Fly Speed of 60 feet. If you are aloft when the wings disappear, you fall. When the wings disappear, you can't use them again for 1d12 hours.",
     ],
   },
-  "Workshop Wrecker": { type: "Wondrous Item", rarity: ["Very Rare"], attunement: "", source: "Other book" },
-  "Wraps of Unarmed Power": { type: "Wondrous Item", rarity: ["Uncommon", "Rare", "Very Rare"], attunement: "", source: "Other book" },
+  "Workshop Wrecker": { type: "Wondrous Item", rarity: ["Very Rare"], source: "Other book" },
+  "Wraps of Unarmed Power": { type: "Wondrous Item", rarity: ["Uncommon", "Rare", "Very Rare"], source: "Other book" },
 };

@@ -1,8 +1,9 @@
 // All backgrounds, grouped by the book they come from.
 //
 // "abilities" are the three scores a background can raise. "feat" is a name from
-// feats.js. "gear" lists the starting equipment to choose from: it is empty for
-// backgrounds outside the Player's Handbook, because our sources don't list it.
+// feats.js, but feats we know nothing about aren't in that file. "gear" lists the
+// starting equipment to choose from. It is left out for backgrounds outside the
+// Player's Handbook, because our sources don't list it.
 //
 // Example: RULES.backgrounds["Farmer"].skills
 
@@ -257,7 +258,6 @@ window.RULES.backgrounds = {
     feat: "Skilled",
     skills: ["Athletics", "Sleight of Hand"],
     tool: "Weaver's Tools",
-    gear: [],
   },
   "Dead Magic Dweller": {
     source: "Heroes of Faerun",
@@ -265,7 +265,6 @@ window.RULES.backgrounds = {
     feat: "Healer",
     skills: ["Medicine", "Survival"],
     tool: "Leatherworker's Tools",
-    gear: [],
   },
   "Dragon Cultist": {
     source: "Heroes of Faerun",
@@ -273,7 +272,6 @@ window.RULES.backgrounds = {
     feat: "Cult of the Dragon Initiate",
     skills: ["Deception", "Stealth"],
     tool: "Calligrapher's Supplies",
-    gear: [],
   },
   "Emerald Enclave Caretaker": {
     source: "Heroes of Faerun",
@@ -281,7 +279,6 @@ window.RULES.backgrounds = {
     feat: "Emerald Enclave Fledgling",
     skills: ["Nature", "Survival"],
     tool: "Herbalism Kit",
-    gear: [],
   },
   "Flaming Fist Mercenary": {
     source: "Heroes of Faerun",
@@ -289,7 +286,6 @@ window.RULES.backgrounds = {
     feat: "Tough",
     skills: ["Intimidation", "Perception"],
     tool: "Smith's Tools",
-    gear: [],
   },
   "Genie Touched": {
     source: "Heroes of Faerun",
@@ -297,7 +293,6 @@ window.RULES.backgrounds = {
     feat: "Magic Initiate (Wizard)",
     skills: ["Perception", "Persuasion"],
     tool: "Glassblower's Tools",
-    gear: [],
   },
   "Harper": {
     source: "Heroes of Faerun",
@@ -305,7 +300,6 @@ window.RULES.backgrounds = {
     feat: "Harper Agent",
     skills: ["Performance", "Sleight of Hand"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "Ice Fisher": {
     source: "Heroes of Faerun",
@@ -313,7 +307,6 @@ window.RULES.backgrounds = {
     feat: "Alert",
     skills: ["Animal Handling", "Athletics"],
     tool: "Woodcarver's Tools",
-    gear: [],
   },
   "Knight of the Gauntlet": {
     source: "Heroes of Faerun",
@@ -321,7 +314,6 @@ window.RULES.backgrounds = {
     feat: "Tyro of the Gauntlet",
     skills: ["Athletics", "Medicine"],
     tool: "Smith's Tools",
-    gear: [],
   },
   "Lords' Alliance Vassal": {
     source: "Heroes of Faerun",
@@ -329,7 +321,6 @@ window.RULES.backgrounds = {
     feat: "Lords' Alliance Agent",
     skills: ["Insight", "Persuasion"],
     tool: "Calligrapher's Supplies",
-    gear: [],
   },
   "Moonwell Pilgrim": {
     source: "Heroes of Faerun",
@@ -337,7 +328,6 @@ window.RULES.backgrounds = {
     feat: "Magic Initiate (Druid)",
     skills: ["Nature", "Performance"],
     tool: "Painter's Supplies",
-    gear: [],
   },
   "Mulhorandi Tomb Raider": {
     source: "Heroes of Faerun",
@@ -345,7 +335,6 @@ window.RULES.backgrounds = {
     feat: "Lucky",
     skills: ["Investigation", "Religion"],
     tool: "Mason's Tools",
-    gear: [],
   },
   "Mythalkeeper": {
     source: "Heroes of Faerun",
@@ -353,7 +342,6 @@ window.RULES.backgrounds = {
     feat: "Crafter",
     skills: ["Arcana", "History"],
     tool: "Jeweler's Tools",
-    gear: [],
   },
   "Purple Dragon Squire": {
     source: "Heroes of Faerun",
@@ -361,7 +349,6 @@ window.RULES.backgrounds = {
     feat: "Purple Dragon Rook",
     skills: ["Animal Handling", "Insight"],
     tool: "Navigator's Tools",
-    gear: [],
   },
   "Rashemi Wanderer": {
     source: "Heroes of Faerun",
@@ -369,7 +356,6 @@ window.RULES.backgrounds = {
     feat: "Tough",
     skills: ["Intimidation", "Perception"],
     tool: "Cartographer's Tools",
-    gear: [],
   },
   "Shadowmasters Exile": {
     source: "Heroes of Faerun",
@@ -377,7 +363,6 @@ window.RULES.backgrounds = {
     feat: "Savage Attacker",
     skills: ["Acrobatics", "Stealth"],
     tool: "Thieves' Tools",
-    gear: [],
   },
   "Spellfire Initiate": {
     source: "Heroes of Faerun",
@@ -385,7 +370,6 @@ window.RULES.backgrounds = {
     feat: "Spellfire Spark",
     skills: ["Arcana", "Perception"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "Zhentarim Mercenary": {
     source: "Heroes of Faerun",
@@ -393,7 +377,6 @@ window.RULES.backgrounds = {
     feat: "Zhentarim Ruffian",
     skills: ["Intimidation", "Perception"],
     tool: "Forgery Kit",
-    gear: [],
   },
   "Aberrant Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -401,7 +384,6 @@ window.RULES.backgrounds = {
     feat: "Aberrant Dragonmark",
     skills: ["History", "Persuasion"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "Archaeologist": {
     source: "Eberron: Forge of the Artificer",
@@ -409,7 +391,6 @@ window.RULES.backgrounds = {
     feat: "Skilled",
     skills: ["History", "Survival"],
     tool: "Cartographer's Tools",
-    gear: [],
   },
   "House Agent": {
     source: "Eberron: Forge of the Artificer",
@@ -417,7 +398,6 @@ window.RULES.backgrounds = {
     feat: "Lucky",
     skills: ["Investigation", "Persuasion"],
     tool: "One kind of Artisan's Tools",
-    gear: [],
   },
   "House Cannith Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -425,7 +405,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Making",
     skills: ["Investigation", "Sleight of Hand"],
     tool: "One kind of Artisan's Tools",
-    gear: [],
   },
   "House Deneith Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -433,7 +412,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Sentinel",
     skills: ["Insight", "Perception"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "House Ghallanda Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -441,7 +419,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Hospitality",
     skills: ["Insight", "Persuasion"],
     tool: "Cook's Utensils",
-    gear: [],
   },
   "House Jorasco Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -449,7 +426,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Healing",
     skills: ["Medicine", "Stealth"],
     tool: "Herbalism Kit",
-    gear: [],
   },
   "House Kundarak Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -457,7 +433,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Warding",
     skills: ["Arcana", "Investigation"],
     tool: "Thieves' Tools",
-    gear: [],
   },
   "House Lyrandar Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -465,7 +440,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Storm",
     skills: ["Acrobatics", "Nature"],
     tool: "Navigator's Tools",
-    gear: [],
   },
   "House Medani Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -473,7 +447,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Detection",
     skills: ["Insight", "Investigation"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "House Orien Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -481,7 +454,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Passage",
     skills: ["Acrobatics", "Athletics"],
     tool: "Cartographer's Tools",
-    gear: [],
   },
   "House Phiarlan Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -489,7 +461,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Shadow",
     skills: ["Deception", "Stealth"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "House Sivis Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -497,7 +468,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Scribing",
     skills: ["History", "Perception"],
     tool: "Calligrapher's Supplies",
-    gear: [],
   },
   "House Tharashk Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -505,7 +475,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Finding",
     skills: ["Perception", "Survival"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "House Thuranni Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -513,7 +482,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Shadow",
     skills: ["Performance", "Stealth"],
     tool: "One kind of Musical Instrument",
-    gear: [],
   },
   "House Vadalis Heir": {
     source: "Eberron: Forge of the Artificer",
@@ -521,7 +489,6 @@ window.RULES.backgrounds = {
     feat: "Mark of Handling",
     skills: ["Animal Handling", "Nature"],
     tool: "Herbalism Kit",
-    gear: [],
   },
   "Inquisitive": {
     source: "Eberron: Forge of the Artificer",
@@ -529,7 +496,6 @@ window.RULES.backgrounds = {
     feat: "Alert",
     skills: ["Insight", "Investigation"],
     tool: "Thieves' Tools",
-    gear: [],
   },
   "Carouser": {
     source: "Astarion's Book of Hungers",
@@ -537,7 +503,6 @@ window.RULES.backgrounds = {
     feat: "Tireless Reveler",
     skills: ["Deception", "Persuasion"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "Vampire Devotee": {
     source: "Astarion's Book of Hungers",
@@ -545,7 +510,6 @@ window.RULES.backgrounds = {
     feat: "Vampire's Plaything",
     skills: ["Persuasion", "Stealth"],
     tool: "Cook's Utensils",
-    gear: [],
   },
   "Vampire Survivor": {
     source: "Astarion's Book of Hungers",
@@ -553,7 +517,6 @@ window.RULES.backgrounds = {
     feat: "Vampire Hunter",
     skills: ["Insight", "Religion"],
     tool: "Woodcarver's Tools",
-    gear: [],
   },
   "Haunted One": {
     source: "Ravenloft: The Horrors Within",
@@ -561,7 +524,6 @@ window.RULES.backgrounds = {
     feat: "Survivor (or a dark gift)",
     skills: ["Arcana", "Survival"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "Investigator": {
     source: "Ravenloft: The Horrors Within",
@@ -569,7 +531,6 @@ window.RULES.backgrounds = {
     feat: "Sharp Eye (or a dark gift)",
     skills: ["Insight", "Investigation"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "Mist Wanderer": {
     source: "Ravenloft: The Horrors Within",
@@ -577,7 +538,6 @@ window.RULES.backgrounds = {
     feat: "Dark gift of your choice",
     skills: ["Stealth", "Survival"],
     tool: "One kind of Artisan's Tools",
-    gear: [],
   },
   "Spirit Medium": {
     source: "Ravenloft: The Horrors Within",
@@ -585,7 +545,6 @@ window.RULES.backgrounds = {
     feat: "Dark gift of your choice",
     skills: ["Insight", "Religion"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "Agent of the Ninth Quill": {
     source: "Arcana Unleashed",
@@ -593,7 +552,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Infiltrator",
     skills: ["Arcana", "Sleight of Hand"],
     tool: "Thieves' Tools",
-    gear: [],
   },
   "Bejeweled Conclave Spy": {
     source: "Arcana Unleashed",
@@ -601,7 +559,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Eloquence",
     skills: ["Deception", "Perception"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "Cosmic Dawn Experiment": {
     source: "Arcana Unleashed",
@@ -609,7 +566,6 @@ window.RULES.backgrounds = {
     feat: "Transmuted Anatomy",
     skills: ["Athletics", "Survival"],
     tool: "One kind of Artisan's Tools",
-    gear: [],
   },
   "Covenant of the Grave Recruit": {
     source: "Arcana Unleashed",
@@ -617,7 +573,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Undertaker",
     skills: ["History", "Medicine"],
     tool: "Herbalism Kit",
-    gear: [],
   },
   "Crucible Storm Chaser": {
     source: "Arcana Unleashed",
@@ -625,7 +580,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Overload",
     skills: ["Athletics", "Nature"],
     tool: "Glassblower's Tools",
-    gear: [],
   },
   "Familiar Trainer": {
     source: "Arcana Unleashed",
@@ -633,7 +587,6 @@ window.RULES.backgrounds = {
     feat: "Familiar Friend",
     skills: ["Animal Handling", "Arcana"],
     tool: "One kind of Gaming Set",
-    gear: [],
   },
   "Horizon Weaver Initiate": {
     source: "Arcana Unleashed",
@@ -641,7 +594,6 @@ window.RULES.backgrounds = {
     feat: "Portal Jumper",
     skills: ["Acrobatics", "Survival"],
     tool: "Weaver's Tools",
-    gear: [],
   },
   "Phantasmic Circus Trouper": {
     source: "Arcana Unleashed",
@@ -649,7 +601,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Artist",
     skills: ["Deception", "Performance"],
     tool: "Disguise Kit",
-    gear: [],
   },
   "Seer Apprentice": {
     source: "Arcana Unleashed",
@@ -657,7 +608,6 @@ window.RULES.backgrounds = {
     feat: "Arcane Omens",
     skills: ["History", "Insight"],
     tool: "Navigator's Tools",
-    gear: [],
   },
   "Ward of the Sheltering Hands": {
     source: "Arcana Unleashed",
@@ -665,6 +615,5 @@ window.RULES.backgrounds = {
     feat: "Arcane Safeguard",
     skills: ["Insight", "Medicine"],
     tool: "Cook's Utensils",
-    gear: [],
   },
 };

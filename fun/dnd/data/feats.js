@@ -1,50 +1,29 @@
-// All feats, sorted by category.
+// All feats we have some information about, sorted by category. Feats where we only
+// know the name are left out.
 //
-// category  "origin", "general", "fighting style", "epic boon", plus "dragonmark"
-//           and "dark gift", which some backgrounds give you
-// requires  what you need before you can take it
-// raises    ability scores it can raise by 1: a list to choose from, ["any"] for all
-//           six, or empty
+// category  "origin", "general", "fighting style", "epic boon", plus "dragonmark",
+//           which some backgrounds give you
+// requires  what you need before you can take it. Left out if there is nothing.
+// raises    ability scores it can raise by 1: a list to choose from, or ["any"] for all
+//           six. Left out if it raises none.
 // text      only for feats from the free rules (source "SRD 5.2.1")
 //
 // Examples:
 //   RULES.feats["Alert"].text
-//   RULES.featsIn("general")   the names of all general feats
+//   RULES.featsIn("general")   the names of all general feats in this file
 
 window.RULES.feats = {
   "Alert": {
     category: "origin",
     source: "SRD 5.2.1",
-    requires: "",
-    raises: [],
     text: [
       "Initiative Proficiency. When you roll Initiative, you can add your Proficiency Bonus to the roll.",
       "Initiative Swap. Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition.",
     ],
   },
-  "Arathi Heritage": { category: "origin", source: "D&D: World of Warcraft", requires: "", raises: [] },
-  "Arcane Artist": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Eloquence": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Infiltrator": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Omens": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Overload": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Safeguard": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Arcane Undertaker": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Child of the Sea": { category: "origin", source: "D&D: World of Warcraft", requires: "", raises: [] },
-  "Child of the Sun": { category: "origin", source: "Lorwyn: First Light", requires: "", raises: [] },
-  "Crafter": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
-  "Cult of the Dragon Initiate": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Emerald Enclave Fledgling": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Familiar Friend": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Harper Agent": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Healer": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
-  "Lords' Alliance Agent": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Lucky": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
   "Magic Initiate": {
     category: "origin",
     source: "SRD 5.2.1",
-    requires: "",
-    raises: [],
     text: [
       "Two Cantrips. You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spells (choose when you select this feat).",
       "Level 1 Spell. Choose a level 1 spell from the same list you selected for this feat's cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.",
@@ -52,41 +31,21 @@ window.RULES.feats = {
       "Repeatable. You can take this feat more than once, but you must choose a different spell list each time.",
     ],
   },
-  "Musician": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
-  "Portal Jumper": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Purple Dragon Rook": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
   "Savage Attacker": {
     category: "origin",
     source: "SRD 5.2.1",
-    requires: "",
-    raises: [],
     text: [
       "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target.",
     ],
   },
-  "Shadowmoor Hexer": { category: "origin", source: "Lorwyn: First Light", requires: "", raises: [] },
-  "Sharp Eye": { category: "origin", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
   "Skilled": {
     category: "origin",
     source: "SRD 5.2.1",
-    requires: "",
-    raises: [],
     text: [
       "You gain proficiency in any combination of three skills or tools of your choice.",
       "Repeatable. You can take this feat more than once.",
     ],
   },
-  "Spellfire Spark": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Survivor": { category: "origin", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Tavern Brawler": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
-  "Tireless Reveler": { category: "origin", source: "Astarion's Book of Hungers", requires: "", raises: [] },
-  "Tough": { category: "origin", source: "Player's Handbook", requires: "", raises: [] },
-  "Transmuted Anatomy": { category: "origin", source: "Arcana Unleashed", requires: "", raises: [] },
-  "Tyro of the Gauntlet": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
-  "Vampire Hunter": { category: "origin", source: "Astarion's Book of Hungers", requires: "", raises: [] },
-  "Vampire's Plaything": { category: "origin", source: "Astarion's Book of Hungers", requires: "", raises: [] },
-  "Will to Survive": { category: "origin", source: "D&D: World of Warcraft", requires: "", raises: [] },
-  "Zhentarim Ruffian": { category: "origin", source: "Heroes of Faerun", requires: "", raises: [] },
   "Ability Score Improvement": {
     category: "general",
     source: "SRD 5.2.1",
@@ -398,63 +357,40 @@ window.RULES.feats = {
     requires: "Level 4+, Zhentarim Ruffian feat",
     raises: ["dex", "cha"],
   },
-  "Arcane Warrior": { category: "fighting style", source: "Arcana Unleashed", requires: "Fighting Style feature", raises: [] },
   "Archery": {
     category: "fighting style",
     source: "SRD 5.2.1",
     requires: "Fighting Style Feature",
-    raises: [],
     text: [
       "You gain a +2 bonus to attack rolls you make with Ranged weapons.",
     ],
   },
-  "Blessed Warrior": {
-    category: "fighting style",
-    source: "Player's Handbook",
-    requires: "Paladin with the Fighting Style feature",
-    raises: [],
-  },
-  "Blind Fighting": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
+  "Blessed Warrior": { category: "fighting style", source: "Player's Handbook", requires: "Paladin with the Fighting Style feature" },
   "Defense": {
     category: "fighting style",
     source: "SRD 5.2.1",
     requires: "Fighting Style Feature",
-    raises: [],
     text: [
       "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
     ],
   },
-  "Druidic Warrior": {
-    category: "fighting style",
-    source: "Player's Handbook",
-    requires: "Ranger with the Fighting Style feature",
-    raises: [],
-  },
-  "Dueling": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
+  "Druidic Warrior": { category: "fighting style", source: "Player's Handbook", requires: "Ranger with the Fighting Style feature" },
   "Great Weapon Fighting": {
     category: "fighting style",
     source: "SRD 5.2.1",
     requires: "Fighting Style Feature",
-    raises: [],
     text: [
       "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit.",
     ],
   },
-  "Interception": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
-  "Pack Fighting": { category: "fighting style", source: "D&D Beyond Drops", requires: "Fighting Style feature", raises: [] },
-  "Prone Fighting": { category: "fighting style", source: "D&D Beyond Drops", requires: "Fighting Style feature", raises: [] },
-  "Protection": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
-  "Thrown Weapon Fighting": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
   "Two-Weapon Fighting": {
     category: "fighting style",
     source: "SRD 5.2.1",
     requires: "Fighting Style Feature",
-    raises: [],
     text: [
       "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren't already adding it to the damage.",
     ],
   },
-  "Unarmed Fighting": { category: "fighting style", source: "Player's Handbook", requires: "Fighting Style feature", raises: [] },
   "Boon of Blazing Dawn": { category: "epic boon", source: "Astarion's Book of Hungers", requires: "Level 19+", raises: ["any"] },
   "Boon of Bloodshed": { category: "epic boon", source: "Heroes of Faerun", requires: "Level 19+", raises: ["any"] },
   "Boon of Bountiful Health": { category: "epic boon", source: "Heroes of Faerun", requires: "Level 19+", raises: ["any"] },
@@ -552,93 +488,19 @@ window.RULES.feats = {
       "Truesight. You have Truesight with a range of 60 feet.",
     ],
   },
-  "Aberrant Dragonmark": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "Aberrant Heir background",
-    raises: [],
-  },
-  "Mark of Detection": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Medani Heir background",
-    raises: [],
-  },
-  "Mark of Finding": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Tharashk Heir background",
-    raises: [],
-  },
-  "Mark of Handling": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Vadalis Heir background",
-    raises: [],
-  },
-  "Mark of Healing": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Jorasco Heir background",
-    raises: [],
-  },
-  "Mark of Hospitality": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Ghallanda Heir background",
-    raises: [],
-  },
-  "Mark of Making": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Cannith Heir background",
-    raises: [],
-  },
-  "Mark of Passage": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Orien Heir background",
-    raises: [],
-  },
-  "Mark of Scribing": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Sivis Heir background",
-    raises: [],
-  },
-  "Mark of Sentinel": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Deneith Heir background",
-    raises: [],
-  },
-  "Mark of Shadow": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Phiarlan Heir or House Thuranni Heir background",
-    raises: [],
-  },
-  "Mark of Storm": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Lyrandar Heir background",
-    raises: [],
-  },
-  "Mark of Warding": {
-    category: "dragonmark",
-    source: "Eberron: Forge of the Artificer",
-    requires: "House Kundarak Heir background",
-    raises: [],
-  },
-  "Aberrant Anatomy": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Echoing Soul": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Gathered Whispers": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Living Shadow": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Mist Walker": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Second Skin": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Symbiotic Being": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Touch of Death": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
-  "Watchers": { category: "dark gift", source: "Ravenloft: The Horrors Within", requires: "", raises: [] },
+  "Aberrant Dragonmark": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "Aberrant Heir background" },
+  "Mark of Detection": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Medani Heir background" },
+  "Mark of Finding": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Tharashk Heir background" },
+  "Mark of Handling": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Vadalis Heir background" },
+  "Mark of Healing": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Jorasco Heir background" },
+  "Mark of Hospitality": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Ghallanda Heir background" },
+  "Mark of Making": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Cannith Heir background" },
+  "Mark of Passage": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Orien Heir background" },
+  "Mark of Scribing": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Sivis Heir background" },
+  "Mark of Sentinel": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Deneith Heir background" },
+  "Mark of Shadow": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Phiarlan Heir or House Thuranni Heir background" },
+  "Mark of Storm": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Lyrandar Heir background" },
+  "Mark of Warding": { category: "dragonmark", source: "Eberron: Forge of the Artificer", requires: "House Kundarak Heir background" },
 };
 
 // The names of all feats in one category.

@@ -8,7 +8,7 @@
 //               shortRest  how many uses come back: 0, 1 or "all"
 //               longRest   the same for a Long Rest
 //               pool: true means "uses" are points to spend, not single uses
-// scales      other numbers that grow with your level, one per class level
+// scales      other numbers that grow with your level, one per class level, if there are any
 // subclasses  the class gets one at level 3, with features at "subclassLevels"
 //
 // "resources" covers the classes from the free rules and the Battle Master. Limited
@@ -337,7 +337,6 @@ window.RULES.classes = {
         longRest: "all",
       },
     ],
-    scales: {},
     subclassLevels: [3, 6, 17],
     subclasses: {
       "Arcana Domain": {
@@ -446,7 +445,6 @@ window.RULES.classes = {
         longRest: "all",
       },
     ],
-    scales: {},
     subclassLevels: [3, 6, 10, 14],
     subclasses: {
       "Circle of the Land": {
@@ -1343,7 +1341,6 @@ window.RULES.classes = {
         longRest: "all",
       },
     ],
-    scales: {},
     subclassLevels: [3, 6, 10, 14],
     subclasses: {
       "Abjurer": {

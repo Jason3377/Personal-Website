@@ -3,7 +3,7 @@
 //
 // level     when you get it
 // subclass  only there if the feature belongs to a subclass
-// action    "action", "bonus action", "reaction", or "" if it isn't one of these.
+// action    "action", "bonus action" or "reaction". Left out if it isn't one of these.
 //           This is a best guess from the text, so read the text if it matters.
 //
 // Examples:
@@ -31,14 +31,12 @@ window.RULES.classFeatures = {
     },
     "Unarmored Defense": {
       level: 1,
-      action: "",
       text: [
         "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.",
       ],
     },
     "Weapon Mastery": {
       level: 1,
-      action: "",
       text: [
         "Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.",
         "When you reach certain Barbarian levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Barbarian Features table.",
@@ -46,45 +44,29 @@ window.RULES.classFeatures = {
     },
     "Danger Sense": {
       level: 2,
-      action: "",
       text: [
         "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
       ],
     },
     "Reckless Attack": {
       level: 2,
-      action: "",
       text: [
         "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time.",
       ],
     },
     "Primal Knowledge": {
       level: 3,
-      action: "",
       text: [
         "You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1.",
         "In addition, while your Rage is active, you can channel primal power when you attempt certain tasks; whenever you make an ability check using one of the following skills, you can make it as a Strength check even if it normally uses a different ability: Acrobatics, Intimidation, Perception, Stealth, or Survival. When you use this ability, your Strength represents primal power coursing through you, honing your agility, bearing, and senses.",
       ],
     },
-    "Extra Attack": {
-      level: 5,
-      action: "",
-      text: [
-        "You can attack twice instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
-    "Fast Movement": { level: 5, action: "", text: ["Your speed increases by 10 feet while you aren't wearing Heavy armor."] },
-    "Feral Instinct": { level: 7, action: "", text: ["Your instincts are so honed that you have Advantage on Initiative rolls."] },
-    "Instinctive Pounce": {
-      level: 7,
-      action: "",
-      text: [
-        "As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed.",
-      ],
-    },
+    "Extra Attack": { level: 5, text: ["You can attack twice instead of once whenever you take the Attack action on your turn."] },
+    "Fast Movement": { level: 5, text: ["Your speed increases by 10 feet while you aren't wearing Heavy armor."] },
+    "Feral Instinct": { level: 7, text: ["Your instincts are so honed that you have Advantage on Initiative rolls."] },
+    "Instinctive Pounce": { level: 7, text: ["As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed."] },
     "Brutal Strike": {
       level: 9,
-      action: "",
       text: [
         "If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. The chosen attack roll mustn't have Disadvantage. If the chosen attack roll hits, the target takes an extra 1d10 damage of the same type dealt by the weapon or Unarmed Strike, and you can cause one Brutal Strike effect of your choice. You have the following effect options.",
         "Forceful Blow. The target is pushed 15 feet straight away from you. You can then move up to half your Speed straight toward the target without provoking Opportunity Attacks.",
@@ -93,7 +75,6 @@ window.RULES.classFeatures = {
     },
     "Relentless Rage": {
       level: 11,
-      action: "",
       text: [
         "Your Rage can keep you fighting despite grievous wounds. If you drop to 0 Hit Points while your Rage is active and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, your Hit Points instead change to a number equal to twice your Barbarian level.",
         "Each time you use this feature after the first, the DC increases by 5. When you finish a Short or Long Rest, the DC resets to 10.",
@@ -101,7 +82,6 @@ window.RULES.classFeatures = {
     },
     "Improved Brutal Strike": {
       level: 13,
-      action: "",
       text: [
         "You have honed new ways to attack furiously. The following effects are now among your Brutal Strike options.",
         "Staggering Blow. The target has Disadvantage on the next saving throw it makes, and it can't make Opportunity Attacks until the start of your next turn.",
@@ -111,7 +91,6 @@ window.RULES.classFeatures = {
     },
     "Persistent Rage": {
       level: 15,
-      action: "",
       text: [
         "When you roll Initiative, you can regain all expended uses of Rage. After you regain uses of Rage in this way, you can't do so again until you finish a Long Rest.",
         "In addition, your Rage is so fierce that it now lasts for 10 minutes without you needing to do anything to extend it from round to round. Your Rage ends early if you have the Unconscious condition (not just the Incapacitated condition) or don Heavy armor.",
@@ -119,21 +98,18 @@ window.RULES.classFeatures = {
     },
     "Indomitable Might": {
       level: 18,
-      action: "",
       text: [
         "If your total for a Strength check or Strength saving throw is less than your Strength score, you can use that score in place of the total.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Irresistible Offense is recommended.",
       ],
     },
     "Primal Champion": {
       level: 20,
-      action: "",
       text: [
         "You embody primal power. Your Strength and Constitution scores increase by 4, to a maximum of 25.",
       ],
@@ -141,7 +117,6 @@ window.RULES.classFeatures = {
     "Frenzy": {
       level: 3,
       subclass: "Path of the Berserker",
-      action: "",
       text: [
         "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.",
       ],
@@ -149,7 +124,6 @@ window.RULES.classFeatures = {
     "Mindless Rage": {
       level: 6,
       subclass: "Path of the Berserker",
-      action: "",
       text: [
         "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you're Charmed or Frightened when you enter your Rage, the condition ends on you.",
       ],
@@ -186,7 +160,6 @@ window.RULES.classFeatures = {
     },
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "You have learned to cast spells through your bardic arts. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Bard spells, which appear in the Bard spell list later in the class's description.",
         "Cantrips. You know two cantrips of your choice from the Bard spell list. Dancing Lights and Vicious Mockery are recommended.",
@@ -203,7 +176,6 @@ window.RULES.classFeatures = {
     },
     "Expertise": {
       level: 2,
-      action: "",
       text: [
         "You gain Expertise (see \"Rules Glossary\") in two of your skill proficiencies of your choice. Performance and Persuasion are recommended if you have proficiency in them.",
         "At Bard level 9, you gain Expertise in two more of your skill proficiencies of your choice.",
@@ -211,7 +183,6 @@ window.RULES.classFeatures = {
     },
     "Jack of All Trades": {
       level: 2,
-      action: "",
       text: [
         "You can add half your Proficiency Bonus (round down) to any ability check you make that uses a skill proficiency you lack and that doesn't otherwise use your Proficiency Bonus.",
         "For example, if you make a Strength (Athletics) check and lack Athletics proficiency, you can add half your Proficiency Bonus to the check.",
@@ -219,7 +190,6 @@ window.RULES.classFeatures = {
     },
     "Font of Inspiration": {
       level: 5,
-      action: "",
       text: [
         "You now regain all your expended uses of Bardic Inspiration when you finish a Short or Long Rest.",
         "In addition, you can expend a spell slot (no action required) to regain one expended use of Bardic Inspiration.",
@@ -234,40 +204,29 @@ window.RULES.classFeatures = {
     },
     "Magical Secrets": {
       level: 10,
-      action: "",
       text: [
         "You've learned secrets from various magical traditions. Whenever you reach a Bard level (including this level) and the Prepared Spells number in the Bard Features table increases, you can choose any of your new prepared spells from the Bard, Cleric, Druid, and Wizard spell lists, and the chosen spells count as Bard spells for you (see a class's section for its spell list). In addition, whenever you replace a spell prepared for this class, you can replace it with a spell from those lists.",
       ],
     },
     "Superior Inspiration": {
       level: 18,
-      action: "",
       text: [
         "When you roll Initiative, you regain expended uses of Bardic Inspiration until you have two if you have fewer than that.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Spell Recall is recommended.",
       ],
     },
     "Words of Creation": {
       level: 20,
-      action: "",
       text: [
         "You have mastered two of the Words of Creation: the words of life and death. You therefore always have the Power Word Heal and Power Word Kill spells prepared. When you cast either spell, you can target a second creature with it if that creature is within 10 feet of the first target.",
       ],
     },
-    "Bonus Proficiencies": {
-      level: 3,
-      subclass: "College of Lore",
-      action: "",
-      text: [
-        "You gain proficiency with three skills of your choice.",
-      ],
-    },
+    "Bonus Proficiencies": { level: 3, subclass: "College of Lore", text: ["You gain proficiency with three skills of your choice."] },
     "Cutting Words": {
       level: 3,
       subclass: "College of Lore",
@@ -279,7 +238,6 @@ window.RULES.classFeatures = {
     "Magical Discoveries": {
       level: 6,
       subclass: "College of Lore",
-      action: "",
       text: [
         "You learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class's section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.",
         "You always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.",
@@ -288,7 +246,6 @@ window.RULES.classFeatures = {
     "Peerless Skill": {
       level: 14,
       subclass: "College of Lore",
-      action: "",
       text: [
         "When you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn't expended.",
       ],
@@ -297,7 +254,6 @@ window.RULES.classFeatures = {
   "Cleric": {
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Cleric spells, which appear on the Cleric spell list later in the class's description.",
         "Cantrips. You know three cantrips of your choice from the Cleric spell list. Guidance, Sacred Flame, and Thaumaturgy are recommended.",
@@ -314,7 +270,6 @@ window.RULES.classFeatures = {
     },
     "Divine Order": {
       level: 1,
-      action: "",
       text: [
         "You have dedicated yourself to one of the following sacred roles of your choice.",
         "Protector. Trained for battle, you gain proficiency with Martial weapons and training with Heavy armor.",
@@ -335,14 +290,12 @@ window.RULES.classFeatures = {
     },
     "Sear Undead": {
       level: 5,
-      action: "",
       text: [
         "Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of 1d8) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll's total. This damage doesn't end the turn effect.",
       ],
     },
     "Blessed Strikes": {
       level: 7,
-      action: "",
       text: [
         "Divine power infuses you in battle. You gain one of the following options of your choice (if you get either option from a Cleric subclass in an older book, use only the option you choose for this feature).",
         "Divine Strike. Once on each of your turns when you hit a creature with an attack roll using a weapon, you can cause the target to take an extra 1d8 Necrotic or Radiant damage (your choice).",
@@ -358,7 +311,6 @@ window.RULES.classFeatures = {
     },
     "Improved Blessed Strikes": {
       level: 14,
-      action: "",
       text: [
         "The option you chose for Blessed Strikes grows more powerful.",
         "Divine Strike. The extra damage of your Divine Strike increases to 2d8.",
@@ -367,14 +319,12 @@ window.RULES.classFeatures = {
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Fate is recommended.",
       ],
     },
     "Greater Divine Intervention": {
       level: 20,
-      action: "",
       text: [
         "You can call on even more powerful divine intervention. When you use your Divine Intervention feature, you can choose Wish when you select a spell. If you do so, you can't use Divine Intervention again until you finish 2d4 Long Rests.",
       ],
@@ -382,7 +332,6 @@ window.RULES.classFeatures = {
     "Disciple of Life": {
       level: 3,
       subclass: "Life Domain",
-      action: "",
       text: [
         "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot's level.",
       ],
@@ -390,7 +339,6 @@ window.RULES.classFeatures = {
     "Life Domain Spells": {
       level: 3,
       subclass: "Life Domain",
-      action: "",
       text: [
         "Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.",
         "Life Domain Spells",
@@ -412,7 +360,6 @@ window.RULES.classFeatures = {
     "Blessed Healer": {
       level: 6,
       subclass: "Life Domain",
-      action: "",
       text: [
         "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot's level.",
       ],
@@ -420,7 +367,6 @@ window.RULES.classFeatures = {
     "Supreme Healing": {
       level: 17,
       subclass: "Life Domain",
-      action: "",
       text: [
         "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don't roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12.",
       ],
@@ -429,7 +375,6 @@ window.RULES.classFeatures = {
   "Druid": {
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "You have learned to cast spells through studying the mystical forces of nature. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Druid spells, which appear on the Druid spell list later in the class's description.",
         "Cantrips. You know two cantrips of your choice from the Druid spell list. Druidcraft and Produce Flame are recommended.",
@@ -446,7 +391,6 @@ window.RULES.classFeatures = {
     },
     "Druidic": {
       level: 1,
-      action: "",
       text: [
         "You know Druidic, the secret language of Druids. While learning this ancient tongue, you also unlocked the magic of communicating with animals; you always have the Speak with Animals spell prepared.",
         "You can use Druidic to leave hidden messages. You and others who know Druidic automatically spot such a message. Others spot the message's presence with a successful DC 15 Intelligence (Investigation) check but can't decipher it without magic.",
@@ -454,7 +398,6 @@ window.RULES.classFeatures = {
     },
     "Primal Order": {
       level: 1,
-      action: "",
       text: [
         "You have dedicated yourself to one of the following sacred roles of your choice.",
         "Magician. You know one extra cantrip from the Druid spell list. In addition, your mystical connection to nature gives you a bonus to your Intelligence (Arcana or Nature) checks. The bonus equals your Wisdom modifier (minimum bonus of +1).",
@@ -493,7 +436,6 @@ window.RULES.classFeatures = {
     },
     "Wild Resurgence": {
       level: 5,
-      action: "",
       text: [
         "Once on each of your turns, if you have no uses of Wild Shape left, you can give yourself one use by expending a spell slot (no action required).",
         "In addition, you can expend one use of Wild Shape (no action required) to give yourself a level 1 spell slot, but you can't do so again until you finish a Long Rest.",
@@ -501,7 +443,6 @@ window.RULES.classFeatures = {
     },
     "Elemental Fury": {
       level: 7,
-      action: "",
       text: [
         "The might of the elements flows through you. You gain one of the following options of your choice.",
         "Potent Spellcasting. Add your Wisdom modifier to the damage you deal with any Druid cantrip.",
@@ -510,7 +451,6 @@ window.RULES.classFeatures = {
     },
     "Improved Elemental Fury": {
       level: 15,
-      action: "",
       text: [
         "The option you chose for Elemental Fury grows more powerful, as detailed below.",
         "Potent Spellcasting. When you cast a Druid cantrip with a range of 10 feet or greater, the spell's range increases by 300 feet.",
@@ -519,21 +459,18 @@ window.RULES.classFeatures = {
     },
     "Beast Spells": {
       level: 18,
-      action: "",
       text: [
         "While using Wild Shape, you can cast spells in Beast form, except for any spell that has a Material component with a cost specified or that consumes its Material component.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Dimensional Travel is recommended.",
       ],
     },
     "Archdruid": {
       level: 20,
-      action: "",
       text: [
         "The vitality of nature constantly blooms within you, granting you the following benefits.",
         "Evergreen Wild Shape. Whenever you roll Initiative and have no uses of Wild Shape left, you regain one expended use of it.",
@@ -544,7 +481,6 @@ window.RULES.classFeatures = {
     "Circle of the Land Spells": {
       level: 3,
       subclass: "Circle of the Land",
-      action: "",
       text: [
         "Whenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.",
         "Arid Land",
@@ -585,7 +521,6 @@ window.RULES.classFeatures = {
     "Natural Recovery": {
       level: 6,
       subclass: "Circle of the Land",
-      action: "",
       text: [
         "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.",
         "In addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you're a level 6 Druid, you can recover up to three levels' worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can't do so again until you finish a Long Rest.",
@@ -594,7 +529,6 @@ window.RULES.classFeatures = {
     "Nature's Ward": {
       level: 10,
       subclass: "Circle of the Land",
-      action: "",
       text: [
         "You are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature's Ward table.",
         "Nature's Ward",
@@ -616,7 +550,6 @@ window.RULES.classFeatures = {
   "Fighter": {
     "Fighting Style": {
       level: 1,
-      action: "",
       text: [
         "You have honed your martial prowess and gain a Fighting Style feat of your choice (see \"Feats\"). Defense is recommended.",
         "Whenever you gain a Fighter level, you can replace the feat you chose with a different Fighting Style feat.",
@@ -633,7 +566,6 @@ window.RULES.classFeatures = {
     },
     "Weapon Mastery": {
       level: 1,
-      action: "",
       text: [
         "Your training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.",
         "When you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table.",
@@ -641,7 +573,6 @@ window.RULES.classFeatures = {
     },
     "Action Surge": {
       level: 2,
-      action: "",
       text: [
         "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action, except the Magic action.",
         "Once you use this feature, you can't do so again until you finish a Short or Long Rest. Starting at level 17, you can use it twice before a rest but only once on a turn.",
@@ -649,18 +580,11 @@ window.RULES.classFeatures = {
     },
     "Tactical Mind": {
       level: 2,
-      action: "",
       text: [
         "You have a mind for tactics on and off the battlefield. When you fail an ability check, you can expend a use of your Second Wind to push yourself toward success. Rather than regaining Hit Points, you roll 1d10 and add the number rolled to the ability check, potentially turning it into a success. If the check still fails, this use of Second Wind isn't expended.",
       ],
     },
-    "Extra Attack": {
-      level: 5,
-      action: "",
-      text: [
-        "You can attack twice instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
+    "Extra Attack": { level: 5, text: ["You can attack twice instead of once whenever you take the Attack action on your turn."] },
     "Tactical Shift": {
       level: 5,
       action: "bonus action",
@@ -670,7 +594,6 @@ window.RULES.classFeatures = {
     },
     "Indomitable": {
       level: 9,
-      action: "",
       text: [
         "If you fail a saving throw, you can reroll it with a bonus equal to your Fighter level. You must use the new roll, and you can't use this feature again until you finish a Long Rest.",
         "You can use this feature twice before a Long Rest starting at level 13 and three times before a Long Rest starting at level 17.",
@@ -678,43 +601,32 @@ window.RULES.classFeatures = {
     },
     "Tactical Master": {
       level: 9,
-      action: "",
       text: [
         "When you attack with a weapon whose mastery property you can use, you can replace that property with the Push, Sap, or Slow property for that attack.",
       ],
     },
     "Two Extra Attacks": {
       level: 11,
-      action: "",
       text: [
         "You can attack three times instead of once whenever you take the Attack action on your turn.",
       ],
     },
     "Studied Attacks": {
       level: 13,
-      action: "",
       text: [
         "You study your opponents and learn from each attack you make. If you make an attack roll against a creature and miss, you have Advantage on your next attack roll against that creature before the end of your next turn.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Combat Prowess is recommended.",
       ],
     },
-    "Three Extra Attacks": {
-      level: 20,
-      action: "",
-      text: [
-        "You can attack four times instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
+    "Three Extra Attacks": { level: 20, text: ["You can attack four times instead of once whenever you take the Attack action on your turn."] },
     "Improved Critical": {
       level: 3,
       subclass: "Champion",
-      action: "",
       text: [
         "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.",
       ],
@@ -722,17 +634,15 @@ window.RULES.classFeatures = {
     "Remarkable Athlete": {
       level: 3,
       subclass: "Champion",
-      action: "",
       text: [
         "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.",
         "In addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.",
       ],
     },
-    "Additional Fighting Style": { level: 7, subclass: "Champion", action: "", text: ["You gain another Fighting Style feat of your choice."] },
+    "Additional Fighting Style": { level: 7, subclass: "Champion", text: ["You gain another Fighting Style feat of your choice."] },
     "Heroic Warrior": {
       level: 10,
       subclass: "Champion",
-      action: "",
       text: [
         "The thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.",
       ],
@@ -740,7 +650,6 @@ window.RULES.classFeatures = {
     "Superior Critical": {
       level: 15,
       subclass: "Champion",
-      action: "",
       text: [
         "Your attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.",
       ],
@@ -748,7 +657,6 @@ window.RULES.classFeatures = {
     "Survivor": {
       level: 18,
       subclass: "Champion",
-      action: "",
       text: [
         "You attain the pinnacle of resilience in battle, giving you these benefits.",
         "Defy Death. You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.",
@@ -772,7 +680,6 @@ window.RULES.classFeatures = {
     },
     "Unarmored Defense": {
       level: 1,
-      action: "",
       text: [
         "While you aren't wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.",
       ],
@@ -792,14 +699,12 @@ window.RULES.classFeatures = {
     },
     "Unarmored Movement": {
       level: 2,
-      action: "",
       text: [
         "Your speed increases by 10 feet while you aren't wearing armor or wielding a Shield. This bonus increases when you reach certain Monk levels, as shown on the Monk Features table.",
       ],
     },
     "Uncanny Metabolism": {
       level: 2,
-      action: "",
       text: [
         "When you roll Initiative, you can regain all expended Focus Points. When you do so, roll your Martial Arts die, and regain a number of Hit Points equal to your Monk level plus the number rolled.",
         "Once you use this feature, you can't use it again until you finish a Long Rest.",
@@ -820,30 +725,21 @@ window.RULES.classFeatures = {
         "You can take a Reaction when you fall to reduce any damage you take from the fall by an amount equal to five times your Monk level.",
       ],
     },
-    "Extra Attack": {
-      level: 5,
-      action: "",
-      text: [
-        "You can attack twice instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
+    "Extra Attack": { level: 5, text: ["You can attack twice instead of once whenever you take the Attack action on your turn."] },
     "Stunning Strike": {
       level: 5,
-      action: "",
       text: [
         "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed save, the target has the Stunned condition until the start of your next turn. On a successful save, the target's Speed is halved until the start of your next turn, and the next attack roll made against the target before then has Advantage.",
       ],
     },
     "Empowered Strikes": {
       level: 6,
-      action: "",
       text: [
         "Whenever you deal damage with your Unarmed Strike, it can deal your choice of Force damage or its normal damage type.",
       ],
     },
     "Evasion": {
       level: 7,
-      action: "",
       text: [
         "When you're subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail.",
         "You don't benefit from this feature if you have the Incapacitated condition.",
@@ -851,14 +747,12 @@ window.RULES.classFeatures = {
     },
     "Acrobatic Movement": {
       level: 9,
-      action: "",
       text: [
         "While you aren't wearing armor or wielding a Shield, you gain the ability to move along vertical surfaces and across liquids on your turn without falling during the movement.",
       ],
     },
     "Heightened Focus": {
       level: 10,
-      action: "",
       text: [
         "Your Flurry of Blows, Patient Defense, and Step of the Wind gain the following benefits.",
         "Flurry of Blows. You can expend 1 Focus Point to use Flurry of Blows and make three Unarmed Strikes with it instead of two.",
@@ -868,7 +762,6 @@ window.RULES.classFeatures = {
     },
     "Self-Restoration": {
       level: 10,
-      action: "",
       text: [
         "Through sheer force of will, you can remove one of the following conditions from yourself at the end of each of your turns: Charmed, Frightened, or Poisoned.",
         "In addition, forgoing food and drink doesn't give you levels of Exhaustion.",
@@ -876,14 +769,12 @@ window.RULES.classFeatures = {
     },
     "Deflect Energy": {
       level: 13,
-      action: "",
       text: [
         "You can now use your Deflect Attacks feature against attacks that deal any damage type, not just Bludgeoning, Piercing, or Slashing.",
       ],
     },
     "Disciplined Survivor": {
       level: 14,
-      action: "",
       text: [
         "Your physical and mental discipline grant you proficiency in all saving throws.",
         "Additionally, whenever you make a saving throw and fail, you can expend 1 Focus Point to reroll it, and you must use the new roll.",
@@ -891,28 +782,24 @@ window.RULES.classFeatures = {
     },
     "Perfect Focus": {
       level: 15,
-      action: "",
       text: [
         "When you roll Initiative and don't use Uncanny Metabolism, you regain expended Focus Points until you have 4 if you have 3 or fewer.",
       ],
     },
     "Superior Defense": {
       level: 18,
-      action: "",
       text: [
         "At the start of your turn, you can expend 3 Focus Points to bolster yourself against harm for 1 minute or until you have the Incapacitated condition. During that time, you have Resistance to all damage except Force damage.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Irresistible Offense is recommended.",
       ],
     },
     "Body and Mind": {
       level: 20,
-      action: "",
       text: [
         "You have developed your body and mind to new heights. Your Dexterity and Wisdom scores increase by 4, to a maximum of 25.",
       ],
@@ -920,7 +807,6 @@ window.RULES.classFeatures = {
     "Open Hand Technique": {
       level: 3,
       subclass: "Warrior of the Open Hand",
-      action: "",
       text: [
         "Whenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.",
         "Addle. The target can't make Opportunity Attacks until the start of its next turn.",
@@ -948,7 +834,6 @@ window.RULES.classFeatures = {
     "Quivering Palm": {
       level: 17,
       subclass: "Warrior of the Open Hand",
-      action: "",
       text: [
         "You gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.",
         "You can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required).",
@@ -967,7 +852,6 @@ window.RULES.classFeatures = {
     },
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Paladin spells, which appear in the Paladin spell list later in the class's description.",
         "Spell Slots. The Paladin Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.",
@@ -981,7 +865,6 @@ window.RULES.classFeatures = {
     },
     "Weapon Mastery": {
       level: 1,
-      action: "",
       text: [
         "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longswords and Javelins.",
         "Whenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Halberds and Flails.",
@@ -989,7 +872,6 @@ window.RULES.classFeatures = {
     },
     "Fighting Style": {
       level: 2,
-      action: "",
       text: [
         "You gain a Fighting Style feat of your choice (see \"Feats\" for feats). Instead of choosing one of those feats, you can choose the option below.",
         "Blessed Warrior. You learn two Cleric cantrips of your choice (see the Cleric class's section for a list of Cleric spells). Guidance and Sacred Flame are recommended. The chosen cantrips count as Paladin spells for you, and Charisma is your spellcasting ability for them. Whenever you gain a Paladin level, you can replace one of these cantrips with another Cleric cantrip.",
@@ -997,7 +879,6 @@ window.RULES.classFeatures = {
     },
     "Paladin's Smite": {
       level: 2,
-      action: "",
       text: [
         "You always have the Divine Smite spell prepared. In addition, you can cast it without expending a spell slot, but you must finish a Long Rest before you can cast it in this way again.",
       ],
@@ -1016,16 +897,9 @@ window.RULES.classFeatures = {
         "If your Paladin unrepentantly violates their oath, talk to your GM. Your Paladin should probably take a more appropriate subclass or even abandon the class and adopt another one.",
       ],
     },
-    "Extra Attack": {
-      level: 5,
-      action: "",
-      text: [
-        "You can attack twice instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
+    "Extra Attack": { level: 5, text: ["You can attack twice instead of once whenever you take the Attack action on your turn."] },
     "Faithful Steed": {
       level: 5,
-      action: "",
       text: [
         "You can call on the aid of an otherworldly steed. You always have the Find Steed spell prepared.",
         "You can also cast the spell once without expending a spell slot, and you regain the ability to do so when you finish a Long Rest.",
@@ -1033,7 +907,6 @@ window.RULES.classFeatures = {
     },
     "Aura of Protection": {
       level: 6,
-      action: "",
       text: [
         "You radiate a protective, unseeable aura in a 10-foot Emanation that originates from you. The aura is inactive while you have the Incapacitated condition.",
         "You and your allies in the aura gain a bonus to saving throws equal to your Charisma modifier (minimum bonus of +1).",
@@ -1049,29 +922,25 @@ window.RULES.classFeatures = {
     },
     "Aura of Courage": {
       level: 10,
-      action: "",
       text: [
         "You and your allies have Immunity to the Frightened condition while in your Aura of Protection. If a Frightened ally enters the aura, that condition has no effect on that ally while there.",
       ],
     },
     "Radiant Strikes": {
       level: 11,
-      action: "",
       text: [
         "Your strikes now carry supernatural power. When you hit a target with an attack roll using a Melee weapon or an Unarmed Strike, the target takes an extra 1d8 Radiant damage.",
       ],
     },
     "Restoring Touch": {
       level: 14,
-      action: "",
       text: [
         "When you use Lay On Hands on a creature, you can also remove one or more of the following conditions from the creature: Blinded, Charmed, Deafened, Frightened, Paralyzed, or Stunned. You must expend 5 Hit Points from the healing pool of Lay On Hands for each of these conditions you remove; those points don't also restore Hit Points to the creature.",
       ],
     },
-    "Aura Expansion": { level: 18, action: "", text: ["Your Aura of Protection is now a 30-foot Emanation."] },
+    "Aura Expansion": { level: 18, text: ["Your Aura of Protection is now a 30-foot Emanation."] },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Truesight is recommended.",
       ],
@@ -1079,7 +948,6 @@ window.RULES.classFeatures = {
     "Oath of Devotion Spells": {
       level: 3,
       subclass: "Oath of Devotion",
-      action: "",
       text: [
         "The magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.",
         "Oath of Devotion Spells",
@@ -1094,7 +962,6 @@ window.RULES.classFeatures = {
     "Sacred Weapon": {
       level: 3,
       subclass: "Oath of Devotion",
-      action: "",
       text: [
         "When you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.",
         "The weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.",
@@ -1104,7 +971,6 @@ window.RULES.classFeatures = {
     "Aura of Devotion": {
       level: 7,
       subclass: "Oath of Devotion",
-      action: "",
       text: [
         "You and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.",
       ],
@@ -1112,7 +978,6 @@ window.RULES.classFeatures = {
     "Smite of Protection": {
       level: 15,
       subclass: "Oath of Devotion",
-      action: "",
       text: [
         "Your magical smite now radiates protective energy. Whenever you cast Divine Smite, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.",
       ],
@@ -1132,7 +997,6 @@ window.RULES.classFeatures = {
   "Ranger": {
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "You have learned to channel the magical essence of nature to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Ranger spells, which appear in the Ranger spell list later in the class's description.",
         "Spell Slots. The Ranger Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.",
@@ -1146,7 +1010,6 @@ window.RULES.classFeatures = {
     },
     "Favored Enemy": {
       level: 1,
-      action: "",
       text: [
         "You always have the Hunter's Mark spell prepared. You can cast it twice without expending a spell slot, and you regain all expended uses of this ability when you finish a Long Rest.",
         "The number of times you can cast the spell without a spell slot increases when you reach certain Ranger levels, as shown in the Favored Enemy column of the Ranger Features table.",
@@ -1154,7 +1017,6 @@ window.RULES.classFeatures = {
     },
     "Weapon Mastery": {
       level: 1,
-      action: "",
       text: [
         "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Shortswords.",
         "Whenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Longswords.",
@@ -1162,7 +1024,6 @@ window.RULES.classFeatures = {
     },
     "Deft Explorer": {
       level: 2,
-      action: "",
       text: [
         "Thanks to your travels, you gain the following benefits.",
         "Expertise. Choose one of your skill proficiencies with which you lack Expertise. You gain Expertise in that skill.",
@@ -1171,29 +1032,20 @@ window.RULES.classFeatures = {
     },
     "Fighting Style": {
       level: 2,
-      action: "",
       text: [
         "You gain a Fighting Style feat of your choice (see \"Feats\"). Instead of choosing one of those feats, you can choose the option below.",
         "Druidic Warrior. You learn two Druid cantrips of your choice (see the Druid class's section for a list of Druid spells). Guidance and Starry Wisp are recommended. The chosen cantrips count as Ranger spells for you, and Wisdom is your spellcasting ability for them. Whenever you gain a Ranger level, you can replace one of these cantrips with another Druid cantrip.",
       ],
     },
-    "Extra Attack": {
-      level: 5,
-      action: "",
-      text: [
-        "You can attack twice instead of once whenever you take the Attack action on your turn.",
-      ],
-    },
+    "Extra Attack": { level: 5, text: ["You can attack twice instead of once whenever you take the Attack action on your turn."] },
     "Roving": {
       level: 6,
-      action: "",
       text: [
         "Your Speed increases by 10 feet while you aren't wearing Heavy armor. You also have a Climb Speed and a Swim Speed equal to your Speed.",
       ],
     },
     "Expertise": {
       level: 9,
-      action: "",
       text: [
         "Choose two of your skill proficiencies with which you lack Expertise. You gain Expertise in those skills.",
       ],
@@ -1207,7 +1059,7 @@ window.RULES.classFeatures = {
         "Decrease Exhaustion. Whenever you finish a Short Rest, your Exhaustion level, if any, decreases by 1.",
       ],
     },
-    "Relentless Hunter": { level: 13, action: "", text: ["Taking damage can't break your Concentration on Hunter's Mark."] },
+    "Relentless Hunter": { level: 13, text: ["Taking damage can't break your Concentration on Hunter's Mark."] },
     "Nature's Veil": {
       level: 14,
       action: "bonus action",
@@ -1218,30 +1070,21 @@ window.RULES.classFeatures = {
     },
     "Precise Hunter": {
       level: 17,
-      action: "",
       text: [
         "You have Advantage on attack rolls against the creature currently marked by your Hunter's Mark.",
       ],
     },
-    "Feral Senses": {
-      level: 18,
-      action: "",
-      text: [
-        "Your connection to the forces of nature grants you Blindsight with a range of 30 feet.",
-      ],
-    },
+    "Feral Senses": { level: 18, text: ["Your connection to the forces of nature grants you Blindsight with a range of 30 feet."] },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Dimensional Travel is recommended.",
       ],
     },
-    "Foe Slayer": { level: 20, action: "", text: ["The damage die of your Hunter's Mark is a d10 rather than a d6."] },
+    "Foe Slayer": { level: 20, text: ["The damage die of your Hunter's Mark is a d10 rather than a d6."] },
     "Hunter's Lore": {
       level: 3,
       subclass: "Hunter",
-      action: "",
       text: [
         "You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your Hunter's Mark, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.",
       ],
@@ -1249,7 +1092,6 @@ window.RULES.classFeatures = {
     "Hunter's Prey": {
       level: 3,
       subclass: "Hunter",
-      action: "",
       text: [
         "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.",
         "Colossus Slayer. Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it's missing any of its Hit Points. You can deal this extra damage only once per turn.",
@@ -1259,7 +1101,6 @@ window.RULES.classFeatures = {
     "Defensive Tactics": {
       level: 7,
       subclass: "Hunter",
-      action: "",
       text: [
         "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.",
         "Escape the Horde. Opportunity Attacks have Disadvantage against you.",
@@ -1269,7 +1110,6 @@ window.RULES.classFeatures = {
     "Superior Hunter's Prey": {
       level: 11,
       subclass: "Hunter",
-      action: "",
       text: [
         "Once per turn when you deal damage to a creature marked by your Hunter's Mark, you can also deal that spell's extra damage to a different creature that you can see within 30 feet of the first creature.",
       ],
@@ -1286,7 +1126,6 @@ window.RULES.classFeatures = {
   "Rogue": {
     "Expertise": {
       level: 1,
-      action: "",
       text: [
         "You gain Expertise in two of your skill proficiencies of your choice. Sleight of Hand and Stealth are recommended if you have proficiency in them.",
         "At Rogue level 6, you gain Expertise in two more of your skill proficiencies of your choice.",
@@ -1294,7 +1133,6 @@ window.RULES.classFeatures = {
     },
     "Sneak Attack": {
       level: 1,
-      action: "",
       text: [
         "You know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to one creature you hit with an attack roll if you have Advantage on the roll and the attack uses a Finesse or a Ranged weapon. The extra damage's type is the same as the weapon's type.",
         "You don't need Advantage on the attack roll if at least one of your allies is within 5 feet of the target, the ally doesn't have the Incapacitated condition, and you don't have Disadvantage on the attack roll.",
@@ -1303,14 +1141,12 @@ window.RULES.classFeatures = {
     },
     "Thieves' Cant": {
       level: 1,
-      action: "",
       text: [
         "You picked up various languages in the communities where you plied your roguish talents. You know Thieves' Cant and one other language of your choice, which you choose from the language tables in \"Character Creation.\"",
       ],
     },
     "Weapon Mastery": {
       level: 1,
-      action: "",
       text: [
         "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Daggers and Shortbows.",
         "Whenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Shortswords.",
@@ -1332,7 +1168,6 @@ window.RULES.classFeatures = {
     },
     "Cunning Strike": {
       level: 5,
-      action: "",
       text: [
         "You've developed cunning ways to use your Sneak Attack. When you deal Sneak Attack damage, you can add one of the following Cunning Strike effects. Each effect has a die cost, which is the number of Sneak Attack damage dice you must forgo to add the effect. You remove the die before rolling, and the effect occurs immediately after the attack's damage is dealt. For example, if you add the Poison effect, remove 1d6 from the Sneak Attack's damage before rolling.",
         "If a Cunning Strike effect requires a saving throw, the DC equals 8 plus your Dexterity modifier and Proficiency Bonus.",
@@ -1351,28 +1186,24 @@ window.RULES.classFeatures = {
     },
     "Evasion": {
       level: 7,
-      action: "",
       text: [
         "You can nimbly dodge out of the way of certain dangers. When you're subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you fail. You can't use this feature if you have the Incapacitated condition.",
       ],
     },
     "Reliable Talent": {
       level: 7,
-      action: "",
       text: [
         "Whenever you make an ability check that uses one of your skill or tool proficiencies, you can treat a d20 roll of 9 or lower as a 10.",
       ],
     },
     "Improved Cunning Strike": {
       level: 11,
-      action: "",
       text: [
         "You can use up to two Cunning Strike effects when you deal Sneak Attack damage, paying the die cost for each effect.",
       ],
     },
     "Devious Strikes": {
       level: 14,
-      action: "",
       text: [
         "You've practiced new ways to use your Sneak Attack deviously. The following effects are now among your Cunning Strike options.",
         "Daze (Cost: 2d6). The target must succeed on a Constitution saving throw, or on its next turn, it can do only one of the following: move or take an action or a Bonus Action.",
@@ -1382,28 +1213,24 @@ window.RULES.classFeatures = {
     },
     "Slippery Mind": {
       level: 15,
-      action: "",
       text: [
         "Your cunning mind is exceptionally difficult to control. You gain proficiency in Wisdom and Charisma saving throws.",
       ],
     },
     "Elusive": {
       level: 18,
-      action: "",
       text: [
         "You're so evasive that attackers rarely gain the upper hand against you. No attack roll can have Advantage against you unless you have the Incapacitated condition.",
       ],
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of the Night Spirit is recommended.",
       ],
     },
     "Stroke of Luck": {
       level: 20,
-      action: "",
       text: [
         "You have a marvelous knack for succeeding when you need to. If you fail a D20 Test, you can turn the roll into a 20.",
         "Once you use this feature, you can't use it again until you finish a Short or Long Rest.",
@@ -1422,7 +1249,6 @@ window.RULES.classFeatures = {
     "Second-Story Work": {
       level: 3,
       subclass: "Thief",
-      action: "",
       text: [
         "You've trained to get into especially hard-to-reach places, granting you these benefits.",
         "Climber. You gain a Climb Speed equal to your Speed.",
@@ -1432,7 +1258,6 @@ window.RULES.classFeatures = {
     "Supreme Sneak": {
       level: 9,
       subclass: "Thief",
-      action: "",
       text: [
         "You gain the following Cunning Strike option. Stealth Attack (Cost: 1d6). If you have the Hide action's Invisible condition, this attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.",
       ],
@@ -1440,7 +1265,6 @@ window.RULES.classFeatures = {
     "Use Magic Device": {
       level: 13,
       subclass: "Thief",
-      action: "",
       text: [
         "You've learned how to maximize use of magic items, granting you the following benefits.",
         "Attunement. You can attune to up to four magic items at once.",
@@ -1451,7 +1275,6 @@ window.RULES.classFeatures = {
     "Thief's Reflexes": {
       level: 17,
       subclass: "Thief",
-      action: "",
       text: [
         "You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.",
       ],
@@ -1460,7 +1283,6 @@ window.RULES.classFeatures = {
   "Sorcerer": {
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "Drawing from your innate magic, you can cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Sorcerer spells, which appear in the Sorcerer spell list later in the class's description.",
         "Cantrips. You know four Sorcerer cantrips of your choice. Light, Prestidigitation, Shocking Grasp, and Sorcerous Burst are recommended. Whenever you gain a Sorcerer level, you can replace one of your cantrips from this feature with another Sorcerer cantrip of your choice.",
@@ -1505,7 +1327,6 @@ window.RULES.classFeatures = {
     },
     "Metamagic": {
       level: 2,
-      action: "",
       text: [
         "Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"Metamagic Options\" later in this class's description. You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.",
         "You can use only one Metamagic option on a spell when you cast it unless otherwise noted in one of those options.",
@@ -1514,14 +1335,12 @@ window.RULES.classFeatures = {
     },
     "Sorcerous Restoration": {
       level: 5,
-      action: "",
       text: [
         "When you finish a Short Rest, you can regain expended Sorcery Points, but no more than a number equal to half your Sorcerer level (round down). Once you use this feature, you can't do so again until you finish a Long Rest.",
       ],
     },
     "Sorcery Incarnate": {
       level: 7,
-      action: "",
       text: [
         "If you have no uses of Innate Sorcery left, you can use it if you spend 2 Sorcery Points when you take the Bonus Action to activate it.",
         "In addition, while your Innate Sorcery feature is active, you can use up to two of your Metamagic options on each spell you cast.",
@@ -1529,14 +1348,12 @@ window.RULES.classFeatures = {
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Dimensional Travel is recommended.",
       ],
     },
     "Arcane Apotheosis": {
       level: 20,
-      action: "",
       text: [
         "While your Innate Sorcery feature is active, you can use one Metamagic option on each of your turns without spending Sorcery Points on it.",
       ],
@@ -1544,7 +1361,6 @@ window.RULES.classFeatures = {
     "Draconic Resilience": {
       level: 3,
       subclass: "Draconic Sorcery",
-      action: "",
       text: [
         "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.",
         "Parts of you are also covered by dragon-like scales. While you aren't wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.",
@@ -1553,7 +1369,6 @@ window.RULES.classFeatures = {
     "Draconic Spells": {
       level: 3,
       subclass: "Draconic Sorcery",
-      action: "",
       text: [
         "When you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.",
         "Draconic Spells",
@@ -1567,7 +1382,6 @@ window.RULES.classFeatures = {
     "Elemental Affinity": {
       level: 6,
       subclass: "Draconic Sorcery",
-      action: "",
       text: [
         "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.",
         "You have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.",
@@ -1585,7 +1399,6 @@ window.RULES.classFeatures = {
     "Dragon Companion": {
       level: 18,
       subclass: "Draconic Sorcery",
-      action: "",
       text: [
         "You can cast Summon Dragon without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.",
         "Whenever you start casting the spell, you can modify it so that it doesn't require Concentration. If you do so, the spell's duration becomes 1 minute for that casting.",
@@ -1595,7 +1408,6 @@ window.RULES.classFeatures = {
   "Warlock": {
     "Eldritch Invocations": {
       level: 1,
-      action: "",
       text: [
         "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the \"Eldritch Invocation Options\" section later in this class's description.",
         "Prerequisites. If an invocation has a prerequisite, you must meet it to learn that invocation. For example, if an invocation requires you to be a level 5+ Warlock, you can select the invocation once you reach Warlock level 5.",
@@ -1606,7 +1418,6 @@ window.RULES.classFeatures = {
     },
     "Pact Magic": {
       level: 1,
-      action: "",
       text: [
         "Through occult ceremony, you have formed a pact with a mysterious entity to gain magical powers. The entity is a voice in the shadows—its identity unclear—but its boon to you is concrete: the ability to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Warlock spells, which appear in the Warlock spell list later in the class's description.",
         "Cantrips. You know two Warlock cantrips of your choice. Eldritch Blast and Prestidigitation are recommended. Whenever you gain a Warlock level, you can replace one of your cantrips from this feature with another Warlock cantrip of your choice.",
@@ -1623,14 +1434,12 @@ window.RULES.classFeatures = {
     },
     "Magical Cunning": {
       level: 2,
-      action: "",
       text: [
         "You can perform an esoteric rite for 1 minute. At the end of it, you regain expended Pact Magic spell slots but no more than a number equal to half your maximum (round up). Once you use this feature, you can't do so again until you finish a Long Rest.",
       ],
     },
     "Contact Patron": {
       level: 9,
-      action: "",
       text: [
         "In the past, you usually contacted your patron through intermediaries. Now you can communicate directly; you always have the Contact Other Plane spell prepared. With this feature, you can cast the spell without expending a spell slot to contact your patron, and you automatically succeed on the spell's saving throw.",
         "Once you cast the spell with this feature, you can't do so in this way again until you finish a Long Rest.",
@@ -1638,7 +1447,6 @@ window.RULES.classFeatures = {
     },
     "Mystic Arcanum": {
       level: 11,
-      action: "",
       text: [
         "Your patron grants you a magical secret called an arcanum. Choose one level 6 Warlock spell as this arcanum.",
         "You can cast your arcanum spell once without expending a spell slot, and you must finish a Long Rest before you can cast it in this way again.",
@@ -1648,14 +1456,12 @@ window.RULES.classFeatures = {
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Fate is recommended.",
       ],
     },
     "Eldritch Master": {
       level: 20,
-      action: "",
       text: [
         "When you use your Magical Cunning feature, you regain all your expended Pact Magic spell slots.",
       ],
@@ -1663,7 +1469,6 @@ window.RULES.classFeatures = {
     "Dark One's Blessing": {
       level: 3,
       subclass: "Fiend Patron",
-      action: "",
       text: [
         "When you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.",
       ],
@@ -1671,7 +1476,6 @@ window.RULES.classFeatures = {
     "Fiend Spells": {
       level: 3,
       subclass: "Fiend Patron",
-      action: "",
       text: [
         "The magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.",
         "Fiend Spells",
@@ -1685,7 +1489,6 @@ window.RULES.classFeatures = {
     "Dark One's Own Luck": {
       level: 6,
       subclass: "Fiend Patron",
-      action: "",
       text: [
         "You can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll's effects occur.",
         "You can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.",
@@ -1694,7 +1497,6 @@ window.RULES.classFeatures = {
     "Fiendish Resilience": {
       level: 10,
       subclass: "Fiend Patron",
-      action: "",
       text: [
         "Choose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.",
       ],
@@ -1702,7 +1504,6 @@ window.RULES.classFeatures = {
     "Hurl Through Hell": {
       level: 14,
       subclass: "Fiend Patron",
-      action: "",
       text: [
         "Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn't a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.",
         "Once you use this feature, you can't use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it.",
@@ -1712,7 +1513,6 @@ window.RULES.classFeatures = {
   "Wizard": {
     "Spellcasting": {
       level: 1,
-      action: "",
       text: [
         "As a student of arcane magic, you have learned to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Wizard spells, which appear in the Wizard spell list later in the class's description.",
         "Cantrips. You know three Wizard cantrips of your choice. Light, Mage Hand, and Ray of Frost are recommended. Whenever you finish a Long Rest, you can replace one of your cantrips from this feature with another Wizard cantrip of your choice.",
@@ -1731,14 +1531,12 @@ window.RULES.classFeatures = {
     },
     "Ritual Adept": {
       level: 1,
-      action: "",
       text: [
         "You can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook. You needn't have the spell prepared, but you must read from the book to cast a spell in this way.",
       ],
     },
     "Arcane Recovery": {
       level: 1,
-      action: "",
       text: [
         "You can regain some of your magical energy by studying your spellbook. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level equal to no more than half your Wizard level (round up), and none of the slots can be level 6 or higher. For example, if you're a level 4 Wizard, you can recover up to two levels' worth of spell slots, regaining either one level 2 spell slot or two level 1 spell slots.",
         "Once you use this feature, you can't do so again until you finish a Long Rest.",
@@ -1746,21 +1544,18 @@ window.RULES.classFeatures = {
     },
     "Scholar": {
       level: 2,
-      action: "",
       text: [
         "While studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill.",
       ],
     },
     "Memorize Spell": {
       level: 5,
-      action: "",
       text: [
         "Whenever you finish a Short Rest, you can study your spellbook and replace one of the level 1+ Wizard spells you have prepared for your Spellcasting feature with another level 1+ spell from the book.",
       ],
     },
     "Spell Mastery": {
       level: 18,
-      action: "",
       text: [
         "You have achieved such mastery over certain spells that you can cast them at will. Choose a level 1 and a level 2 spell in your spellbook that have a casting time of an action. You always have those spells prepared, and you can cast them at their lowest level without expending a spell slot. To cast either spell at a higher level, you must expend a spell slot.",
         "Whenever you finish a Long Rest, you can study your spellbook and replace one of those spells with an eligible spell of the same level from the book.",
@@ -1768,14 +1563,12 @@ window.RULES.classFeatures = {
     },
     "Epic Boon": {
       level: 19,
-      action: "",
       text: [
         "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Spell Recall is recommended.",
       ],
     },
     "Signature Spells": {
       level: 20,
-      action: "",
       text: [
         "Choose two level 3 spells in your spellbook as your signature spells. You always have these spells prepared, and you can cast each of them once at level 3 without expending a spell slot. When you do so, you can't cast them in this way again until you finish a Short or Long Rest. To cast either spell at a higher level, you must expend a spell slot.",
       ],
@@ -1783,7 +1576,6 @@ window.RULES.classFeatures = {
     "Evocation Savant": {
       level: 3,
       subclass: "Evoker",
-      action: "",
       text: [
         "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.",
         "In addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.",
@@ -1792,7 +1584,6 @@ window.RULES.classFeatures = {
     "Potent Cantrip": {
       level: 3,
       subclass: "Evoker",
-      action: "",
       text: [
         "Your damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip's damage (if any) but suffers no additional effect from the cantrip.",
       ],
@@ -1800,7 +1591,6 @@ window.RULES.classFeatures = {
     "Sculpt Spells": {
       level: 6,
       subclass: "Evoker",
-      action: "",
       text: [
         "You can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.",
       ],
@@ -1808,7 +1598,6 @@ window.RULES.classFeatures = {
     "Empowered Evocation": {
       level: 10,
       subclass: "Evoker",
-      action: "",
       text: [
         "Whenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.",
       ],
@@ -1816,7 +1605,6 @@ window.RULES.classFeatures = {
     "Overchannel": {
       level: 14,
       subclass: "Evoker",
-      action: "",
       text: [
         "You can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.",
         "The first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.",
@@ -1902,7 +1690,7 @@ window.RULES.invocations = {
       "Repeatable. You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.",
     ],
   },
-  "Armor of Shadows": { requires: "", text: ["You can cast Mage Armor on yourself without expending a spell slot."] },
+  "Armor of Shadows": { text: ["You can cast Mage Armor on yourself without expending a spell slot."] },
   "Ascendant Step": { requires: "Level 5+ Warlock", text: ["You can cast Levitate on yourself without expending a spell slot."] },
   "Devil's Sight": {
     requires: "Level 2+ Warlock",
@@ -1916,7 +1704,7 @@ window.RULES.invocations = {
       "The Extra Attack of your Thirsting Blade invocation confers two extra attacks rather than one.",
     ],
   },
-  "Eldritch Mind": { requires: "", text: ["You have Advantage on Constitution saving throws that you make to maintain Concentration."] },
+  "Eldritch Mind": { text: ["You have Advantage on Constitution saving throws that you make to maintain Concentration."] },
   "Eldritch Smite": {
     requires: "Level 5+ Warlock, Pact of the Blade Invocation",
     text: [
@@ -1993,7 +1781,6 @@ window.RULES.invocations = {
   },
   "Otherworldly Leap": { requires: "Level 2+ Warlock", text: ["You can cast Jump on yourself without expending a spell slot."] },
   "Pact of the Blade": {
-    requires: "",
     text: [
       "As a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.",
       "Whenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.",
@@ -2001,7 +1788,6 @@ window.RULES.invocations = {
     ],
   },
   "Pact of the Chain": {
-    requires: "",
     text: [
       "You learn the Find Familiar spell and can cast it as a Magic action without expending a spell slot.",
       "When you cast the spell, you choose one of the normal forms for your familiar or one of the following special forms: Imp, Pseudodragon, Quasit, Skeleton, Sphinx of Wonder, Sprite, or Venomous Snake (see \"Monsters\" for the familiar's stat block).",
@@ -2009,7 +1795,6 @@ window.RULES.invocations = {
     ],
   },
   "Pact of the Tome": {
-    requires: "",
     text: [
       "Stitching together strands of shadow, you conjure forth a book in your hand at the end of a Short or Long Rest. This Book of Shadows (you determine its appearance) contains eldritch magic that only you can access, granting you the benefits below. The book disappears if you conjure another book with this feature or if you die.",
       "Cantrips and Rituals. When the book appears, choose three cantrips, and choose two level 1 spells that have the Ritual tag. The spells can be from any class's spell list, and they must be spells you don't already have prepared. While the book is on your person, you have the chosen spells prepared, and they function as Warlock spells for you.",
@@ -2033,9 +1818,6 @@ window.RULES.invocations = {
   "Whispers of the Grave": { requires: "Level 7+ Warlock", text: ["You can cast Speak with Dead without expending a spell slot."] },
   "Witch Sight": { requires: "Level 15+ Warlock", text: ["You have Truesight with a range of 30 feet."] },
 };
-
-// Maneuvers of the Battle Master (Fighter). Not in the free rules, so names only.
-window.RULES.maneuvers = ["Ambush", "Bait and Switch", "Commander's Strike", "Commanding Presence", "Disarming Attack", "Distracting Strike", "Evasive Footwork", "Feinting Attack", "Goading Attack", "Lunging Attack", "Maneuvering Attack", "Menacing Attack", "Parry", "Precision Attack", "Pushing Attack", "Rally", "Riposte", "Sweeping Attack", "Tactical Assessment", "Trip Attack"];
 
 // Finds a feature by the name used in classes.js. Gives undefined if there is no text for it.
 window.RULES.findFeature = function (className, featureName) {

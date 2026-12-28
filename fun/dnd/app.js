@@ -309,7 +309,7 @@
   function inventory() {
     const gearButtons = [[draft.class, RULES.classes[draft.class]], [draft.background, RULES.backgrounds[draft.background]]]
       .filter(([, source]) => source)
-      .flatMap(([name, source]) => source.gear.map((gear, index) => {
+      .flatMap(([name, source]) => (source.gear || []).map((gear, index) => {
         const list = [...gear.items.map(([item, quantity]) => (quantity > 1 ? quantity + " × " : "") + item), gear.gold + " GP"];
         return button(name + ": " + list.join(", "), () => addItems(gear), { id: "gear-" + name + index, class: "gear" });
       }));

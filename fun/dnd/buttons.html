@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<!-- A page to look at the round buttons while working on them. Nothing links to it. -->
+<!-- A page to look at the buttons while working on them. Nothing links to it. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Round buttons</title>
+  <title>Buttons</title>
   <link rel="stylesheet" href="../../assets/style.css?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main>
     <div id="app">
       <div class="page title">
-        <h1>Round buttons</h1>
-        <p>Click them to fill them.</p>
+        <h1>Buttons</h1>
+        <p>Click them to turn them on and off.</p>
       </div>
       <section class="card">
         <h2 class="plank">Usage button</h2>
@@ -23,6 +23,10 @@
       <section class="card">
         <h2 class="plank">Yes/No button</h2>
         <div class="page" id="yes-no"></div>
+      </section>
+      <section class="card">
+        <h2 class="plank">Multi-select menu</h2>
+        <div class="page" id="multi-select"></div>
       </section>
     </div>
   </main>
@@ -36,6 +40,10 @@
     document.getElementById("yes-no").append(
       BUTTONS.yesNo("Wear the Leather Armor", false),
       BUTTONS.yesNo("Wear the Shield", true));
+
+    // A menu with one option already on.
+    document.getElementById("multi-select").append(
+      BUTTONS.multiSelect("Spell levels", [[0, "Cantrips"], [1, "Level 1"], [2, "Level 2"]], [1]));
   </script>
 </body>
 </html>

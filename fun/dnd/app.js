@@ -5,6 +5,7 @@
   const RULES = window.RULES;
   const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, findWeapon, findMagicItem, withoutBrackets, setWorn, totalGold, signed, modifier } = window.CHARACTER;
   const { actionsFor } = window.ACTIONS;
+  const { spellsFor, castingFor, suggestions } = window.SPELLS;
   const BUTTONS = window.BUTTONS;
   const ICONS = window.ICONS;
   const app = document.getElementById("app");
@@ -171,7 +172,7 @@
         card("Ability scores", "abilities", abilityScores()),
         card("Skills", "skills", skillPicker()),
         card("Inventory", "inventory", inventory()),
-        card("Spells", "spells", field("Spells you know or have prepared", input("spells", { rows: 4 }), "One per line.")),
+        card("Spells", "spells", spellPicker()),
         el("p", { class: "error", id: "problem", role: "alert" }),
         el("div", { class: "actions" },
           el("button", { type: "submit", class: "primary" }, "Save character"),
@@ -370,6 +371,33 @@
       el("p", { class: "hint" }, "Weapons and armor from the 2024 rules are recognised by name, and so is a magic bonus such as “+1 Longsword”."),
       el("div", { class: "fields" }, field("Gold pieces (GP)", number("gold", draft.gold, 0, 9999999, (value) => { draft.gold = value; }))),
     ];
+  }
+
+  // A search box that adds spells to the list below it.
+  function spellPicker() {
+    const search = el("input", { id: "find-spell", list: "spell-names", autocomplete: "off", onkeydown: (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault(); // Enter would save the character
+      add();
+    } });
+    const add = () => {
+      if (!search.value.trim()) return;
+      draft.spells = [draft.spells.trimEnd(), search.value.trim()].filter(Boolean).join("\n");
+      drawBuilder();
+      document.getElementById("find-spell").focus({ preventScroll: true });
+    };
+    return el("div", { class: "fields" },
+      el("div", { class: "field wide" },
+        el("label", { for: "find-spell" }, "Find a spell"),
+        el("div", { class: "find" }, search, button("Add", add, { id: "add-spell" })),
+        el("datalist", { id: "spell-names" }, suggestions(draft).map((name) => el("option", { value: name }))),
+        el("p", { class: "hint" }, RULES.classes[draft.class]?.spells
+          ? "Suggests " + draft.class + " spells you can cast at this level. You can also type any other."
+          : "Suggests every spell in the library.")),
+      el("div", { class: "field wide" },
+        el("label", { for: "spells" }, "Spells you know or have prepared"),
+        input("spells", { rows: 6 }),
+        el("p", { class: "hint" }, "One per line. Spells that always come with your class, subclass or species are added for you.")));
   }
 
   function save(event) {
@@ -632,15 +660,20 @@
   function usageButtons({ name, uses }, character, change) {
     const { pool, count, back } = uses;
     const used = Math.min(count, character.used[pool] || 0);
-    const buttons = Array.from({ length: count }, (_, index) => {
-      const node = BUTTONS.usage(pool + ", use " + (index + 1) + " of " + count, index < used, (nowUsed) =>
-        change((saved) => { saved.used[pool] = Math.max(0, Math.min(count, used + (nowUsed ? 1 : -1))); }));
-      node.id = "use-" + (name + "-" + index).replaceAll(" ", "-");
-      return node;
-    });
     return el("div", { class: "uses" },
-      el("div", { role: "group", "aria-label": pool + ", " + (count - used) + " of " + count + " left" }, buttons),
+      useButtons("use-" + name.replaceAll(" ", "-"), pool, count, used, (nowUsed) => change((saved) => { saved.used[pool] = nowUsed; })),
       el("p", { class: "hint" }, (pool === name ? "" : pool + ". ") + back));
+  }
+
+  // The row of round buttons itself. "onuse" gets how many are used after a click.
+  function useButtons(id, pool, count, used, onuse) {
+    return el("div", { role: "group", "aria-label": pool + ", " + (count - used) + " of " + count + " left" },
+      Array.from({ length: count }, (_, index) => {
+        const node = BUTTONS.usage(pool + ", use " + (index + 1) + " of " + count, index < used, (nowFilled) =>
+          onuse(Math.max(0, Math.min(count, used + (nowFilled ? 1 : -1)))));
+        node.id = id + "-" + index;
+        return node;
+      }));
   }
 
   // ---------- Inventory tab ----------
@@ -753,24 +786,120 @@
     return parts;
   }
 
-  function spellsTab(character, sheet) {
-    const casting = sheet.spellcasting;
-    const spells = character.spells.split("\n").map((line) => line.trim()).filter(Boolean);
+  // ---------- Spells tab ----------
+
+  const levelName = (level) => (level === 0 ? "Cantrips" : level === "other" ? "Not in the library" : "Level " + level);
+  let openLevels = []; // the spell levels chosen in the menu, none means all
+
+  function spellsTab(character, sheet, { save }) {
+    const spells = spellsFor(character, sheet);
+    const slots = sheet.spellcasting?.slots || [];
+    if (!slots.length && !spells.length) {
+      return el("p", {}, "The " + character.class + " class doesn't cast spells by itself. If you have some from a feat or subclass, use Edit to add them.");
+    }
     return [
-      casting
-        ? pairs([
-          ["Ability", RULES.abilities[casting.ability]],
-          ["Save DC", String(casting.dc)],
-          ["Attack", signed(casting.attack)],
-          ...(casting.cantrips ? [["Cantrips", String(casting.cantrips)]] : []),
-          ["Prepared spells", String(casting.prepared)],
-          ["Spell slots", casting.slots.map((slot) => "Level " + slot.level + ": " + slot.count).join(", ")],
-        ])
-        : el("p", {}, "The " + character.class + " class doesn't cast spells by itself. Spells from a species, feat or subclass can still go here."),
+      castingNumbers(character, sheet),
+      slots.length > 0 && [el("h2", { class: "group" }, "Spell slots"), spellSlots(character, sheet, save)],
       spells.length
-        ? el("ul", { class: "plain" }, spells.map((spell) => el("li", {}, spell)))
+        ? spellLevels(spells)
         : el("p", { class: "hint" }, "No spells written down yet. Use Edit to add them."),
     ];
+  }
+
+  // The three numbers at the top, and how many spells the class can have.
+  function castingNumbers(character, sheet) {
+    const casting = castingFor(sheet);
+    const stat = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
+    const { cantrips, prepared } = sheet.spellcasting || {};
+    return [
+      el("dl", { class: "stats casting" },
+        stat(RULES.abilities[casting.ability].slice(0, 3) + " modifier", signed(casting.modifier)),
+        stat("Spell attack", signed(casting.attack)),
+        stat("Spell save DC", String(casting.dc))),
+      el("p", { class: "hint" }, sheet.spellcasting
+        ? "At this level you " + (cantrips ? "know " + cantrips + " cantrips and " : "") + "can prepare " + prepared + " spells. Those marked “always ready” don't count."
+        : "The " + character.class + " class doesn't cast spells by itself, so these numbers use the best of your Intelligence, Wisdom and Charisma."),
+    ];
+  }
+
+  // A row of usage buttons for each level of spell slots.
+  function spellSlots(character, sheet, save) {
+    const pact = RULES.classes[character.class].spells.slots === "pact";
+    const rows = sheet.spellcasting.slots.map(({ level, count }) => {
+      // A Warlock's slots all move up a level together, so they share one name.
+      const pool = pact ? "Pact Magic slots" : "Level " + level + " spell slots";
+      const row = el("li", {});
+      const draw = () => {
+        const used = Math.min(count, character.used[pool] || 0);
+        fill(row, el("span", {}, "Level " + level), useButtons("slot-" + level, pool, count, used, (nowUsed) => {
+          const focused = document.activeElement?.id;
+          save((saved) => { saved.used[pool] = nowUsed; });
+          draw();
+          document.getElementById(focused)?.focus({ preventScroll: true });
+        }));
+      };
+      draw();
+      return row;
+    });
+    return [
+      el("ul", { class: "slots" }, rows),
+      el("p", { class: "hint" }, "A filled button is a slot you have used. They come back after a " + (pact ? "Short or Long Rest." : "Long Rest.")),
+    ];
+  }
+
+  // The menu for choosing levels, and a table of spells for each level.
+  function spellLevels(spells) {
+    const levels = [...new Set(spells.map((spell) => spell.level))];
+    const sections = levels.map((level) => el("section", {},
+      el("h2", { class: "group" }, levelName(level)),
+      spellTable(spells.filter((spell) => spell.level === level))));
+
+    function show(chosen) {
+      openLevels = chosen.filter((level) => levels.includes(level));
+      sections.forEach((section, index) => {
+        section.hidden = openLevels.length > 0 && !openLevels.includes(levels[index]);
+      });
+    }
+    show(openLevels);
+    return [
+      el("h2", { class: "group" }, "Spells"),
+      levels.length > 1 && [
+        BUTTONS.multiSelect("Spell levels to show", levels.map((level) => [level, levelName(level)]), openLevels, show),
+        el("p", { class: "hint" }, "Choose one or more levels. With none chosen, you see all of them."),
+      ],
+      sections,
+      el("p", { class: "hint" }, "Effects are for the lowest slot that can cast the spell. Extras from class features, such as Potent Spellcasting, aren't added."),
+    ];
+  }
+
+  function spellTable(spells) {
+    return el("table", { class: "attacks spells" },
+      el("thead", {}, el("tr", {}, ["Spell", "Time", "Range", "Components", "Hit / DC", "Effect"].map((text) => el("th", { scope: "col" }, text)))),
+      el("tbody", {}, spells.map((spell) => (spell.level === "other"
+        ? el("tr", {}, el("th", { scope: "row" }, spell.name), el("td", { colspan: 5 }, el("span", { class: "hint" }, "Check the spelling, or look it up in your book.")))
+        : spellRow(spell)))));
+  }
+
+  function spellRow(spell) {
+    const length = spell.duration.replace(/^Concentration,? /, "");
+    const notes = [
+      spell.concentration ? "Concentration, " + length[0].toLowerCase() + length.slice(1) : length,
+      spell.ritual && "Ritual",
+      spell.source && "Always ready (" + spell.source + ")",
+    ];
+    const material = spell.material && "Material: " + spell.material + ".";
+    const trigger = spell.trigger && "When to cast it: " + spell.trigger + ".";
+    return el("tr", {},
+      el("th", { scope: "row" }, spell.name,
+        el("small", {}, notes.filter(Boolean).join(". ")),
+        spell.text && el("details", {}, el("summary", {}, "Full text"), rulesText([trigger, material, ...spell.text].filter(Boolean)))),
+      el("td", {}, spell.time),
+      el("td", {}, spell.range),
+      el("td", {}, spell.components),
+      el("td", {}, spell.rolls?.length ? spell.rolls.map((roll) => el("span", { class: "bonus" }, roll)) : spell.effect ? "–" : "?"),
+      el("td", {}, spell.effect
+        ? el("div", { class: "damage" }, spell.kind && icon(spell.kind), el("span", {}, spell.effect))
+        : el("span", { class: "hint" }, "Not in the free rules, see your book")));
   }
 
   // ---------- Notes tab ----------

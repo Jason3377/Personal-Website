@@ -149,6 +149,12 @@ a:focus-visible { outline-color: var(--accent); }
 .usage[aria-pressed="true"]::after { rotate: -45deg; }
 .yes-no[aria-pressed="true"]::after { content: ""; width: calc(1.75rem / 3); height: calc(1.75rem / 3); border-radius: 50%; }
 
+/* Multi-select menu (made in buttons.js). A tick shows which ones are on. */
+.multi-select { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.5rem; }
+#app .multi-select button { padding-inline: 0.9rem; background: var(--well); font-weight: 600; }
+#app .multi-select [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.multi-select [aria-pressed="true"]::before { content: "✓ " / ""; }
+
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.1rem 1.5rem; }
 .fields .wide { grid-column: 1 / -1; }
 .field label { display: block; margin-bottom: 0.25rem; font-weight: 500; }
@@ -296,10 +302,48 @@ a:focus-visible { outline-color: var(--accent); }
 .belongings details table { margin-top: 0.4rem; border-collapse: collapse; }
 .belongings details :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
 
+/* ---------- Spells tab ---------- */
+
+#app .casting { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.25rem 1.75rem; list-style: none; margin: 0; padding: 0; }
+.slots li { display: flex; align-items: center; gap: 0.75rem; }
+.slots li > span { min-width: 4.25rem; font-weight: 600; }
+
+/* Fixed widths, so that the columns of all levels line up */
+.spells { margin-bottom: 0; }
+.spells .bonus { white-space: nowrap; }
+.spells .bonus + .bonus { margin-top: 0.25rem; }
+.spells .hint { margin: 0; }
+.spells details { margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 400; }
+.spells summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.spells details p { margin: 0.4rem 0 0; }
+.spells details :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; }
+@media (min-width: 52.01rem) {
+  .spells { table-layout: fixed; }
+  .spells > thead th:nth-child(1) { width: 32%; }
+  .spells > thead th:nth-child(2) { width: 11%; }
+  .spells > thead th:nth-child(3) { width: 11%; }
+  .spells > thead th:nth-child(4) { width: 12%; }
+  .spells > thead th:nth-child(5) { width: 13%; }
+}
+
+/* Builder: the search box for spells */
+.find { display: flex; gap: 0.5rem; }
+.find button { flex: none; }
+
 /* On phones, each weapon becomes a small block instead of a table row */
 @media (max-width: 34rem) {
-  .attacks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .attacks tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
-  .attacks tbody :is(th, td) { padding: 0; }
-  .attacks tbody th { flex-basis: 100%; }
+  .attacks > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .attacks > tbody > tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
+  .attacks > tbody > tr > :is(th, td) { padding: 0; }
+  .attacks > tbody > tr > th { flex-basis: 100%; }
+}
+
+/* Spells have more columns, so they do the same on tablets */
+@media (max-width: 52rem) {
+  .spells > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .spells > tbody > tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
+  .spells > tbody > tr > :is(th, td) { padding: 0; }
+  .spells > tbody > tr > th { flex-basis: 100%; }
+  .spells .bonus + .bonus { margin: 0 0 0 0.35rem; }
 }

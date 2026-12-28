@@ -13,8 +13,6 @@ Add the following to the codebase, don't need to implement, just organize it in 
 ### Level Up behavior (medium prio)
 Auto assign new skill/trait/uses etc.
 
-### Long and short rest (medium prio)
-
 ### Customization (high prio)
 Don't delete the following text in this section.
 

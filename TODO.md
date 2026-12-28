@@ -6,10 +6,6 @@ Add UI elements:
 - 
 
 
-## Codebase implementation (highest prio)
-Add the following to the codebase, don't need to implement, just organize it in a way that I can add further features referencing these: 
-
-
 ### Level Up behavior (medium prio)
 Auto assign new skill/trait/uses etc.
 

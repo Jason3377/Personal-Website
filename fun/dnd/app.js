@@ -122,11 +122,23 @@
     });
   }
 
+  const names = (list) => Object.keys(list).map((name) => el("option", { value: name }, name));
+
+  // The backgrounds, with those of each other book under its title.
+  function backgroundsByBook() {
+    const books = {};
+    for (const [name, { source }] of Object.entries(RULES.backgrounds)) {
+      const book = source.startsWith("SRD") ? "Player's Handbook" : source;
+      books[book] = { ...books[book], [name]: true };
+    }
+    return Object.entries(books).map(([book, list]) => el("optgroup", { label: book }, names(list)));
+  }
+
   // Species and background lists, with "Other" for options that aren't built in.
   function originSelect(key, customKey, apply) {
     const node = el("select", { id: key },
       el("option", { value: "" }, "Choose"),
-      Object.keys(RULES[key === "species" ? "species" : "backgrounds"]).map((name) => el("option", { value: name }, name)),
+      key === "species" ? names(RULES.species) : backgroundsByBook(),
       el("option", { value: OTHER }, "Other (type it in)"));
     node.value = isOther[key] ? OTHER : draft[key];
     node.addEventListener("change", () => {
@@ -176,8 +188,8 @@
       })),
       field("Level", select("level", Array.from({ length: 20 }, (_, index) => index + 1))),
       job && draft.level >= 3 && field("Subclass", input("subclass", { list: "subclasses", maxlength: 60 }),
-        "Built in: " + job.subclass.name + ". You can type any other."),
-      job && el("datalist", { id: "subclasses" }, el("option", { value: job.subclass.name })),
+        "Pick one from the list, or type any other."),
+      job && el("datalist", { id: "subclasses" }, Object.keys(job.subclasses).map((name) => el("option", { value: name }))),
       order && field(order.label, select("order", Object.keys(order.options), "Choose")),
       field("Alignment", select("alignment", RULES.alignments, "Choose")),
       override("hitPoints", "Hit Point maximum"),
@@ -187,7 +199,7 @@
   function origin() {
     const species = RULES.species[draft.species];
     const background = RULES.backgrounds[draft.background];
-    const choices = species?.choice && Object.keys(species.choice.feat ? RULES.feats : species.choice.options);
+    const choices = species?.choice && (species.choice.feat ? RULES.featsIn("origin") : Object.keys(species.choice.options));
     return el("div", { class: "fields" },
       field("Species", originSelect("species", "customSpecies", () => {
         draft.speciesChoice = "";

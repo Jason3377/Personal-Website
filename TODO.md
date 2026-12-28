@@ -3,18 +3,11 @@ Delete the item only when implemented! Only delete the bullet point! Add bullet 
 
 ## UI elements (highest prio)
 Add UI elements:
-- (Usage button): round buttons which is hollow, then becomes filled and has a white cross when clicked. Native color of the site (orange for now) This is for usage of skills, e.g. second wind. 
-- (Yes/No buttom): Same buttom, but instead of cross, a smaller white circle (1/3 diameter) in the middle (so a ring of orange)
 - 
 
 
 ## Codebase implementation (highest prio)
 Add the following to the codebase, don't need to implement, just organize it in a way that I can add further features referencing these: 
-- All classes, subclasses, their levels, special gimmicks. 
-- All backgrounds (if not already implemented)
-- All feats: origin feat, general feat, fighting style feat, epic boons. 
-- All equipments: Weapons, armor, tools, adventuring gear, mounts and vehicles, services, magic items. 
-- All spells of all classes
 
 
 ### Level Up behavior (medium prio)

@@ -3,7 +3,7 @@
 // On the sheet it also holds the open tab, for example #sheet-<id>/skills.
 (function () {
   const RULES = window.RULES;
-  const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, findWeapon, setWorn, totalGold, signed, modifier } = window.CHARACTER;
+  const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, findWeapon, findMagicItem, withoutBrackets, setWorn, totalGold, signed, modifier } = window.CHARACTER;
   const { actionsFor } = window.ACTIONS;
   const BUTTONS = window.BUTTONS;
   const ICONS = window.ICONS;
@@ -129,11 +129,23 @@
     });
   }
 
+  const names = (list) => Object.keys(list).map((name) => el("option", { value: name }, name));
+
+  // The backgrounds, with those of each other book under its title.
+  function backgroundsByBook() {
+    const books = {};
+    for (const [name, { source }] of Object.entries(RULES.backgrounds)) {
+      const book = source.startsWith("SRD") ? "Player's Handbook" : source;
+      books[book] = { ...books[book], [name]: true };
+    }
+    return Object.entries(books).map(([book, list]) => el("optgroup", { label: book }, names(list)));
+  }
+
   // Species and background lists, with "Other" for options that aren't built in.
   function originSelect(key, customKey, apply) {
     const node = el("select", { id: key },
       el("option", { value: "" }, "Choose"),
-      Object.keys(RULES[key === "species" ? "species" : "backgrounds"]).map((name) => el("option", { value: name }, name)),
+      key === "species" ? names(RULES.species) : backgroundsByBook(),
       el("option", { value: OTHER }, "Other (type it in)"));
     node.value = isOther[key] ? OTHER : draft[key];
     node.addEventListener("change", () => {
@@ -183,8 +195,8 @@
       })),
       field("Level", select("level", Array.from({ length: 20 }, (_, index) => index + 1))),
       job && draft.level >= 3 && field("Subclass", input("subclass", { list: "subclasses", maxlength: 60 }),
-        "Built in: " + job.subclass.name + ". You can type any other."),
-      job && el("datalist", { id: "subclasses" }, el("option", { value: job.subclass.name })),
+        "Pick one from the list, or type any other."),
+      job && el("datalist", { id: "subclasses" }, Object.keys(job.subclasses).map((name) => el("option", { value: name }))),
       order && field(order.label, select("order", Object.keys(order.options), "Choose")),
       field("Alignment", select("alignment", RULES.alignments, "Choose")),
       override("hitPoints", "Hit Point maximum"),
@@ -194,7 +206,7 @@
   function origin() {
     const species = RULES.species[draft.species];
     const background = RULES.backgrounds[draft.background];
-    const choices = species?.choice && Object.keys(species.choice.feat ? RULES.feats : species.choice.options);
+    const choices = species?.choice && (species.choice.feat ? RULES.featsIn("origin") : Object.keys(species.choice.options));
     return el("div", { class: "fields" },
       field("Species", originSelect("species", "customSpecies", () => {
         draft.speciesChoice = "";
@@ -301,10 +313,13 @@
   const canWear = (name) => Boolean(findArmor(name)) &&
     !draft.inventory.some((item) => item.worn && findArmor(item.name) && isShield(item.name) === isShield(name));
 
-  // Everything that can be put on or held: weapons, armor, and clothes and jewellery by their name.
+  // Everything that can be put on or held: weapons, armor, some kinds of magic items,
+  // and clothes and jewellery by their name.
+  const WEARABLE = /\b(amulet|belt|boots|bracelet|bracers|brooch|cap|cape|circlet|cloak|clothes|costume|crown|eyes of|gauntlets|girdle|gloves|goggles|hat|headband|helm|helmet|mantle|mask|medallion|necklace|periapt|ring|robe|robes|slippers|vestments|wraps)\b/i;
+  const HANDHELD = ["Rod", "Staff", "Wand", "Weapon"];
   const isWeapon = (name) => Boolean(findWeapon(name));
-  const WEARABLE = /\b(amulet|belt|boots|bracers|brooch|cape|circlet|cloak|clothes|costume|crown|gauntlets|girdle|gloves|goggles|hat|headband|helm|helmet|mantle|mask|medallion|necklace|periapt|ring|robe|robes|slippers|vestments)\b/i;
-  const canEquip = (name) => isWeapon(name) || Boolean(findArmor(name)) || WEARABLE.test(name);
+  const isHeld = (name) => isWeapon(name) || (HANDHELD.includes(findMagicItem(name)?.type) && !/ammunition/i.test(name));
+  const canEquip = (name) => isHeld(name) || Boolean(findArmor(name)) || ["Armor", "Ring"].includes(findMagicItem(name)?.type) || WEARABLE.test(name);
 
   function inventory() {
     const gearButtons = [[draft.class, RULES.classes[draft.class]], [draft.background, RULES.backgrounds[draft.background]]]
@@ -326,7 +341,7 @@
       const worn = el("label", { class: "worn" }, wornBox, " ", wornText);
       const updateWorn = () => {
         worn.hidden = !canEquip(item.name);
-        wornText.textContent = isWeapon(item.name) ? "In hand" : "Worn";
+        wornText.textContent = isHeld(item.name) ? "In hand" : "Worn";
       };
       updateWorn();
       name.addEventListener("input", () => {
@@ -633,9 +648,11 @@
   const COINS = { pp: "Platinum (PP)", gp: "Gold (GP)", ep: "Electrum (EP)", sp: "Silver (SP)", cp: "Copper (CP)" };
 
   function inventoryTab(character, sheet, tools) {
-    const groups = { "Weapons": [], "Armor and clothes": [], "Everything else": [] };
+    const groups = { "Weapons": [], "Armor": [], "Other things to wear or hold": [], "Everything else": [] };
     character.inventory.forEach((item, index) => {
-      const group = isWeapon(item.name) ? "Weapons" : canEquip(item.name) ? "Armor and clothes" : "Everything else";
+      const group = isWeapon(item.name) ? "Weapons"
+        : findArmor(item.name) ? "Armor"
+          : canEquip(item.name) ? "Other things to wear or hold" : "Everything else";
       groups[group].push(itemRow(item, index, tools));
     });
     return [
@@ -671,27 +688,69 @@
   }
 
   function itemRow(item, index, { change }) {
-    const equip = canEquip(item.name) && BUTTONS.yesNo((isWeapon(item.name) ? "Hold " : "Wear ") + item.name, item.worn, (yes) =>
+    const equip = canEquip(item.name) && BUTTONS.yesNo((isHeld(item.name) ? "Hold " : "Wear ") + item.name, item.worn, (yes) =>
       change((saved) => {
         const same = saved.inventory[index];
         if (same?.name === item.name) setWorn(saved.inventory, same, yes);
       }));
     if (equip) equip.id = "equip-" + index;
+    const { facts, text } = describeItem(item.name);
     return el("li", {},
       equip,
       el("div", {},
         el("span", {}, item.name, item.quantity > 1 && el("span", { class: "hint" }, " × " + item.quantity)),
-        el("p", { class: "hint" }, describeItem(item.name))));
+        el("p", { class: "hint" }, facts.filter(Boolean).join(" · ")),
+        text && el("details", {}, el("summary", {}, "What it does"), rulesText(text))));
   }
 
-  // One line about an item, as far as the rules know it.
+  // What the rules library knows about an item: short facts, and its text if it has one.
   function describeItem(name) {
+    const plain = withoutBrackets(name.trim()).toLowerCase();
+    const find = (list) => Object.entries(list).find(([entry]) => entry.toLowerCase() === plain)?.[1];
+    const price = (item) => [item.cost, item.weight ? item.weight + " lb" : ""];
+
+    const magic = findMagicItem(name);
     const weapon = findWeapon(name);
-    if (weapon) return [weapon.damage + " " + weapon.kind, weapon.properties].filter(Boolean).join(". ");
     const armor = findArmor(name);
-    if (armor?.type === "shield") return "+" + (armor.ac + armor.bonus) + " Armor Class";
-    if (armor) return armor.type[0].toUpperCase() + armor.type.slice(1) + " armor, Armor Class " + (armor.ac + armor.bonus);
-    return "";
+    const facts = [];
+    if (weapon) facts.push(weapon.damage + " " + weapon.kind, weapon.properties);
+    if (armor?.type === "shield") facts.push("+" + (armor.ac + armor.bonus) + " Armor Class");
+    else if (armor) facts.push(armor.type[0].toUpperCase() + armor.type.slice(1) + " armor", "Armor Class " + (armor.ac + armor.bonus));
+
+    if (magic) {
+      facts.push(magic.type, magic.rarity.join(" or "), magic.attunement && "Attunement" + (magic.attunement === "yes" ? "" : " " + magic.attunement));
+      // Many magic weapons and armors come in several kinds, so the numbers depend on which one it is.
+      if (magic.type === "Weapon" && !weapon) facts.push("Add its kind to the name, such as “(Longsword)”, to see it in Actions");
+      if (magic.type === "Armor" && !armor) facts.push("Add its kind to the name, such as “(Plate Armor)”, to count its Armor Class");
+      return { facts, text: magic.text };
+    }
+    // The price of a "+1 Longsword" isn't that of a plain one.
+    if (weapon || armor) return { facts: find(weapon ? RULES.weapons : RULES.armor) ? [...facts, ...price(weapon || armor)] : facts };
+
+    const gear = find(RULES.gear);
+    if (gear) return { facts: price(gear), text: gear.text };
+    const tool = find(RULES.tools);
+    if (tool) return { facts: [RULES.abilities[tool.ability], ...price(tool)], text: [tool.use + ".", tool.craft && "You can craft: " + tool.craft + "."].filter(Boolean) };
+    const ammunition = find(RULES.ammunition);
+    if (ammunition) return { facts: [ammunition.amount + " for " + ammunition.cost] };
+    const tack = find(RULES.tack);
+    return { facts: tack ? price(tack) : [] };
+  }
+
+  // Shows the paragraphs of a rules text. Lines such as "| a | b |" become a table.
+  function rulesText(paragraphs) {
+    const parts = [];
+    for (const line of paragraphs) {
+      if (!line.startsWith("|")) {
+        parts.push(el("p", {}, line));
+        continue;
+      }
+      const isFirst = parts.at(-1)?.tagName !== "TABLE";
+      if (isFirst) parts.push(el("table", {}));
+      const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+      parts.at(-1).append(el("tr", {}, cells.map((cell) => el(isFirst ? "th" : "td", {}, cell))));
+    }
+    return parts;
   }
 
   function spellsTab(character, sheet) {

@@ -287,9 +287,14 @@ a:focus-visible { outline-color: var(--accent); }
 .purse { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; }
 #app .group { margin: 1.75rem 0 0.25rem; }
 .belongings { list-style: none; margin: 0 0 1rem; padding: 0; }
-.belongings li { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.belongings li { display: flex; align-items: flex-start; gap: 0.75rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
 .belongings p { margin: 0; }
 .belongings p:empty { display: none; }
+.belongings details { margin-top: 0.25rem; font-size: 0.9375rem; }
+.belongings summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.belongings details p { margin-top: 0.4rem; max-width: 70ch; }
+.belongings details table { margin-top: 0.4rem; border-collapse: collapse; }
+.belongings details :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
 
 /* On phones, each weapon becomes a small block instead of a table row */
 @media (max-width: 34rem) {

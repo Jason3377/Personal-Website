@@ -71,11 +71,23 @@
     return total;
   }
 
-  // Finds "Longsword", "+1 Longsword" or "Flame Tongue Longsword" in the weapon or armor list.
+  const withoutBrackets = (name) => name.replace(/ \(.*/, "");
+
+  // Finds a magic item by either of its names, or returns nothing. The kind of weapon
+  // or armor can follow in brackets, as in "Flame Tongue (Longsword)".
+  function findMagicItem(name) {
+    const wanted = withoutBrackets(name.trim()).toLowerCase();
+    return Object.entries(RULES.magicItems).find(([entry, item]) =>
+      [entry, item.alsoCalled].some((other) => other && [other, withoutBrackets(other)].some((text) => text.toLowerCase() === wanted)))?.[1];
+  }
+
+  // Finds "Longsword", "+1 Longsword" or "Flame Tongue (Longsword)" in the weapon or armor
+  // list. A "Mace of Smiting" is found too, because that magic item can only be a Mace.
   function lookUp(list, name) {
     const [, bonus, plain] = name.trim().toLowerCase().replace(/[()]/g, "").match(/^(?:\+([1-3])\s+)?(.*)$/);
     const matches = Object.keys(list).filter((entry) => (" " + plain).endsWith(" " + entry.toLowerCase()));
-    const found = matches.sort((a, b) => b.length - a.length)[0]; // "Half Plate Armor" before "Plate Armor"
+    const found = matches.sort((a, b) => b.length - a.length)[0] // "Half Plate Armor" before "Plate Armor"
+      || (list[findMagicItem(name)?.fits] && findMagicItem(name).fits);
     return found ? { ...list[found], bonus: Number(bonus || 0) } : null;
   }
   const findArmor = (name) => lookUp(RULES.armor, name);
@@ -104,6 +116,13 @@
       (character.species === "Human" && character.speciesChoice === feat);
   }
 
+  // What a feat does. "Magic Initiate (Cleric)" is stored without the brackets.
+  function featText(name) {
+    const feat = RULES.feats[withoutBrackets(name)];
+    if (feat?.text) return feat.text.join(" ");
+    return "Not part of the free rules, so look it up in your book" + (feat ? " (" + feat.source + ")." : ".");
+  }
+
   function expertiseCount(character) {
     return byLevel(RULES.expertise[character.class], character.level);
   }
@@ -117,8 +136,8 @@
     const background = RULES.backgrounds[character.background];
     const order = RULES.orders[character.class]?.options[character.order] || {};
     const isClass = (name, from) => character.class === name && level >= from;
-    const srdSubclass = character.subclass.trim().toLowerCase() === job.subclass.name.toLowerCase();
-    const draconic = isClass("Sorcerer", 3) && srdSubclass;
+    const subclassName = Object.keys(job.subclasses).find((name) => name.toLowerCase() === character.subclass.trim().toLowerCase());
+    const draconic = isClass("Sorcerer", 3) && subclassName === "Draconic Sorcery";
 
     const proficiency = Math.ceil(level / 4) + 1;
     const scores = {};
@@ -271,18 +290,18 @@
     const classFeatures = [];
     for (let at = 1; at <= level; at++) {
       const names = [...(job.features[at] || [])];
-      if (job.subclass.levels.includes(at)) {
-        if (srdSubclass) names.push(...(job.subclass.features[at] || []));
+      if (job.subclassLevels.includes(at)) {
+        if (subclassName) names.push(...job.subclasses[subclassName].features[at]);
         else names.push((character.subclass.trim() || "Subclass") + " feature");
       }
       if (names.length) classFeatures.push({ level: at, names });
     }
     const traits = Object.entries(species?.traits || {}).map(([name, text]) => ({ name, text }));
     if (species?.choice && character.speciesChoice) {
-      const text = species.choice.feat ? RULES.feats[character.speciesChoice] : species.choice.options[character.speciesChoice];
+      const text = species.choice.feat ? featText(character.speciesChoice) : species.choice.options[character.speciesChoice];
       traits.unshift({ name: species.choice.label + ": " + character.speciesChoice, text });
     }
-    const feat = background && { name: background.feat, text: RULES.feats[background.feat.replace(/ \(.*/, "")] };
+    const feat = background && { name: background.feat, text: featText(background.feat) };
 
     const typed = (value, automatic) => (value === "" ? automatic : Number(value));
     return {
@@ -316,5 +335,5 @@
     };
   }
 
-  window.CHARACTER = { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, byLevel, findArmor, findWeapon, setWorn, totalGold, signed, modifier };
+  window.CHARACTER = { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, byLevel, findArmor, findWeapon, findMagicItem, withoutBrackets, setWorn, totalGold, signed, modifier };
 })();

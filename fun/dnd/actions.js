@@ -9,7 +9,8 @@
 //   type     the subtab: "action", "bonus", "reaction" or "other"
 //   text     what it does
 //   badge    a number worth seeing at a glance, such as "DC 15" (optional)
-//   uses     the pool in POOLS that it spends, shown as round buttons (optional)
+//   uses     what it spends, shown as round buttons (optional): one of the class's
+//            "resources" in data/classes.js, or else one of the POOLS below
 //   when     only list it when this is true (optional)
 // text, badge and when can be a function of "c", the numbers on the character
 // sheet, so that they follow the character's level and abilities.
@@ -24,46 +25,20 @@
 
   // ---------- Limited uses ----------
 
+  // The uses that data/classes.js doesn't have, mostly of subclasses and species.
   // count: a number, or a function of "c". back: when the uses return.
   const LONG = "Back after a Long Rest.";
   const ANY = "Back after a Short or Long Rest.";
   const ONE = "One use back after a Short Rest, all after a Long Rest.";
   const POOLS = {
-    "Rage": { count: (c) => byLevel({ 1: 2, 3: 3, 6: 4, 12: 5, 17: 6 }, c.level), back: ONE },
     "Intimidating Presence": { count: 1, back: "Back after a Long Rest, or by spending a use of Rage." },
-    "Bardic Inspiration": { count: (c) => atLeastOne(c.mods.cha), back: (c) => (c.level >= 5 ? ANY : LONG) },
-    "Channel Divinity": {
-      count: (c) => byLevel(c.class === "Cleric" ? { 2: 2, 6: 3, 18: 4 } : { 3: 2, 11: 3 }, c.level),
-      back: ONE,
-    },
-    "Divine Intervention": { count: 1, back: LONG },
-    "Wild Shape": { count: (c) => byLevel({ 2: 2, 6: 3, 17: 4 }, c.level), back: ONE },
     "Natural Recovery": { count: 1, back: LONG },
-    "Second Wind": { count: (c) => byLevel({ 1: 2, 4: 3, 10: 4 }, c.level), back: ONE },
-    "Action Surge": { count: (c) => byLevel({ 2: 1, 17: 2 }, c.level), back: ANY },
-    "Indomitable": { count: (c) => byLevel({ 9: 1, 13: 2, 17: 3 }, c.level), back: LONG },
-    "Focus Points": { count: (c) => c.level, back: ANY },
-    "Uncanny Metabolism": { count: 1, back: LONG },
     "Wholeness of Body": { count: (c) => atLeastOne(c.mods.wis), back: LONG },
-    "Free Divine Smite": { count: 1, back: LONG },
-    "Free Find Steed": { count: 1, back: LONG },
     "Holy Nimbus": { count: 1, back: "Back after a Long Rest, or by spending a level 5 spell slot." },
-    "Favored Enemy": { count: (c) => byLevel({ 1: 2, 5: 3, 9: 4, 13: 5, 17: 6 }, c.level), back: LONG },
-    "Tireless": { count: (c) => atLeastOne(c.mods.wis), back: LONG },
-    "Nature's Veil": { count: (c) => atLeastOne(c.mods.wis), back: LONG },
-    "Stroke of Luck": { count: 1, back: ANY },
-    "Innate Sorcery": { count: 2, back: LONG },
-    "Sorcery Points": { count: (c) => c.level, back: LONG },
-    "Sorcerous Restoration": { count: 1, back: LONG },
     "Dragon Wings": { count: 1, back: "Back after a Long Rest, or by spending 3 Sorcery Points." },
     "Dragon Companion": { count: 1, back: LONG },
-    "Magical Cunning": { count: 1, back: LONG },
-    "Contact Patron": { count: 1, back: LONG },
-    "Mystic Arcanum": { count: (c) => byLevel({ 11: 1, 13: 2, 15: 3, 17: 4 }, c.level), back: LONG },
     "Dark One's Own Luck": { count: (c) => atLeastOne(c.mods.cha), back: LONG },
     "Hurl Through Hell": { count: 1, back: "Back after a Long Rest, or by spending a Pact Magic slot." },
-    "Arcane Recovery": { count: 1, back: LONG },
-    "Signature Spells": { count: 2, back: ANY },
     "Breath Weapon": { count: (c) => c.proficiency, back: LONG },
     "Draconic Flight": { count: 1, back: LONG },
     "Stonecunning": { count: (c) => c.proficiency, back: LONG },
@@ -72,6 +47,22 @@
     "Adrenaline Rush": { count: (c) => c.proficiency, back: ANY },
     "Relentless Endurance": { count: 1, back: LONG },
   };
+
+  // How many uses this character has, and when they return.
+  function findPool(c, name) {
+    const job = window.RULES.classes[c.class];
+    const subclass = Object.entries(job.subclasses).find(([entry]) => entry.toLowerCase() === c.subclass)?.[1];
+    const resource = [...job.resources, ...(subclass?.resources || [])].find((entry) => entry.name === name);
+    if (!resource) {
+      const { count, back } = POOLS[name];
+      return { count: typeof count === "function" ? count(c) : count, back };
+    }
+    // "uses" is a number for each level, or the ability whose modifier counts.
+    const { uses, shortRest, shortRestFrom } = resource;
+    const count = Array.isArray(uses) ? uses[c.level - 1] : atLeastOne(c.mods[uses]);
+    const short = c.level >= shortRestFrom?.level ? shortRestFrom.gives : shortRest;
+    return { count, back: short === "all" ? ANY : short ? ONE : LONG };
+  }
 
   // ---------- What everyone can do ----------
 
@@ -124,6 +115,7 @@
       { name: "Primal Knowledge", type: "other", text: "While raging, you can use Strength for Acrobatics, Intimidation, Perception, Stealth and Survival checks." },
       { name: "Instinctive Pounce", type: "other", text: "When you enter your Rage, move up to half your Speed as part of the same Bonus Action." },
       { name: "Brutal Strike", type: "other", badge: (c) => (c.level >= 17 ? "2d10" : "1d10"), text: (c) => "When you use Reckless Attack, you can give up Advantage on one Strength attack roll to deal this extra damage on a hit and add " + (c.level >= 17 ? "two effects" : "one effect") + ", such as Forceful Blow or Hamstring Blow." },
+      { name: "Persistent Rage", type: "other", uses: "Persistent Rage", text: "When you roll Initiative, you can regain all uses of Rage." },
       { name: "Relentless Rage", type: "other", badge: "DC 10", text: (c) => "If you drop to 0 Hit Points while raging, make a Constitution save to have " + 2 * c.level + " Hit Points instead. The DC goes up by 5 each time, until you finish a Short or Long Rest." },
     ],
 
@@ -158,6 +150,7 @@
       { name: "Action Surge", type: "other", uses: "Action Surge", text: "On your turn, take one more action, except the Magic action. Only once per turn." },
       { name: "Tactical Mind", type: "other", uses: "Second Wind", badge: "1d10", text: "When you fail an ability check, spend a use of Second Wind to add this to the roll. If it still fails, the use isn't spent." },
       { name: "Indomitable", type: "other", uses: "Indomitable", badge: (c) => signed(c.level), text: "When you fail a save, reroll it with this bonus. You must use the new roll." },
+      { name: "Combat Superiority", type: "other", uses: "Superiority Dice", text: "Spend a Superiority Die to use one of the maneuvers you know." },
       { name: "Tactical Master", type: "other", text: "When you attack with a weapon whose mastery you can use, you can use Push, Sap or Slow instead for that attack." },
     ],
 
@@ -180,9 +173,9 @@
 
     "Paladin": [
       { name: "Abjure Foes", type: "action", uses: "Channel Divinity", badge: spellDC, text: (c) => "Magic action. Creatures of your choice within 60 feet, up to " + atLeastOne(c.mods.cha) + ", make a Wisdom save or are Frightened for 1 minute or until they take damage. Meanwhile they can only move, take an action or take a Bonus Action on their turns." },
-      { name: "Find Steed", feature: "Faithful Steed", type: "action", uses: "Free Find Steed", text: "Cast Find Steed without a spell slot." },
+      { name: "Find Steed", feature: "Faithful Steed", type: "action", uses: "Faithful Steed", text: "Cast Find Steed without a spell slot." },
       { name: "Lay On Hands", type: "bonus", badge: (c) => 5 * c.level + " Hit Points", text: (c) => "Touch a creature and heal it from this pool, which refills after a Long Rest. You can also spend 5 of these points to end the Poisoned condition" + (c.features.has("Restoring Touch") ? ", or Blinded, Charmed, Deafened, Frightened, Paralyzed or Stunned." : ".") },
-      { name: "Divine Smite", feature: "Paladin's Smite", type: "bonus", uses: "Free Divine Smite", text: "Right after you hit with a melee weapon or an Unarmed Strike, cast Divine Smite for 2d8 extra Radiant damage, plus 1d8 against a Fiend or Undead. Once per Long Rest this doesn't need a spell slot." },
+      { name: "Divine Smite", feature: "Paladin's Smite", type: "bonus", uses: "Paladin's Smite", text: "Right after you hit with a melee weapon or an Unarmed Strike, cast Divine Smite for 2d8 extra Radiant damage, plus 1d8 against a Fiend or Undead. Once per Long Rest this doesn't need a spell slot." },
       { name: "Divine Sense", feature: "Channel Divinity", type: "bonus", uses: "Channel Divinity", text: "For 10 minutes, you know where Celestials, Fiends and Undead within 60 feet are." },
       { name: "Holy Nimbus", type: "bonus", uses: "Holy Nimbus", badge: (c) => c.mods.cha + c.proficiency + " Radiant", text: "For 10 minutes, enemies that start their turn in your Aura of Protection take this much damage, and you have Advantage on saves forced by Fiends and Undead." },
       { name: "Sacred Weapon", type: "other", uses: "Channel Divinity", badge: (c) => signed(atLeastOne(c.mods.cha)) + " to hit", text: "When you take the Attack action, imbue a Melee weapon you hold for 10 minutes. It gets this bonus, and it can deal Radiant damage." },
@@ -222,7 +215,10 @@
       { name: "Dark One's Blessing", type: "other", badge: (c) => atLeastOne(c.mods.cha + c.level) + " Temporary Hit Points", text: "Gain these when you reduce an enemy to 0 Hit Points, or when someone else does so within 10 feet of you." },
       { name: "Dark One's Own Luck", type: "other", uses: "Dark One's Own Luck", badge: "1d10", text: "Add this to an ability check or save after you see the roll. Only once per roll." },
       { name: "Contact Patron", type: "other", uses: "Contact Patron", text: "Cast Contact Other Plane without a spell slot. You succeed on its save." },
-      { name: "Mystic Arcanum", type: "other", uses: "Mystic Arcanum", text: "Cast each of your arcanum spells once without a spell slot." },
+      { name: "Mystic Arcanum (level 6 spell)", type: "other", uses: "Mystic Arcanum (level 6 spell)", text: "Cast your level 6 arcanum spell without a spell slot." },
+      { name: "Mystic Arcanum (level 7 spell)", type: "other", uses: "Mystic Arcanum (level 7 spell)", text: "Cast your level 7 arcanum spell without a spell slot." },
+      { name: "Mystic Arcanum (level 8 spell)", type: "other", uses: "Mystic Arcanum (level 8 spell)", text: "Cast your level 8 arcanum spell without a spell slot." },
+      { name: "Mystic Arcanum (level 9 spell)", type: "other", uses: "Mystic Arcanum (level 9 spell)", text: "Cast your level 9 arcanum spell without a spell slot." },
       { name: "Hurl Through Hell", type: "other", uses: "Hurl Through Hell", badge: (c) => "8d10, " + spellDC(c), text: "Once per turn when you hit with an attack roll, the target makes a Charisma save or vanishes until the end of your next turn. It takes this much Psychic damage unless it is a Fiend." },
     ],
 
@@ -271,8 +267,15 @@
   function actionsFor(character, sheet) {
     // Some features carry a note in their name, such as "Action Surge (one use)".
     const plain = (name) => name.replace(/ \(.*/, "");
-    const features = new Set(sheet.classFeatures.flatMap((entry) => entry.names).map(plain));
-    const c = { ...sheet, features, class: character.class, level: character.level, inventory: character.inventory };
+    const names = sheet.classFeatures.flatMap((entry) => entry.names);
+    const features = new Set([...names, ...names.map(plain)]);
+    const c = {
+      ...sheet, features,
+      class: character.class,
+      subclass: character.subclass.trim().toLowerCase(),
+      level: character.level,
+      inventory: character.inventory,
+    };
     const read = (value) => (typeof value === "function" ? value(c) : value);
 
     const entries = [
@@ -283,13 +286,12 @@
       ...EVERYONE,
     ];
     return entries.filter((entry) => !entry.when || entry.when(c)).map((entry) => {
-      const pool = POOLS[entry.uses];
       return {
         name: entry.name,
         type: entry.type,
         text: read(entry.text),
         badge: read(entry.badge),
-        uses: pool && { pool: entry.uses, count: read(pool.count), back: read(pool.back) },
+        uses: entry.uses && { pool: entry.uses, ...findPool(c, entry.uses) },
       };
     });
   }

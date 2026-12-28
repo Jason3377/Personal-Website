@@ -24,8 +24,10 @@
       extra: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
       skills: [],
       expertise: [],
-      inventory: [],
+      inventory: [], // each one is { name, quantity, worn }, "worn" also means a weapon in hand
       gold: 0,
+      coins: { pp: 0, ep: 0, sp: 0, cp: 0 }, // the other coins, next to gold
+      used: {}, // how many uses are spent, for example { "Second Wind": 1 }
       languages: "Common",
       spells: "",
       notes: [], // each one is { id, title, text }
@@ -69,14 +71,45 @@
     return total;
   }
 
-  // Finds "Longsword" or "+1 Longsword" in the weapon or armor list.
+  const withoutBrackets = (name) => name.replace(/ \(.*/, "");
+
+  // Finds a magic item by either of its names, or returns nothing. The kind of weapon
+  // or armor can follow in brackets, as in "Flame Tongue (Longsword)".
+  function findMagicItem(name) {
+    const wanted = withoutBrackets(name.trim()).toLowerCase();
+    return Object.entries(RULES.magicItems).find(([entry, item]) =>
+      [entry, item.alsoCalled].some((other) => other && [other, withoutBrackets(other)].some((text) => text.toLowerCase() === wanted)))?.[1];
+  }
+
+  // Finds "Longsword", "+1 Longsword" or "Flame Tongue (Longsword)" in the weapon or armor
+  // list. A "Mace of Smiting" is found too, because that magic item can only be a Mace.
   function lookUp(list, name) {
-    const [, bonus, plain] = name.trim().match(/^(?:\+([1-3])\s+)?(.*)$/);
-    const found = Object.keys(list).find((entry) => entry.toLowerCase() === plain.toLowerCase());
+    const [, bonus, plain] = name.trim().toLowerCase().replace(/[()]/g, "").match(/^(?:\+([1-3])\s+)?(.*)$/);
+    const matches = Object.keys(list).filter((entry) => (" " + plain).endsWith(" " + entry.toLowerCase()));
+    const found = matches.sort((a, b) => b.length - a.length)[0] // "Half Plate Armor" before "Plate Armor"
+      || (list[findMagicItem(name)?.fits] && findMagicItem(name).fits);
     return found ? { ...list[found], bonus: Number(bonus || 0) } : null;
   }
   const findArmor = (name) => lookUp(RULES.armor, name);
   const findWeapon = (name) => lookUp(RULES.weapons, name);
+
+  // Puts an item on or takes it off. Only one suit of armor and one Shield fit at a time.
+  function setWorn(inventory, item, worn) {
+    const armor = findArmor(item.name);
+    if (worn && armor) {
+      for (const other of inventory) {
+        const otherArmor = findArmor(other.name);
+        if (otherArmor && (otherArmor.type === "shield") === (armor.type === "shield")) other.worn = false;
+      }
+    }
+    item.worn = worn;
+  }
+
+  // What all coins are worth together, in gold pieces.
+  function totalGold(character) {
+    const { pp, ep, sp, cp } = character.coins;
+    return (pp * 1000 + character.gold * 100 + ep * 50 + sp * 10 + cp) / 100;
+  }
 
   function hasFeat(character, feat) {
     return RULES.backgrounds[character.background]?.feat === feat ||
@@ -85,7 +118,7 @@
 
   // What a feat does. "Magic Initiate (Cleric)" is stored without the brackets.
   function featText(name) {
-    const feat = RULES.feats[name.replace(/ \(.*/, "")];
+    const feat = RULES.feats[withoutBrackets(name)];
     if (feat?.text) return feat.text.join(" ");
     return "Not part of the free rules, so look it up in your book" + (feat ? " (" + feat.source + ")." : ".");
   }
@@ -173,11 +206,18 @@
     if (isClass("Monk", 2) && !suit && !shield) speed += byLevel({ 2: 10, 6: 15, 10: 20, 14: 25, 18: 30 }, level);
     if (suit?.strength > scores.str) speed -= 10;
 
-    // Attacks
+    // Attacks with the weapons in hand
     const martialArts = isClass("Monk", 1) && !suit && !shield ? byLevel({ 1: 6, 5: 8, 11: 10, 17: 12 }, level) : 0;
     const withMod = (dice, mod) => dice + (mod ? (mod < 0 ? " − " : " + ") + Math.abs(mod) : "");
     const biggerDie = (dice) => (martialArts > Number(dice.split("d")[1]) ? "1d" + martialArts : dice);
     const masters = job.features[1].includes("Weapon Mastery");
+
+    // "5 ft", "10 ft" with Reach, "20/60 ft" for a bow, or "5 ft or 20/60 ft" when thrown
+    function rangeOf(weapon) {
+      const far = weapon.properties.match(/Range (\d+\/\d+)/)?.[1];
+      const reach = has(weapon, "Reach") ? "10 ft" : "5 ft";
+      return [!weapon.ranged && reach, far && far + " ft"].filter(Boolean).join(" or ");
+    }
 
     function attack(item) {
       const weapon = findWeapon(item.name);
@@ -192,23 +232,42 @@
       const twoHands = versatile ? dice(versatile[1]) : oneHand;
       return {
         name: item.name.trim(),
-        bonus: mod + weapon.bonus + (proficient ? proficiency : 0),
-        damage: oneHand + " " + weapon.kind + (twoHands !== oneHand ? " (" + twoHands + " two-handed)" : ""),
+        quantity: item.quantity,
+        range: rangeOf(weapon),
+        hit: signed(mod + weapon.bonus + (proficient ? proficiency : 0)),
+        damage: oneHand,
+        twoHands: twoHands !== oneHand ? twoHands : "",
+        kind: weapon.kind,
         properties: weapon.properties,
         mastery: masters && proficient ? weapon.mastery : "",
+        light: has(weapon, "Light"),
         proficient,
       };
     }
+    const attacks = character.inventory.filter((item) => item.worn).map(attack).filter(Boolean);
+
+    // Attacks that need no weapon. The DC is for the Grapple and Shove options.
     const fistMod = martialArts ? Math.max(mods.str, mods.dex) : mods.str;
-    const attacks = character.inventory.map(attack).filter(Boolean);
+    const unarmedDC = 8 + fistMod + proficiency;
     attacks.push({
       name: "Unarmed Strike",
-      bonus: fistMod + proficiency,
-      damage: (martialArts ? withMod("1d" + martialArts, fistMod) : Math.max(0, 1 + fistMod)) + " bludgeoning",
-      properties: "",
-      mastery: "",
+      range: "5 ft",
+      hit: signed(fistMod + proficiency),
+      damage: martialArts ? withMod("1d" + martialArts, fistMod) : String(Math.max(0, 1 + fistMod)),
+      kind: "bludgeoning",
       proficient: true,
     });
+    if (character.species === "Dragonborn") {
+      attacks.push({
+        name: "Breath Weapon",
+        range: "15 ft Cone or 30 ft Line",
+        hit: "DC " + (8 + mods.con + proficiency),
+        damage: byLevel({ 1: 1, 5: 2, 11: 3, 17: 4 }, level) + "d10",
+        kind: character.speciesChoice.match(/\((\w+)\)/)?.[1].toLowerCase() || "",
+        properties: "Dexterity save for half",
+        proficient: true,
+      });
+    }
 
     // Spells
     let spellcasting = null;
@@ -262,6 +321,7 @@
       speed,
       passivePerception: 10 + skills.find((skill) => skill.name === "Perception").bonus,
       attacks,
+      unarmedDC,
       spellcasting,
       classFeatures,
       traits,
@@ -275,5 +335,5 @@
     };
   }
 
-  window.CHARACTER = { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, signed, modifier };
+  window.CHARACTER = { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, byLevel, findArmor, findWeapon, findMagicItem, withoutBrackets, setWorn, totalGold, signed, modifier };
 })();

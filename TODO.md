@@ -1,10 +1,15 @@
 For keeping features to implement. 
 Delete the item only when implemented! Only delete the bullet point! Add bullet points if needed.
 
-## UI elements (highest prio)
+### UI elements (highest prio)
 Add UI elements:
+<<<<<<< Updated upstream
 - 
 
+=======
+- A button to add things to inventory (+ icon and "add") without going into Edit mode
+- A button to choose a spell, and a button to delete a spell (trash can icon) without going into Edit mode
+>>>>>>> Stashed changes
 
 ### Level Up behavior (medium prio)
 Auto assign new skill/trait/uses etc.

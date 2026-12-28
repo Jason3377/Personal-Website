@@ -20,6 +20,7 @@
 // 2. Where the number is worked out, wrap it: tune("yourTarget", number). On the
 //    sheet this is sheet.tune(...).
 //
+// Homemade subclasses use the same changes and formulas, see subclass.js.
 // Short and Long Rests are in rest.js.
 (function () {
   const RULES = window.RULES;
@@ -43,7 +44,12 @@
     disadvantage: "Disadvantage",
     proficient: "Proficiency",
     expertise: "Expertise",
+    resistance: "Resistance",
+    immunity: "Immunity",
+    vulnerability: "Vulnerability",
   };
+
+  const DAMAGE_TYPES = ["Acid", "Bludgeoning", "Cold", "Fire", "Force", "Lightning", "Necrotic", "Piercing", "Poison", "Psychic", "Radiant", "Slashing", "Thunder"];
   const needsAmount = (how) => ["add", "set", "least"].includes(how);
 
   function blank(kind) {
@@ -86,6 +92,7 @@
   const ROLL = [...NUMBER, "advantage", "disadvantage"]; // something you roll a d20 for
   const SAVE = [...ROLL, "proficient"];
   const SKILL = [...SAVE, "expertise"];
+  const DEFENSE = ["resistance", "immunity", "vulnerability"]; // against a damage type
 
   // The menu, as { group: [[key, label, what an effect can do], ...] }. "pools" are the
   // names of the limited uses the character has, such as "Rage".
@@ -107,6 +114,7 @@
         ["initiative", "Initiative", ROLL],
         ["passivePerception", "Passive Perception", NUMBER],
       ],
+      "Damage you take": ["All", ...DAMAGE_TYPES].map((name) => ["defense:" + name, name + " damage", DEFENSE]),
       "Attacks": [
         ["attacks", "All weapon and unarmed attack rolls", ROLL],
         ["melee", "Melee attack rolls", ROLL],
@@ -292,7 +300,8 @@
   }
 
   // Gives back the uses that return after a "short" or "long" rest, and returns the
-  // names of the customizations that got some. rest.js calls it.
+  // names of the customizations that got some. rest.js calls it. The homemade subclass
+  // does the same in subclass.js.
   function rest(character, length) {
     const names = [];
     for (const entry of character.custom) {
@@ -305,5 +314,5 @@
     return names;
   }
 
-  window.CUSTOM = { KINDS, RECHARGE, HOW, needsAmount, blank, complete, targets, findTarget, describe, evaluate, isFormula, active, tuner, weaponOf, armorOf, facts, usesKey, usesOf, actionsFor, rest };
+  window.CUSTOM = { KINDS, RECHARGE, HOW, DAMAGE_TYPES, needsAmount, blank, complete, targets, findTarget, describe, evaluate, isFormula, active, tuner, weaponOf, armorOf, facts, usesKey, usesOf, actionsFor, rest };
 })();

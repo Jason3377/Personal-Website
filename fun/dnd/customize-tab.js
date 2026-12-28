@@ -4,59 +4,21 @@
 // What a customization is made of, and how it changes the numbers, is in
 // customization.js. app.js calls CUSTOMIZE_TAB(helpers) once and gets back the
 // function that draws the tab, like the other tabs.
-window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useButtons, attackNumbers }) {
+window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useButtons, attackNumbers, forms }) {
   const RULES = window.RULES;
   const CUSTOM = window.CUSTOM;
   const BUTTONS = window.BUTTONS;
   const MARKDOWN = window.MARKDOWN;
   const { setWorn } = window.CHARACTER;
+  const { ACTION_TYPES, DAMAGE_TYPES, RECHARGE, MARKDOWN_HINT, text, menu, tick, wide, removeButton, effectFields, effectProblem, tidy } = forms;
 
   const GROUPS = { feat: "Feats", weapon: "Weapons", armor: "Armor", item: "Items" };
-  const ACTION_TYPES = [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"], ["other", "Other"]];
-  const DAMAGE_TYPES = ["Acid", "Bludgeoning", "Cold", "Fire", "Force", "Lightning", "Necrotic", "Piercing", "Poison", "Psychic", "Radiant", "Slashing", "Thunder"];
   const PROPERTIES = Object.keys(RULES.weaponProperties).filter((name) => name !== "Range");
-  const MARKDOWN_HINT = "You can use Markdown: **bold**, *italic*, # Title, - list, > quote and [link](https://…).";
 
   // What is being written right now, as { character: id, entry } or { character: id, text }.
   // It is kept here, so that redrawing the sheet doesn't lose anything half written.
   let openForm = null;
   let openStory = null;
-
-  // ---------- Form controls that write into an object ----------
-
-  // A text box, or a larger one when "rows" is given.
-  function text(id, object, key, attrs) {
-    const node = el(attrs?.rows ? "textarea" : "input", { id, autocomplete: "off", ...attrs });
-    node.value = object[key];
-    node.addEventListener("input", () => { object[key] = node.value; });
-    return node;
-  }
-
-  // A menu. "options" holds [value, label] pairs, or { group: pairs } for a menu with titles.
-  function menu(id, object, key, options, onchange, attrs) {
-    const list = (pairs) => pairs.map(([value, label]) => el("option", { value }, label));
-    const node = el("select", { id, ...attrs }, Array.isArray(options)
-      ? list(options)
-      : Object.entries(options).filter(([, pairs]) => pairs.length).map(([label, pairs]) => el("optgroup", { label }, list(pairs))));
-    node.value = object[key];
-    node.addEventListener("change", () => {
-      object[key] = node.value;
-      onchange?.();
-    });
-    return node;
-  }
-
-  function tick(id, object, key, label, onchange) {
-    const node = el("input", { type: "checkbox", id });
-    node.checked = object[key];
-    node.addEventListener("change", () => {
-      object[key] = node.checked;
-      onchange?.();
-    });
-    return el("label", { class: "tick" }, node, " " + label);
-  }
-
-  const wide = (node) => { node.classList.add("wide"); return node; };
 
   // ---------- The tab ----------
 
@@ -144,13 +106,13 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
         el("h2", { class: "form-title" }, (isNew ? "New " : "Edit ") + CUSTOM.KINDS[entry.kind].toLowerCase()),
         card("Basics", "main", el("div", { class: "fields" },
           field("Title", text("custom-name", entry, "name", { maxlength: 80 }), entry.kind === "feat"
-            ? "Shown in the Main tab."
+            ? "Shown in the Main tab and the Feats & subclass tab."
             : "Shown in the Inventory tab" + (entry.kind === "weapon" ? ", and in the Actions tab while you hold it." : ".")),
           field("Kind", menu("custom-kind", entry, "kind", Object.entries(CUSTOM.KINDS), () => draw())),
           wide(field("Description", text("custom-text", entry, "text", { rows: 5 }), MARKDOWN_HINT)))),
         entry.kind === "weapon" && card("Weapon", "actions", weaponFields(entry)),
         entry.kind === "armor" && card("Armor", "main", armorFields(entry)),
-        card("Changes to your numbers", "abilities", effectFields(entry)),
+        card("Changes to your numbers", "abilities", effectFields(entry.effects, poolNames(), draw)),
         card("Limited uses", "skills", usesFields(entry)),
         card("Actions", "actions", actionFields(entry)),
         el("p", { class: "error", id: "custom-problem", role: "alert" }),
@@ -183,7 +145,7 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
         startFrom(RULES.weapons, copy),
         field("Melee or ranged", menu("weapon-ranged", shape, "ranged", [["", "Melee"], ["yes", "Ranged"]], () => { weapon.ranged = shape.ranged === "yes"; })),
         field("Damage", text("weapon-damage", weapon, "damage", { maxlength: 20 }), "Dice such as 1d8 or 2d6, without modifiers."),
-        field("Damage type", menu("weapon-kind", weapon, "kind", DAMAGE_TYPES.map((name) => [name.toLowerCase(), name]))),
+        field("Damage type", menu("weapon-kind", weapon, "kind", DAMAGE_TYPES)),
         field("Extra damage", text("weapon-extra", weapon, "extra", { maxlength: 60 }), "Optional, such as 1d6 fire. It is shown next to the damage."),
         field("Magic bonus", number("weapon-bonus", weapon.bonus, -20, 20, (value) => { weapon.bonus = value; }), "Added to hit and to damage."),
         field("Ability", menu("weapon-ability", weapon, "ability", [["", "Normal rules (Strength or Dexterity)"], ...Object.entries(RULES.abilities)])),
@@ -231,42 +193,13 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
           tick("armor-trained", armor, "trained", "Always trained, whatever my class says")));
     }
 
-    // One row per change: which number, what happens to it, and by how much.
-    function effectFields(entry) {
-      const pools = new Set(window.ACTIONS.actionsFor(character, sheet)
-        .filter((action) => action.uses && !action.uses.key.startsWith("custom:")).map((action) => action.uses.pool));
-      // Keep a saved choice in the menu, even if this character doesn't have those uses now.
-      for (const { target } of entry.effects) if (target.startsWith("uses:")) pools.add(target.slice(5));
-      const targets = { "": [["", "Choose what to change"]], ...CUSTOM.targets([...pools]) };
-
-      const rows = entry.effects.map((effect, index) => {
-        const named = (label) => ({ "aria-label": label + " of change " + (index + 1) });
-        const options = CUSTOM.findTarget(effect.target)?.[2] || ["add", "set", "least"];
-        return el("li", {},
-          menu("effect-target-" + index, effect, "target", targets, () => {
-            const allowed = CUSTOM.findTarget(effect.target)?.[2] || ["add"];
-            if (!allowed.includes(effect.how)) effect.how = "add";
-            draw();
-          }, named("Number")),
-          menu("effect-how-" + index, effect, "how", options.map((how) => [how, CUSTOM.HOW[how]]), () => draw(), named("Kind")),
-          CUSTOM.needsAmount(effect.how) && text("effect-amount-" + index, effect, "amount", { maxlength: 60, placeholder: "Amount", ...named("Amount") }),
-          removeButton("change", entry.effects, index, "add-effect"));
-      });
-      return [
-        el("ul", { class: "items changes" }, rows),
-        button("Add a change", () => {
-          entry.effects.push({ target: "", how: "add", amount: "" });
-          draw("effect-target-" + (entry.effects.length - 1));
-        }, { id: "add-effect" }),
-        el("p", { class: "hint" }, "An amount is a number such as 2 or -1. It can also be worked out for you: use level, proficiency, speed or an ability such as dex (its modifier), as in “13 + dex”, “2 * level” or “level / 2”. Results are rounded down."),
-        el("p", { class: "hint" }, "“At least” only counts when your own number is lower, like a belt that makes your Strength 21."),
-      ];
-    }
+    // The limited uses that a change can give more or fewer of.
+    const poolNames = () => window.ACTIONS.currenciesOf(character, sheet).filter((entry) => entry.tunable).map((entry) => entry.pool);
 
     function usesFields(entry) {
       return el("div", { class: "fields" },
         field("Number of uses", text("uses-count", entry.uses, "count", { maxlength: 60 }), "Leave empty for none. Also takes words, such as proficiency."),
-        field("They come back", menu("uses-back", entry.uses, "back", Object.entries(CUSTOM.RECHARGE).map(([key, { label }]) => [key, label]))));
+        field("They come back", menu("uses-back", entry.uses, "back", RECHARGE)));
     }
 
     function actionFields(entry) {
@@ -279,20 +212,13 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
             wide(field("What it does", text("action-text-" + index, action, "text", { rows: 3 })))),
           el("div", { class: "actions" },
             tick("action-spends-" + index, action, "spends", "Spends a limited use"),
-            removeButton("action", entry.actions, index, "add-action")))),
+            removeButton("action " + (index + 1), entry.actions, index, "add-action", draw)))),
         button("Add an action", () => {
           entry.actions.push({ type: "bonus", name: "", text: "", spends: true });
           draw("action-type-" + (entry.actions.length - 1));
         }, { id: "add-action", class: "add-action" }),
         el("p", { class: "hint" }, "Shows up in the Actions tab under Actions, Bonus actions, Reactions or Other."),
       ];
-    }
-
-    function removeButton(what, list, index, focusId) {
-      return button("×", () => {
-        list.splice(index, 1);
-        draw(focusId);
-      }, { class: "remove", title: "Remove", "aria-label": "Remove " + what + " " + (index + 1) });
     }
 
     // ---------- Checking and saving the form ----------
@@ -307,19 +233,14 @@ window.CUSTOMIZE_TAB = function ({ el, fill, field, number, button, card, useBut
         if (entry.weapon.range && !/^\d+(\/\d+)?$/.test(entry.weapon.range)) return ["Write the range as 60 or as 20/60.", "weapon-range"];
         if (entry.weapon.save && !CUSTOM.isFormula(entry.weapon.saveDC)) return ["Write the save DC as a number, or like 8 + proficiency + str.", "weapon-save-dc"];
       }
-      for (const [index, effect] of entry.effects.entries()) {
-        if (!effect.target) return ["Choose what to change, or remove that row.", "effect-target-" + index];
-        if (CUSTOM.needsAmount(effect.how) && !CUSTOM.isFormula(effect.amount)) {
-          return ["“" + effect.amount + "” isn't an amount I can work out. Try a number, or something like 13 + dex.", "effect-amount-" + index];
-        }
-      }
+      const problem = effectProblem(entry.effects);
+      if (problem) return problem;
       if (entry.uses.count && !CUSTOM.isFormula(entry.uses.count)) {
         return ["“" + entry.uses.count + "” isn't a number of uses I can work out. Try 2 or proficiency.", "uses-count"];
       }
     }
 
     function saveEntry(entry) {
-      const tidy = (object, ...keys) => { for (const key of keys) object[key] = object[key].trim(); };
       tidy(entry, "name", "text");
       tidy(entry.weapon, "damage", "versatile", "extra", "range", "saveDC");
       for (const key of ["damage", "versatile"]) entry.weapon[key] = entry.weapon[key].toLowerCase();

@@ -25,9 +25,9 @@
     health.diceUsed += rolls.length;
 
     const actions = window.ACTIONS.actionsFor(saved, sheet);
-    const back = new Set(window.CUSTOM.rest(saved, "short"));
+    const back = new Set([...window.CUSTOM.rest(saved, "short"), ...window.SUBCLASS.rest(saved, "short")]);
     for (const { uses } of actions) {
-      // Customizations are done above. Actions that share their uses count once.
+      // Homemade things are done above. Actions that share their uses count once.
       if (!uses || !uses.short || !used[uses.key] || uses.key.startsWith("custom:") || back.has(uses.pool)) continue;
       used[uses.key] = uses.short === "all" ? 0 : Math.max(0, Math.min(uses.count, used[uses.key]) - uses.short);
       back.add(uses.pool);
@@ -56,6 +56,7 @@
     const { exhaustion } = saved.health;
     saved.health = { lost: 0, temp: 0, diceUsed: 0, exhaustion: Math.max(0, exhaustion - 1) };
     window.CUSTOM.rest(saved, "long");
+    window.SUBCLASS.rest(saved, "long");
     // Everything built in returns, spell slots included.
     for (const key of Object.keys(saved.used)) if (!key.startsWith("custom:")) delete saved.used[key];
 
@@ -74,7 +75,7 @@
     // as { character: id, message }. It is kept here, so that redrawing doesn't lose it.
     let state = null;
 
-    return function restPanel(character, sheet, { save, change, redraw }) {
+    return function restPanel(character, sheet, { save, saveUses, change, redraw }) {
       const { health } = character;
       const current = currentHitPoints(character, sheet);
       const dice = diceLeft(character, sheet);
@@ -91,11 +92,11 @@
         const exhaustion = el("select", { id: "exhaustion", onchange: () => change((saved) => { saved.health.exhaustion = Number(exhaustion.value); }) },
           Array.from({ length: 7 }, (_, level) => el("option", { value: level }, level === 0 ? "None" : level === 6 ? "6 (dead)" : "Level " + level)));
         exhaustion.value = health.exhaustion;
-        const box = (id, value, max, write) => number(id, value, 0, max, (typed) => save((saved) => write(saved.health, typed)));
+        const box = (id, value, max, write, store = save) => number(id, value, 0, max, (typed) => store((saved) => write(saved.health, typed)));
         return el("div", { class: "fields vitals" },
           field("Current Hit Points", box("hp-now", current, sheet.hitPoints, (saved, typed) => { saved.lost = sheet.hitPoints - typed; })),
           field("Temporary Hit Points", box("hp-temp", health.temp, 999, (saved, typed) => { saved.temp = typed; })),
-          field("Hit Dice left (d" + sheet.hitDie.sides + ")", box("dice-left", dice, sheet.hitDie.count, (saved, typed) => { saved.diceUsed = sheet.hitDie.count - typed; })),
+          field("Hit Dice left (d" + sheet.hitDie.sides + ")", box("dice-left", dice, sheet.hitDie.count, (saved, typed) => { saved.diceUsed = sheet.hitDie.count - typed; }, saveUses)),
           field("Exhaustion", exhaustion));
       }
 

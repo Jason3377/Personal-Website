@@ -57,7 +57,7 @@
 
   function plainPool(c, name) {
     const job = window.RULES.classes[c.class];
-    const subclass = Object.entries(job.subclasses).find(([entry]) => entry.toLowerCase() === c.subclass)?.[1];
+    const subclass = job.subclasses[c.subclass];
     const resource = [...job.resources, ...(subclass?.resources || [])].find((entry) => entry.name === name);
     if (!resource) {
       const { count, back } = POOLS[name];
@@ -269,8 +269,8 @@
 
   // ---------- Putting the list together ----------
 
-  // Every action this character has, with all numbers filled in.
-  function actionsFor(character, sheet) {
+  // Every built-in action this character has, with all numbers filled in, and "c".
+  function builtInActions(character, sheet) {
     // Some features carry a note in their name, such as "Action Surge (one use)".
     const plain = (name) => name.replace(/ \(.*/, "");
     const names = sheet.classFeatures.flatMap((entry) => entry.names);
@@ -278,7 +278,7 @@
     const c = {
       ...sheet, features,
       class: character.class,
-      subclass: character.subclass.trim().toLowerCase(),
+      subclass: window.SUBCLASS.builtIn(character),
       level: character.level,
       inventory: character.inventory,
     };
@@ -300,8 +300,54 @@
         uses: entry.uses && { pool: entry.uses, key: entry.uses, ...findPool(c, entry.uses) },
       };
     });
-    return [...window.CUSTOM.actionsFor(character, sheet.values), ...listed];
+    return { listed, c };
   }
 
-  window.ACTIONS = { actionsFor };
+  // Every action, homemade ones first.
+  function actionsFor(character, sheet) {
+    const { listed } = builtInActions(character, sheet);
+    return [
+      ...window.CUSTOM.actionsFor(character, sheet.values),
+      ...window.SUBCLASS.actionsFor(character, sheet, currenciesOf(character, sheet)),
+      ...listed,
+    ];
+  }
+
+  // ---------- Currencies ----------
+
+  // Everything the character has a number of and can spend: class resources such as Focus
+  // Points, limited uses, homemade dice and points, spell slots and Hit Dice. Each one is
+  // { pool, key, count, back, short }, the same as the "uses" of an action, plus
+  //   die      the sides of one, if they are dice
+  //   tunable  true if a customization can change how many there are, with "uses:" + pool
+  function currenciesOf(character, sheet) {
+    const { listed, c } = builtInActions(character, sheet);
+    const job = window.RULES.classes[c.class];
+    const resources = [...job.resources, ...(c.level >= 3 && job.subclasses[c.subclass]?.resources || [])]
+      .filter((resource) => c.level >= (resource.from || 1))
+      .map(({ name }) => ({ pool: name, key: name, ...findPool(c, name) }));
+    const found = [
+      ...resources.map((entry) => ({ ...entry, tunable: true })),
+      ...listed.filter((action) => action.uses).map((action) => ({ ...action.uses, tunable: true })),
+      ...window.SUBCLASS.poolsOf(character, sheet).filter((entry) => entry.key).map((entry) => ({ ...entry, tunable: true })),
+      ...window.CUSTOM.active(character).map((entry) => window.CUSTOM.usesOf(entry, sheet.values)).filter(Boolean),
+      ...sheet.spellSlots.map(({ level, count, pact }) => {
+        const name = pact ? "Pact Magic slots" : "Level " + level + " spell slots";
+        return { pool: name, key: name, count, back: pact ? ANY : LONG };
+      }),
+      { pool: "Hit Dice", key: HIT_DICE, count: sheet.hitDie.count, die: sheet.hitDie.sides, back: LONG },
+    ];
+    // Several actions can share a pool, so only keep the first of each.
+    return found.filter((entry, index) => entry.count > 0 && found.findIndex((other) => other.key === entry.key) === index);
+  }
+
+  // Hit Dice are saved with the Hit Points, and everything else in character.used.
+  const HIT_DICE = "hit-dice";
+  const spentOf = (character, { key, count }) => Math.min(count, (key === HIT_DICE ? character.health.diceUsed : character.used[key]) || 0);
+  function setSpent(saved, { key }, spent) {
+    if (key === HIT_DICE) saved.health.diceUsed = spent;
+    else saved.used[key] = spent;
+  }
+
+  window.ACTIONS = { actionsFor, currenciesOf, spentOf, setSpent };
 })();

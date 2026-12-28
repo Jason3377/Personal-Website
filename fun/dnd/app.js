@@ -4,9 +4,10 @@
 (function () {
   const RULES = window.RULES;
   const { blank, calculate, score, bonusFor, backgroundBonuses, expertiseCount, findArmor, findWeapon, findMagicItem, withoutBrackets, belongings, armorOf, setWorn, totalGold, signed, modifier } = window.CHARACTER;
-  const { actionsFor } = window.ACTIONS;
+  const { actionsFor, spentOf, setSpent } = window.ACTIONS;
   const { spellsFor, castingFor, suggestions } = window.SPELLS;
   const CUSTOM = window.CUSTOM;
+  const SUBCLASS = window.SUBCLASS;
   const MARKDOWN = window.MARKDOWN;
   const BUTTONS = window.BUTTONS;
   const ICONS = window.ICONS;
@@ -26,6 +27,7 @@
         notes: readNotes(entry.notes),
         health: { ...blank().health, ...entry.health },
         custom: (entry.custom || []).map(CUSTOM.complete),
+        subclasses: (entry.subclasses || []).map(SUBCLASS.complete),
       }))
         .filter((entry) => RULES.classes[entry.class]);
     } catch {
@@ -106,6 +108,10 @@
     return node;
   }
 
+  // Form controls for homemade things, shared by the builder and the Customization tab.
+  const forms = window.FORMS({ el, button });
+  const subclassForm = window.SUBCLASS_FORM({ el, field, number, button, card, forms });
+
   // A list to pick from. "apply" runs after the draft changed, then the builder is redrawn.
   function select(key, options, placeholder, apply) {
     const node = el("select", { id: key },
@@ -122,12 +128,13 @@
 
   // ---------- Builder ----------
 
-  const isOther = { species: false, background: false }; // "Other" picked, name may still be empty
+  const isOther = { species: false, background: false, subclass: false }; // "Other" picked, name may still be empty
 
   function openBuilder(character) {
     draft = structuredClone(character);
     isOther.species = !draft.species && draft.customSpecies !== "";
     isOther.background = !draft.background && draft.customBackground !== "";
+    isOther.subclass = draft.subclass.trim() !== "" && !draft.subclassId && !SUBCLASS.builtIn(draft);
     drawBuilder();
   }
 
@@ -166,8 +173,9 @@
     return node;
   }
 
-  function drawBuilder() {
-    const focused = document.activeElement?.id;
+  // Draws the builder, and puts the cursor where it was or on the part with this id.
+  function drawBuilder(focusId) {
+    const focused = focusId || document.activeElement?.id;
     const scroll = window.scrollY;
     app.replaceChildren(
       el("form", { novalidate: true, onsubmit: save },
@@ -175,6 +183,7 @@
           el("h1", {}, draft.id ? "Edit character" : "New character"),
           el("p", {}, "Rules: 2024 Dungeons & Dragons. Fill in the first two categories and add the rest whenever you like. Notes have their own tab once the character is saved.")),
         card("Basics", "main", basics()),
+        homemadeSubclass(),
         card("Origin", "origin", origin()),
         card("Ability scores", "abilities", abilityScores()),
         card("Skills", "skills", skillPicker()),
@@ -198,17 +207,64 @@
       field("Name", input("name", { maxlength: 60 })),
       field("Class", select("class", Object.keys(RULES.classes), "Choose", () => {
         draft.order = "";
-        draft.subclass = "";
+        chooseSubclass("");
         if (draft.class && untouched) suggestScores();
       })),
       field("Level", select("level", Array.from({ length: 20 }, (_, index) => index + 1))),
-      job && draft.level >= 3 && field("Subclass", input("subclass", { list: "subclasses", maxlength: 60 }),
-        "Pick one from the list, or type any other."),
-      job && el("datalist", { id: "subclasses" }, Object.keys(job.subclasses).map((name) => el("option", { value: name }))),
+      job && draft.level >= SUBCLASS.FIRST_LEVEL && field("Subclass", subclassSelect(job), SUBCLASS.chosen(draft) && "You can change it below, under Custom subclass."),
+      job && draft.level >= SUBCLASS.FIRST_LEVEL && isOther.subclass && field("Subclass name", input("subclass", { maxlength: 60 }),
+        "Only the name. To add what it does, create a custom subclass instead."),
       order && field(order.label, select("order", Object.keys(order.options), "Choose")),
       field("Alignment", select("alignment", RULES.alignments, "Choose")),
       override("hitPoints", "Hit Point maximum"),
       override("armorClass", "Armor Class"));
+  }
+
+  // ---------- Subclass ----------
+
+  // The menu holds "own:" and an id for a homemade subclass, or the name of a built-in one.
+  const NEW_SUBCLASS = "new";
+  const OWN = "own:";
+
+  function chooseSubclass(value) {
+    isOther.subclass = value === OTHER;
+    draft.subclassId = "";
+    draft.subclass = "";
+    if (value === NEW_SUBCLASS) {
+      const subclass = SUBCLASS.blank(draft.class);
+      draft.subclasses.push(subclass);
+      draft.subclassId = subclass.id;
+    } else if (value.startsWith(OWN)) draft.subclassId = value.slice(OWN.length);
+    else if (value !== OTHER) draft.subclass = value;
+  }
+
+  function subclassSelect(job) {
+    const own = draft.subclasses.filter((entry) => entry.class === draft.class);
+    const node = el("select", { id: "subclass-choice" },
+      el("option", { value: "" }, "Choose"),
+      el("optgroup", { label: "Homemade" },
+        own.map((entry) => el("option", { value: OWN + entry.id }, entry.name || "Custom subclass without a title")),
+        el("option", { value: NEW_SUBCLASS }, "Create a custom subclass")),
+      el("optgroup", { label: draft.class }, names(job.subclasses)),
+      el("option", { value: OTHER }, "Other (type it in)"));
+    node.value = isOther.subclass ? OTHER : draft.subclassId ? OWN + draft.subclassId : SUBCLASS.builtIn(draft) || "";
+    node.addEventListener("change", () => {
+      const isNew = node.value === NEW_SUBCLASS;
+      chooseSubclass(node.value);
+      drawBuilder(isNew ? "subclass-name" : undefined);
+      if (isNew) document.getElementById("subclass-name").scrollIntoView({ block: "center" });
+    });
+    return node;
+  }
+
+  // The form for the homemade subclass, if one is chosen.
+  function homemadeSubclass() {
+    const subclass = SUBCLASS.chosen(draft);
+    return subclass ? subclassForm.card(draft, subclass, drawBuilder, () => {
+      draft.subclasses = draft.subclasses.filter((entry) => entry !== subclass);
+      chooseSubclass("");
+      drawBuilder("subclass-choice");
+    }) : null;
   }
 
   function origin() {
@@ -425,15 +481,21 @@
       draft[key] = value >= 1 ? String(Math.min(999, Math.round(value))) : "";
     }
     draft.inventory = draft.inventory.filter((item) => item.name.trim());
+    const subclass = SUBCLASS.chosen(draft);
+    if (subclass) {
+      const wrong = subclassForm.findProblem(subclass);
+      if (wrong) return complain(...wrong);
+      draft.subclass = subclass.name;
+    }
 
     const characters = load();
     const id = draft.id || Date.now().toString(36);
     const position = characters.findIndex((entry) => entry.id === id);
-    // Notes, Hit Points, uses, customizations and the backstory are edited on the sheet, so keep the newest
+    // Notes, Hit Points, uses, choices, customizations and the backstory are edited on the sheet, so keep the newest
     // ones. Putting on armor here may have taken off a homemade one, so keep that.
     const newest = characters[position] || draft;
     const custom = newest.custom.map((entry) => ({ ...entry, worn: draft.custom.find((other) => other.id === entry.id)?.worn ?? entry.worn }));
-    const saved = { ...draft, id, notes: newest.notes, health: newest.health, used: newest.used, backstory: newest.backstory, custom };
+    const saved = { ...draft, id, notes: newest.notes, health: newest.health, used: newest.used, picks: newest.picks, backstory: newest.backstory, custom };
     if (position >= 0) characters[position] = saved;
     else characters.push(saved);
     if (!store(characters)) return complain("Your browser didn't allow saving. Private windows and blocked cookies can cause this.");
@@ -450,8 +512,9 @@
     actions: ["Actions", actionsTab],
     inventory: ["Inventory", inventoryTab],
     spells: ["Spells", spellsTab],
+    features: ["Feats & subclass", window.FEATURES_TAB({ el, useButtons, rulesText })],
     notes: ["Notes", notesTab],
-    customize: ["Customization", window.CUSTOMIZE_TAB({ el, fill, field, number, button, card, useButtons, attackNumbers })],
+    customize: ["Customization", window.CUSTOMIZE_TAB({ el, fill, field, number, button, card, useButtons, attackNumbers, forms })],
   };
 
   const restPanel = window.REST_PANEL({ el, field, number, button });
@@ -520,6 +583,13 @@
       redraw();
     }
 
+    // Saves how many uses are spent. Only the other tabs that show them are drawn again,
+    // so that nothing closes in the tab you are looking at.
+    function saveUses(update) {
+      save(update);
+      for (const name of ["actions", "features"]) fill(panels[names.indexOf(name)], content(name));
+    }
+
     function redraw() {
       sheet = calculate(character);
       const focused = document.activeElement?.id;
@@ -532,7 +602,7 @@
     }
 
     const names = Object.keys(TABS);
-    const tools = { save, change, redraw };
+    const tools = { save, saveUses, change, redraw };
     const content = (name) => TABS[name][1](character, sheet, tools);
     const { bar, panels } = makeTabs({
       prefix: "", label: "Character sheet", className: "plank tabs", panelClass: "page", open: openTab,
@@ -585,10 +655,11 @@
           ["Tools", sheet.training.tools],
           ["Languages", dash(character.languages.trim())],
           ["Size", dash(sheet.size)],
+          ...Object.entries(sheet.defenses).filter(([, types]) => types.length).map(([how, types]) => [CUSTOM.HOW[how], types.join(", ")]),
         ]),
         el("h2", {}, character.class + " features"),
         el("ol", { class: "levels" }, sheet.classFeatures.map((entry) =>
-          el("li", {}, el("span", { class: "hint" }, "Level " + entry.level), el("span", {}, entry.names.join(", "))))),
+          el("li", {}, el("span", { class: "hint" }, "Level " + entry.level), el("span", {}, [...entry.names, ...entry.homemade].join(", "))))),
         order && character.order && el("p", {}, order.label + ": " + character.order)),
       el("div", {},
         el("h2", {}, sheet.species + " traits"),
@@ -691,6 +762,16 @@
   function actionList(actions, character, change) {
     if (!actions.length) return el("p", { class: "hint" }, "Nothing here at this level.");
     const shown = new Set(); // pools that already have their buttons in this list
+
+    // What an ability of a homemade subclass costs, with a button to pay for it.
+    const cost = ({ id, name, uses, cost }) => {
+      if (!cost?.amount) return null;
+      const price = cost.amount + " × " + cost.name;
+      if (!cost.known) return el("p", { class: "hint" }, "Costs " + price + ". Your character doesn't have any of those yet, so keep count of them yourself.");
+      const left = uses.count - spentOf(character, uses);
+      return el("div", { class: "cost" }, button("Spend " + price, () => change((saved) => setSpent(saved, uses, spentOf(saved, uses) + cost.amount)),
+        { id: "spend-" + id, disabled: left < cost.amount, "aria-label": "Spend " + price + " on " + name }), el("span", { class: "hint" }, left + " left"));
+    };
     const uses = (action) => {
       if (!action.uses) return null;
       const { pool, key } = action.uses;
@@ -701,21 +782,28 @@
     return el("ul", { class: "rows grid" }, actions.map((action) => el("li", {},
       el("h2", {}, action.name, action.badge && el("span", { class: "bonus" }, action.badge)),
       uses(action),
+      cost(action),
       action.markdown ? MARKDOWN.render(action.text) : el("p", {}, action.text))));
   }
 
   // One round button per use. Second Wind and Tactical Mind share a pool, so they
   // show the same buttons in their own subtabs.
   function usageButtons({ name, uses }, character, change) {
-    const { pool, key, count, back } = uses;
-    const used = Math.min(count, character.used[key] || 0);
+    const { pool, count, back } = uses;
     return el("div", { class: "uses" },
-      useButtons("use-" + name.replaceAll(" ", "-"), pool, count, used, (nowUsed) => change((saved) => { saved.used[key] = nowUsed; })),
+      useButtons("use-" + name.replaceAll(" ", "-"), pool, count, spentOf(character, uses), (nowUsed) => change((saved) => setSpent(saved, uses, nowUsed))),
       el("p", { class: "hint" }, (pool === name ? "" : pool + ". ") + back));
   }
 
   // The row of round buttons itself. "onuse" gets how many are used after a click.
+  // Large pools, such as 40 points, get a box for what is left instead.
   function useButtons(id, pool, count, used, onuse) {
+    if (count > 20) {
+      const left = { value: count - used };
+      const box = number(id + "-left", left.value, 0, count, (value) => { left.value = value; });
+      box.addEventListener("change", () => onuse(count - left.value));
+      return el("div", { class: "pool-left" }, el("label", { for: box.id }, pool + " left"), box, "of " + count);
+    }
     return el("div", { role: "group", "aria-label": pool + ", " + (count - used) + " of " + count + " left" },
       Array.from({ length: count }, (_, index) => {
         const node = BUTTONS.usage(pool + ", use " + (index + 1) + " of " + count, index < used, (nowFilled) =>
@@ -861,7 +949,7 @@
   const levelName = (level) => (level === 0 ? "Cantrips" : level === "other" ? "Not in the library" : "Level " + level);
   let openLevels = []; // the spell levels chosen in the menu, none means all
 
-  function spellsTab(character, sheet, { save }) {
+  function spellsTab(character, sheet, { saveUses }) {
     const spells = spellsFor(character, sheet);
     const slots = sheet.spellSlots;
     if (!slots.length && !spells.length) {
@@ -869,7 +957,7 @@
     }
     return [
       castingNumbers(character, sheet),
-      slots.length > 0 && [el("h2", { class: "group" }, "Spell slots"), spellSlots(character, sheet, save)],
+      slots.length > 0 && [el("h2", { class: "group" }, "Spell slots"), spellSlots(character, sheet, saveUses)],
       spells.length
         ? spellLevels(spells)
         : el("p", { class: "hint" }, "No spells written down yet. Use Edit to add them."),

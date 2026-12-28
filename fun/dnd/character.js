@@ -3,6 +3,7 @@
 (function () {
   const RULES = window.RULES;
   const CUSTOM = window.CUSTOM;
+  const SUBCLASS = window.SUBCLASS;
   const ABILITIES = Object.keys(RULES.abilities);
 
   function blank() {
@@ -12,6 +13,9 @@
       class: "",
       level: 1,
       subclass: "",
+      subclassId: "", // the homemade subclass in use, empty for any other
+      subclasses: [], // homemade subclasses, explained in subclass.js
+      picks: {}, // what was chosen from the lists of a homemade subclass
       order: "",
       alignment: "",
       species: "",
@@ -126,6 +130,14 @@
       (character.species === "Human" && character.speciesChoice === feat);
   }
 
+  // The damage types a species resists all the time.
+  function speciesResistance({ species, speciesChoice }) {
+    if (species === "Dwarf") return ["Poison"];
+    if (species === "Dragonborn") return [speciesChoice.match(/\((\w+)\)/)?.[1]].filter(Boolean);
+    if (species === "Tiefling") return [{ Abyssal: "Poison", Chthonic: "Necrotic", Infernal: "Fire" }[speciesChoice]].filter(Boolean);
+    return [];
+  }
+
   // What a feat does. "Magic Initiate (Cleric)" is stored without the brackets.
   function featText(name) {
     const feat = RULES.feats[withoutBrackets(name)];
@@ -146,7 +158,7 @@
     const background = RULES.backgrounds[character.background];
     const order = RULES.orders[character.class]?.options[character.order] || {};
     const isClass = (name, from) => character.class === name && level >= from;
-    const subclassName = Object.keys(job.subclasses).find((name) => name.toLowerCase() === character.subclass.trim().toLowerCase());
+    const subclassName = SUBCLASS.builtIn(character);
     const draconic = isClass("Sorcerer", 3) && subclassName === "Draconic Sorcery";
 
     // Customizations change a number with tune("name", number). Their formulas read
@@ -159,7 +171,7 @@
       ...["attacks", "saves", "checks", "spellAttack"].map((target) => ({ target, how: "add", amount: String(-2 * tired) })),
       { target: "speed", how: "add", amount: String(-5 * tired) },
     ] : [];
-    const { tune, rollWith, grants } = CUSTOM.tuner(character, values, exhaustion);
+    const { tune, rollWith, grants } = CUSTOM.tuner(character, values, [...SUBCLASS.effectsOf(character), ...exhaustion]);
 
     const proficiency = tune("proficiency", values.proficiency);
     const scores = {};
@@ -339,15 +351,25 @@
     // Everyone can get slots from a customization, also classes that don't cast spells.
     for (let at = 1; at <= 9; at++) spellSlots.push({ level: at, count: tune("slot:" + at, plainSlots[at - 1] || 0) });
 
-    // Features and traits
+    // Damage types that hurt less or more, as { resistance: ["Fire"], ... }
+    const defenses = { resistance: speciesResistance(character), immunity: [], vulnerability: [] };
+    for (const how of Object.keys(defenses)) {
+      const found = ["All", ...CUSTOM.DAMAGE_TYPES].filter((type) => defenses[how].includes(type) || grants("defense:" + type, how));
+      defenses[how] = found.includes("All") ? ["All damage"] : found;
+    }
+
+    // Features and traits. "homemade" are the names from a homemade subclass. They are kept
+    // apart, because a name such as "Rage" would otherwise bring the built-in action with it.
     const classFeatures = [];
+    const homemade = SUBCLASS.chosen(character);
     for (let at = 1; at <= level; at++) {
       const names = [...(job.features[at] || [])];
-      if (job.subclassLevels.includes(at)) {
+      const own = SUBCLASS.namesAt(character, at);
+      if (job.subclassLevels.includes(at) && !homemade) {
         if (subclassName) names.push(...job.subclasses[subclassName].features[at]);
         else names.push((character.subclass.trim() || "Subclass") + " feature");
       }
-      if (names.length) classFeatures.push({ level: at, names });
+      if (names.length || own.length) classFeatures.push({ level: at, names, homemade: own });
     }
     const traits = Object.entries(species?.traits || {}).map(([name, text]) => ({ name, text }));
     if (species?.choice && character.speciesChoice) {
@@ -355,6 +377,10 @@
       traits.unshift({ name: species.choice.label + ": " + character.speciesChoice, text });
     }
     const feat = background && { name: background.feat, text: featText(background.feat) };
+    const feats = [
+      feat && { ...feat, from: character.background },
+      species?.choice?.feat && character.speciesChoice && { name: character.speciesChoice, text: featText(character.speciesChoice), from: character.species },
+    ].filter(Boolean);
 
     const typed = (value, automatic) => (value === "" ? automatic : Number(value));
     const perception = skills.find((skill) => skill.name === "Perception");
@@ -392,6 +418,8 @@
       classFeatures,
       traits,
       feat,
+      feats, // the same, plus the one a Human chooses
+      defenses,
       training: {
         armor: ["light", "medium", "heavy", "shield"].filter((type) => trained.includes(type))
           .map((type) => (type === "shield" ? "Shields" : type[0].toUpperCase() + type.slice(1))).join(", ") || "None",

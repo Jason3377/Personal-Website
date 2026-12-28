@@ -66,8 +66,7 @@
 
   // Returns a list of [spell name, where it comes from].
   function givenSpells(character) {
-    const subclass = Object.keys(FROM_SUBCLASS).find((name) =>
-      name.toLowerCase() === character.subclass.trim().toLowerCase() && RULES.classes[character.class].subclasses[name]);
+    const subclass = window.SUBCLASS.builtIn(character);
     const sources = [
       [FROM_CLASS[character.class], character.class],
       [FROM_SUBCLASS[subclass], subclass],

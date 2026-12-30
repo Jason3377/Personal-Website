@@ -29,6 +29,13 @@ window.SITE = {
         //   description: "One sentence about it.",
         //   date: "2026",
         // },
+        {
+          folder: "pvk-am",
+          emoji: "🪐",
+          title: "PVK Classical Mechanics",
+          description: "Exam Prep Course script.",
+          date: "2026",
+        },
       ],
     },
     {

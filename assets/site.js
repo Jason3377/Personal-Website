@@ -57,6 +57,12 @@
     );
   }
 
+  // The pastel background in the section's colour, with the sun in the corner
+  function buildSky() {
+    document.body.classList.add(colour(section));
+    document.body.prepend(el("div", { class: "sky", "aria-hidden": "true" }));
+  }
+
   // The button from the home page as a sun in the corner, with one sphere per page
   function buildSection() {
     if (!section) {
@@ -64,8 +70,10 @@
       return;
     }
     document.title = section.title + " – " + site.name;
-    document.body.classList.add(colour(section));
-    document.body.prepend(el("div", { class: "sky", "aria-hidden": "true" })); // sun and glow
+    buildSky();
+
+    // Coming back from one of its pages, the sun is already in the corner
+    if (document.referrer.startsWith(page(section.folder + "/"))) document.body.classList.add("still");
 
     const spheres = section.items.map((item) =>
       el("li", {},
@@ -86,14 +94,19 @@
     );
   }
 
-  function buildBackLink() {
+  // A single page: the link back, and the pastel background if the page asks for it
+  function buildPage() {
     if (!section) return;
+    if (document.body.classList.contains("pastel")) {
+      buildSky();
+      document.body.classList.add("still");
+    }
     main.prepend(el("a", { class: "back " + colour(section), href: page(section.folder + "/") }, "Back to " + section.title));
   }
 
   // The home page has no menu, because its two buttons do that job.
   if (document.body.dataset.type !== "home") buildHeader();
 
-  const builders = { home: buildHome, section: buildSection, page: buildBackLink };
+  const builders = { home: buildHome, section: buildSection, page: buildPage };
   builders[document.body.dataset.type]();
 })();

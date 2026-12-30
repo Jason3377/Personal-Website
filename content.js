@@ -36,6 +36,18 @@ window.SITE = {
           description: "Exam Prep Course script.",
           date: "2026",
         },
+        {
+          folder: "ta-complex-analysis",
+          emoji: "🌀",
+          title: "TA Complex Analysis",
+          description: "Teaching assistant material.",
+        },
+        {
+          folder: "ta-linear-algebra",
+          emoji: "📐",
+          title: "TA Linear Algebra",
+          description: "Teaching assistant material.",
+        },
       ],
     },
     {

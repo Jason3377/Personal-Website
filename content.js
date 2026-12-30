@@ -1,5 +1,5 @@
 // This file is the table of contents of the website.
-// The home page, the menu and the section pages are all built from it.
+// The home page and the section pages are built from it.
 //
 // "folder" must match the name of the real folder exactly.
 // Mind the commas: every { ... } block ends with one.

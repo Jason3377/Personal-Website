@@ -11,7 +11,7 @@ serious/                Yes 🤓: work, study, serious stuffs
 fun/                    No 😎: play, travel, fun stuffs
 miscellaneous/          Only forwards the old address of the D&D page
 _template/new-page/     Blank page to copy
-assets/                 Design (colours, fonts) and the code behind the menu
+assets/                 Design (colours, fonts) and the code that builds the pages
 ```
 
 Each page gets its own folder inside a section, together with its pictures:
@@ -40,5 +40,5 @@ serious/
 - This repository and the website are public. Never put passwords or private files in it.
 - The server has a 200 MB limit, so shrink large pictures and put videos elsewhere.
 - If a change doesn't show up, reload with Cmd + Shift + R.
-- Phones can keep old copies of files for a while. The `?v=3` after `content.js`, `site.js` and `style.css` in each page makes them fetch new ones. After a big change to one of these files, raise the number in every page (in VS Code: **Edit > Replace in Files**, `?v=3` to `?v=4`).
+- Phones can keep old copies of files for a while. The `?v=4` after `content.js`, `site.js` and `style.css` in each page makes them fetch new ones. After a big change to one of these files, raise the number in every page (in VS Code: **Edit > Replace in Files**, `?v=4` to `?v=5`).
 - To preview on your computer, double-click `index.html`.

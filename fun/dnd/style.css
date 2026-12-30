@@ -34,8 +34,6 @@ body {
   font: 400 1.0625rem/1.5 "Exo 2", system-ui, sans-serif;
 }
 a:focus-visible { outline-color: var(--accent); }
-.site-name { font-weight: 600; }
-.site-header [aria-current] { text-decoration-color: var(--accent); }
 .back { background: var(--slate); color: var(--accent); border-radius: 6px 6px 0 0; font-weight: 500; }
 
 .page { background: var(--paper); border: 1px solid var(--slate); border-radius: 0 0 6px 6px; padding: clamp(1.1rem, 4vw, 2rem); overflow-wrap: anywhere; }

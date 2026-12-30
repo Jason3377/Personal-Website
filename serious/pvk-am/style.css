@@ -1,15 +1,17 @@
 /* Styles for the PVK page only. Colours come from assets/style.css. */
 
-.subtitle { margin-top: -1.5rem; font-size: 1.25rem; opacity: 0.75; }
+h1 { margin-bottom: 0.75rem; }
+.subtitle { margin-top: 0; font-size: 1.25rem; opacity: 0.75; }
 
 /* The big link to the script */
 .script-link {
   display: inline-block;
   margin-block: 1rem;
   padding: 1.1rem 2rem;
-  background: var(--yes);
+  background: var(--ink);
+  color: white;
   border-radius: var(--radius);
-  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--yes) 60%, transparent);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--ink) 30%, transparent);
   text-decoration: none;
   transition: transform 0.2s ease-out;
 }
@@ -32,8 +34,8 @@
 .placeholder {
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--yes) 15%, white);
-  border: 2px dashed var(--yes);
+  background: color-mix(in srgb, white 55%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
 }
 @media (max-width: 40rem) {
   .preview { grid-template-columns: repeat(2, 1fr); }

@@ -40,5 +40,5 @@ serious/
 - This repository and the website are public. Never put passwords or private files in it.
 - The server has a 200 MB limit, so shrink large pictures and put videos elsewhere.
 - If a change doesn't show up, reload with Cmd + Shift + R.
-- Phones can keep old copies of files for a while. The `?v=2` after `content.js`, `site.js` and `style.css` in each page makes them fetch new ones. After a big change to one of these files, raise the number in every page (in VS Code: **Edit > Replace in Files**, `?v=2` to `?v=3`).
+- Phones can keep old copies of files for a while. The `?v=3` after `content.js`, `site.js` and `style.css` in each page makes them fetch new ones. After a big change to one of these files, raise the number in every page (in VS Code: **Edit > Replace in Files**, `?v=3` to `?v=4`).
 - To preview on your computer, double-click `index.html`.

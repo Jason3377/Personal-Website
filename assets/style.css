@@ -188,7 +188,11 @@ main { padding-bottom: 5rem; }
   from { opacity: 0; }
 }
 
+/* "still" is set by site.js when the sun is already in the corner */
+.still .sky::before, .still .sky::after, .still[data-type] main { animation: none; }
+
 [data-type="section"] .site-header,
+.pastel .site-header,
 [data-type="section"] main { width: 100%; padding-inline: clamp(1.25rem, 4vw, 4rem); }
 [data-type="section"] main {
   display: flex;
@@ -249,11 +253,22 @@ main { padding-bottom: 5rem; }
 /* A single page */
 .back { display: inline-block; margin-top: 1rem; padding: 0.4rem 1rem; background: var(--colour); border-radius: var(--radius) var(--radius) 0 0; margin-left: 1.25rem; font-weight: 600; text-decoration: none; }
 .back:hover { text-decoration: underline; }
-article { background: var(--paper); border-radius: 4px; padding: clamp(1.5rem, 6vw, 4rem); overflow-wrap: break-word; }
+article { padding-block: 2rem; overflow-wrap: break-word; }
 article > * { max-width: 65ch; }
 article h1 { margin-top: 0; font-size: clamp(2.25rem, 7vw, 3.75rem); letter-spacing: -0.03em; }
 article img, article video { display: block; max-width: 100%; height: auto; }
 
+/* A page with class "pastel" on its body sits directly on the section's background */
+.pastel .back { margin-left: 0; padding: 0.4rem 1.1rem; background: color-mix(in srgb, white 55%, transparent); border-radius: 2rem; }
+.pastel article { animation: arrive 0.6s ease-out; }
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+/* Duration of the blend between a section and its pages */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

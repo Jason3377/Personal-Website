@@ -63,7 +63,7 @@ a:focus-visible { outline-color: var(--accent); }
 .icon { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The tabs of the character sheet, cut into one long plank */
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; overflow: hidden; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 0; overflow: hidden; }
 #app .tabs button {
   display: flex;
   flex-direction: column;
@@ -82,8 +82,8 @@ a:focus-visible { outline-color: var(--accent); }
 #app .tabs button:hover { background: rgb(0 0 0 / 0.3); text-decoration: none; }
 #app .tabs [aria-selected="true"] { background: rgb(8 10 12 / 0.72); color: var(--accent); }
 #app .tabs button:focus-visible { outline-offset: -4px; }
-@media (min-width: 40rem) { .tabs { grid-template-columns: repeat(7, 1fr); } }
-@media (min-width: 60rem) { #app .tabs button { flex-direction: row; gap: 0.5rem; font-size: 1rem; } }
+@media (min-width: 40rem) { .tabs { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 39.99rem) { .tabs button:last-child { grid-column: 1 / -1; } }
 [role="tabpanel"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 [role="tabpanel"] h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
 .card > .page { border-top: 0; }
@@ -126,6 +126,35 @@ a:focus-visible { outline-color: var(--accent); }
 #app :is(input, select, textarea, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
 
+/* Round buttons (made in buttons.js). Hollow at first, filled once clicked. */
+#app .round {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+  margin: 0.25rem;
+  padding: 0;
+  background: none;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+#app .round:hover { background: rgb(242 140 40 / 0.25); }
+#app .round[aria-pressed="true"] { background: var(--accent); }
+
+/* The white mark in the middle: two crossed bars, or a dot a third as wide */
+.round::before, .round::after { position: absolute; inset: 0; margin: auto; background: #fff; }
+.usage[aria-pressed="true"]::before, .usage[aria-pressed="true"]::after { content: ""; width: 1.1rem; height: 0.2rem; border-radius: 1rem; rotate: 45deg; }
+.usage[aria-pressed="true"]::after { rotate: -45deg; }
+.yes-no[aria-pressed="true"]::after { content: ""; width: calc(1.75rem / 3); height: calc(1.75rem / 3); border-radius: 50%; }
+
+/* Multi-select menu (made in buttons.js). A tick shows which ones are on. */
+.multi-select { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.5rem; }
+#app .multi-select button { padding-inline: 0.9rem; background: var(--well); font-weight: 600; }
+#app .multi-select [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.multi-select [aria-pressed="true"]::before { content: "✓ " / ""; }
+
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.1rem 1.5rem; }
 .fields .wide { grid-column: 1 / -1; }
 .field label { display: block; margin-bottom: 0.25rem; font-weight: 500; }
@@ -163,10 +192,21 @@ a:focus-visible { outline-color: var(--accent); }
 .stats div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.75rem 0.4rem; background: var(--well); border-radius: 6px; text-align: center; }
 .stats dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.25; text-transform: uppercase; }
 .stats dd { display: flex; flex-direction: column; justify-content: center; min-height: 4rem; margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.stats .under { min-height: 0; font-size: 0.875rem; font-weight: 400; color: var(--quiet); }
 .stats small { font-size: 0.875rem; font-weight: 400; color: var(--quiet); }
-.stats :is(.shield, .hexagon) dd { width: 4.25rem; background: center / contain no-repeat; font-size: 1.75rem; }
-.stats .shield dd { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2c7 5 15 7 24 7 1 24-5 42-24 53C15 51 9 33 10 9c9 0 17-2 24-7z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
-.stats .hexagon dd { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2l27 15v30L34 62 7 47V17z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
+.stats :is(.shield, .hexagon) dd:not(.under) { width: 4.25rem; background: center / contain no-repeat; font-size: 1.75rem; }
+.stats .shield dd:not(.under) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2c7 5 15 7 24 7 1 24-5 42-24 53C15 51 9 33 10 9c9 0 17-2 24-7z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
+.stats .hexagon dd:not(.under) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 64'%3E%3Cpath d='M34 2l27 15v30L34 62 7 47V17z' fill='%23181e23' stroke='%23f28c28' stroke-width='2'/%3E%3C/svg%3E"); }
+
+/* Hit Points and rests */
+.vitals { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); align-items: end; margin-top: 1.5rem; }
+.vitals + .actions { margin-top: 1rem; }
+.rest-message { margin: 1rem 0 0; }
+.rest-message:empty { display: none; }
+.rest h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.rest p { margin: 0.5rem 0 0; }
+.rest .roll-dice { gap: 0.5rem 0.75rem; }
+#app .roll-dice input { width: 5rem; }
 
 .abilities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 @media (min-width: 34rem) { .abilities { grid-template-columns: repeat(3, 1fr); } }
@@ -229,4 +269,191 @@ a:focus-visible { outline-color: var(--accent); }
   .items .worn { order: 1; flex-basis: 100%; }
   .scores :is(th, td) { padding-right: 0.4rem; }
   #app .scores input { width: 3.4rem; padding-inline: 0.4rem; }
+}
+
+/* ---------- Actions and Inventory tabs ---------- */
+
+/* The subtabs: Actions, Bonus actions, Reactions, Other */
+.subtabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+@media (min-width: 40rem) { .subtabs { grid-template-columns: repeat(4, 1fr); } }
+#app .subtabs button { padding-inline: 0.5rem; background: var(--well); font-weight: 600; }
+#app .subtabs [aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* Weapons in hand */
+.attacks { width: 100%; margin-bottom: 1.5rem; border-collapse: collapse; }
+.attacks + .hint { margin-top: 0; }
+.attacks :is(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.attacks tr { border-bottom: 1px solid var(--line); }
+.attacks thead th { font-size: 0.8125rem; color: var(--quiet); text-transform: uppercase; }
+.attacks tbody th { font-weight: 600; }
+.attacks .bonus { white-space: nowrap; }
+.attacks small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--quiet); }
+.attacks .dc { display: block; width: fit-content; margin-top: 0.25rem; }
+.damage { display: flex; gap: 0.5rem; }
+.damage .icon { color: var(--accent); }
+
+/* The list of actions */
+#panel-actions .rows { gap: 1.5rem 1.75rem; }
+#panel-actions .rows h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+#panel-actions .rows .bonus { font-size: 0.9375rem; }
+.uses { margin-block: 0.35rem; }
+.uses .round:first-child { margin-left: 0; }
+
+/* Coins and items */
+.total-money { margin: 0 0 1rem; }
+.total-money strong { font-size: 1.75rem; }
+.purse { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; }
+#app .group { margin: 1.75rem 0 0.25rem; }
+.belongings { list-style: none; margin: 0 0 1rem; padding: 0; }
+.belongings > li { display: flex; align-items: flex-start; gap: 0.75rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.belongings p { margin: 0; }
+.belongings p:empty { display: none; }
+.belongings details { margin-top: 0.25rem; font-size: 0.9375rem; }
+.belongings summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.belongings details p { margin-top: 0.4rem; max-width: 70ch; }
+.belongings details table { margin-top: 0.4rem; border-collapse: collapse; }
+.belongings details :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+
+/* ---------- Spells tab ---------- */
+
+#app .casting { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.25rem 1.75rem; list-style: none; margin: 0; padding: 0; }
+.slots li { display: flex; align-items: center; gap: 0.75rem; }
+.slots li > span { min-width: 4.25rem; font-weight: 600; }
+
+/* Fixed widths, so that the columns of all levels line up */
+.spells { margin-bottom: 0; }
+.spells .bonus { white-space: nowrap; }
+.spells .bonus + .bonus { margin-top: 0.25rem; }
+.spells .hint { margin: 0; }
+.spells details { margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 400; }
+.spells summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.spells details p { margin: 0.4rem 0 0; }
+.spells details :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; }
+@media (min-width: 52.01rem) {
+  .spells { table-layout: fixed; }
+  .spells > thead th:nth-child(1) { width: 32%; }
+  .spells > thead th:nth-child(2) { width: 11%; }
+  .spells > thead th:nth-child(3) { width: 11%; }
+  .spells > thead th:nth-child(4) { width: 12%; }
+  .spells > thead th:nth-child(5) { width: 13%; }
+}
+
+/* Builder: the search box for spells */
+.find { display: flex; gap: 0.5rem; }
+.find button { flex: none; }
+
+/* ---------- Customization tab ---------- */
+
+.customize > .hint:first-child { margin-top: 0; }
+.add-custom { margin-top: 1rem; }
+.belongings .grow { flex: 1; min-width: 0; }
+.row-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+@media (max-width: 40rem) {
+  .customize .belongings > li { flex-wrap: wrap; }
+  .customize .grow { flex-basis: calc(100% - 4rem); }
+  .row-buttons { flex-basis: 100%; justify-content: flex-start; margin-left: 3rem; }
+}
+.story { margin-top: 2.5rem; }
+.custom-feat + .custom-feat { margin-top: 0.75rem; }
+
+.belongings .attack-numbers { margin-block: 0.25rem; }
+.attack-numbers .bonus { min-width: 0; }
+#panel-customize .attack-numbers { margin-block: 0.25rem; }
+
+/* The form */
+#app .form-title { font-size: 1.5rem; }
+.customize .card { margin-top: 1.25rem; }
+.customize .card > .page { border-top: 1px solid var(--slate); }
+.customize .plank { margin: 0; font-size: 1.1875rem; }
+.customize fieldset { min-width: 0; margin: 0 0 1rem; border: 0; }
+.customize .note .field + .field { margin-top: 0; }
+.tick { display: block; padding-block: 0.4rem; }
+.field .label { margin: 0 0 0.25rem; font-weight: 500; }
+#app .changes select { flex: 2 1 14rem; width: auto; min-width: 0; }
+#app .changes select + select { flex: 1 1 9rem; }
+#app .changes input { flex: 1 1 7rem; width: auto; min-width: 0; }
+
+/* ---------- Homemade subclass: the form in the builder ---------- */
+
+.level { min-width: 0; margin: 1.75rem 0 0; padding: 1.25rem 0 0; border: 0; border-top: 2px solid var(--accent); }
+.level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.level-head label { font-size: 1.25rem; font-weight: 600; }
+#app .level-head select { width: 5rem; }
+.level-head button { margin-left: auto; }
+.level .note { min-width: 0; border: 0; }
+.part-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600; color: var(--accent); }
+.part-head legend { padding: 0; }
+.level .note .field + .field { margin-top: 0; }
+.level .label { margin: 1rem 0 0.25rem; font-weight: 500; }
+.level .field > .label { margin-top: 0; }
+.add-parts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#app .steps li > select { width: auto; }
+#app .steps input { flex: 0 1 11rem; width: auto; min-width: 0; }
+@media (max-width: 30rem) {
+  #app .steps input { flex: 1 1 5rem; }
+  .steps li > label { flex-basis: 5.5rem; }
+}
+.option { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; margin-bottom: 1rem; }
+.option textarea { grid-column: 1 / -1; }
+
+/* ---------- Feats & subclass tab ---------- */
+
+.perk { margin-top: 1.25rem; }
+#app .perk h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.perk .bonus { font-size: 0.9375rem; }
+.perk p { max-width: 70ch; margin: 0.4rem 0 0; }
+.perk .markdown, .perk details { margin-top: 0.4rem; }
+.perk summary, .later summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.perk table { margin-top: 0.4rem; border-collapse: collapse; }
+.perk :is(th, td) { padding: 0.2rem 1rem 0.2rem 0; text-align: left; vertical-align: top; }
+#app .subclass-name { margin: 0.5rem 0; font-size: 1.4rem; font-weight: 600; }
+.later { margin-top: 1.75rem; }
+.choice { margin-top: 0.75rem; }
+
+/* ---------- Traits tab ---------- */
+
+.saves { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.4rem 1rem; }
+
+/* What an ability spends */
+.cost, .pool-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-block: 0.35rem; }
+#app .pool-left input { width: 5.5rem; }
+#app button:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: none; }
+
+/* Text written in Markdown */
+.markdown { max-width: 70ch; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+#app .markdown :is(p, ul, ol, blockquote) { margin: 0.6rem 0 0; }
+#app .markdown > :first-child { margin-top: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.25rem 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.markdown h3 { font-size: 1.4rem; }
+.markdown h4 { font-size: 1.2rem; }
+.markdown :is(ul, ol) { padding-left: 1.5rem; }
+.markdown blockquote { padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--quiet); }
+.markdown hr { margin: 1.25rem 0; border: 0; border-top: 1px solid var(--line); }
+.markdown code { padding: 0.1rem 0.35rem; background: var(--well); border-radius: 4px; font-size: 0.9em; }
+.belongings .markdown { margin-top: 0.4rem; }
+
+/* Advantage and Disadvantage next to a number */
+.roll { white-space: nowrap; }
+.abilities .roll { white-space: normal; }
+#app .advantage { color: #8fd694; }
+#app .disadvantage { color: #ff9a85; }
+
+/* On phones, each weapon becomes a small block instead of a table row */
+@media (max-width: 34rem) {
+  .attacks > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .attacks > tbody > tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
+  .attacks > tbody > tr > :is(th, td) { padding: 0; }
+  .attacks > tbody > tr > th { flex-basis: 100%; }
+}
+
+/* Spells have more columns, so they do the same on tablets */
+@media (max-width: 52rem) {
+  .spells > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .spells > tbody > tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-block: 0.75rem; }
+  .spells > tbody > tr > :is(th, td) { padding: 0; }
+  .spells > tbody > tr > th { flex-basis: 100%; }
+  .spells .bonus + .bonus { margin: 0 0 0 0.35rem; }
 }

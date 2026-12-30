@@ -1,0 +1,40 @@
+/* Styles for the PVK page only. Colours come from assets/style.css. */
+
+.subtitle { margin-top: -1.5rem; font-size: 1.25rem; opacity: 0.75; }
+
+/* The big link to the script */
+.script-link {
+  display: inline-block;
+  margin-block: 1rem;
+  padding: 1.1rem 2rem;
+  background: var(--yes);
+  border-radius: var(--radius);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--yes) 60%, transparent);
+  text-decoration: none;
+  transition: transform 0.2s ease-out;
+}
+.script-link:hover, .script-link:focus-visible { transform: scale(1.04); }
+.script-link strong { display: block; font-size: 1.6rem; line-height: 1.3; }
+
+/* Four preview pictures: side by side, or two per row on narrow screens */
+.preview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: none;
+}
+.preview img, .placeholder {
+  width: 100%;
+  aspect-ratio: 210 / 297; /* the shape of an A4 page */
+  border-radius: 6px;
+}
+.preview img { object-fit: cover; object-position: top; border: 1px solid var(--desk); }
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--yes) 15%, white);
+  border: 2px dashed var(--yes);
+}
+@media (max-width: 40rem) {
+  .preview { grid-template-columns: repeat(2, 1fr); }
+}

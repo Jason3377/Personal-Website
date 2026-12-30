@@ -33,7 +33,7 @@ window.SITE = {
           folder: "pvk-am",
           emoji: "🪐",
           title: "PVK Classical Mechanics",
-          description: "Script for the exam preparation course in Allgemeine Mechanik, with and without solutions.",
+          description: "Script for the exam preparation course in Allgemeine Mechanik (HS2026).",
           date: "2026",
         },
       ],

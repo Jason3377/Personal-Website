@@ -55,18 +55,18 @@ main {
   margin-inline: auto;
 }
 
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.25rem;
+.site-header { padding-block: 1.25rem; }
+.home-link { display: inline-block; padding: 0.4rem; margin-left: -0.4rem; border-radius: var(--radius); }
+.home-link:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.home-link svg {
+  display: block;
+  width: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.site-header a { padding-block: 0.4rem; text-decoration: none; }
-.site-header a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
-.site-name { font-weight: 700; }
 
 main { padding-bottom: 5rem; }
 

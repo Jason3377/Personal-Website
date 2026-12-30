@@ -1,4 +1,4 @@
-// Builds the menu, the home page and the section pages from content.js.
+// Builds the top bar, the home page and the section pages from content.js.
 // You normally don't need to touch this file.
 (function () {
   const root = new URL("../", document.currentScript.src);
@@ -29,17 +29,16 @@
     new URL(folder + (location.protocol === "file:" ? "index.html" : ""), root).href;
   const colour = (entry) => "colour-" + entry.colour; // defined in style.css
 
+  const HOME_ICON = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-6h4v6h4.5V9.5"/>
+    </svg>`;
+
+  // The top bar: a home icon that leads to the home page
   function buildHeader() {
-    const links = site.sections.map((entry) => {
-      const link = el("a", { href: page(entry.folder + "/") }, entry.title);
-      if (entry === section) link.setAttribute("aria-current", "true");
-      return link;
-    });
-    document.body.prepend(
-      el("header", { class: "site-header" },
-        el("a", { class: "site-name", href: page("") }, site.name),
-        el("nav", { "aria-label": "Sections" }, ...links))
-    );
+    const home = el("a", { class: "home-link", href: page(""), "aria-label": "Home", title: "Home" });
+    home.innerHTML = HOME_ICON;
+    document.body.prepend(el("header", { class: "site-header" }, home));
   }
 
   // The question, with one giant button per section
@@ -104,7 +103,7 @@
     main.prepend(el("a", { class: "back " + colour(section), href: page(section.folder + "/") }, "Back to " + section.title));
   }
 
-  // The home page has no menu, because its two buttons do that job.
+  // The home page has no top bar, because its two buttons do that job.
   if (document.body.dataset.type !== "home") buildHeader();
 
   const builders = { home: buildHome, section: buildSection, page: buildPage };

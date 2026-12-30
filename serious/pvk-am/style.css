@@ -25,18 +25,27 @@ h1 { margin-bottom: 0.75rem; }
   gap: 1rem;
   max-width: none;
 }
-.preview img, .placeholder {
+.preview a { cursor: zoom-in; transition: transform 0.2s ease-out; }
+.preview a:hover, .preview a:focus-visible { transform: scale(1.04); }
+.preview img {
   width: 100%;
-  aspect-ratio: 210 / 297; /* the shape of an A4 page */
   border-radius: 6px;
-}
-.preview img { object-fit: cover; object-position: top; border: 1px solid var(--desk); }
-.placeholder {
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, white 55%, transparent);
-  border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--ink) 20%, transparent);
 }
 @media (max-width: 40rem) {
   .preview { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* A preview picture, opened full screen */
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
+  cursor: zoom-out;
+}
+.viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer[open] { animation: appear 0.25s ease-out; }

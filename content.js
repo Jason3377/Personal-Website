@@ -16,10 +16,10 @@ window.SITE = {
     {
       folder: "serious",
       colour: "yes",
-      answer: "Yes 🤓",
-      topics: ["💼 work", "📚 study", "🧐 serious stuffs"],
+      answer: "Yes 🧐",
+      topics: ["💼 work", "📚 study", "📋 genuine matters"],
       title: "Serious stuffs",
-      description: "Work, study and other serious stuffs.",
+      description: "Work, study and more in all earnesty.",
       items: [
         // To add a page, copy the lines below, remove the // and fill them in:
         // {
@@ -33,8 +33,22 @@ window.SITE = {
           folder: "pvk-am",
           emoji: "🪐",
           title: "PVK Classical Mechanics",
-          description: "Exam Prep Course script.",
+          description: "Exam Prep Course script",
           date: "2026",
+        },
+        {
+          folder: "ta-complex-analysis",
+          emoji: "💸",
+          title: "TA Complex Analysis",
+          description: "Exercise class notes",
+          date: "2026",
+        },
+        {
+          folder: "ta-linear-algebra",
+          emoji: "📐",
+          title: "TA Linear Algebra",
+          description: "Exercise class notes",
+          date: "2025 – 2026",
         },
       ],
     },
@@ -50,7 +64,7 @@ window.SITE = {
           folder: "dnd",
           emoji: "🐉",
           title: "D&D characters",
-          description: "Build a Dungeons & Dragons character with the 2024 rules and see the finished sheet.",
+          description: "Dungeons & Dragons character manager.",
           date: "2026",
         },
       ],
